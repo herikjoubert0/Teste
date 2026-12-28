@@ -1,0 +1,60 @@
+{
+  "2026": {
+    "salario_minimo": 1621,
+    "teto": 8475.55,
+    "baixa_renda": 1980.38,
+    "pontos_mulher": 93,
+    "pontos_homem": 103,
+    "idade_min_mulher": 59.5,
+    "idade_min_homem": 64.5,
+    "pontos_prof_mulher": 88,
+    "pontos_prof_homem": 98,
+    "idade_prof_mulher": 54.5,
+    "idade_prof_homem": 59.5
+  },
+  "2027": {
+    "salario_minimo": 1743,
+    "teto": 8475.55,
+    "baixa_renda": 1980.38,
+    "pontos_mulher": 94,
+    "pontos_homem": 104,
+    "idade_min_mulher": 60,
+    "idade_min_homem": 65,
+    "pontos_prof_mulher": 89,
+    "pontos_prof_homem": 99,
+    "idade_prof_mulher": 55,
+    "idade_prof_homem": 60,
+    "conferir": [
+      "teto",
+      "baixa_renda"
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Emenda Constitucional 103/2019 (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+      "oficial": true
+    },
+    {
+      "titulo": "Agência Gov: o que muda para se aposentar em 2027",
+      "url": "https://agenciagov.ebc.com.br/noticias/202611/inss-2027-conheca-as-novas-regras-para-se-aposentar",
+      "oficial": true
+    },
+    {
+      "titulo": "Portaria Interministerial MPS/MF 13/2026 (cópia)",
+      "url": "https://www.normaslegais.com.br/legislacao/portaria-interministerial-mps-mf-13-2026.htm",
+      "oficial": false
+    },
+    {
+      "titulo": "Decreto 13.219/2026, salário mínimo de 2027 (cópia do Diário Oficial)",
+      "url": "https://www.lex.com.br/decreto-no-13-219-de-23-de-dezembro-de-2026/",
+      "oficial": false
+    },
+    {
+      "titulo": "CNN Brasil: decreto confirma salário mínimo de R$ 1.743 em 2027",
+      "url": "https://www.cnnbrasil.com.br/economia/governo-publica-decreto-e-novo-salario-minimo-passara-a-valer-a-partir-de-1o-de-janeiro-de-2027/",
+      "oficial": false
+    }
+  ],
+  "obs": "Salário mínimo de 2027 fixado pelo Decreto 13.219, de 23/12/2026. Teto e baixa renda de 2027 ainda não publicados: estão com o valor de 2026 e devem ser trocados quando sair a portaria de janeiro de 2027. Idades em anos com decimais (59,5 = 59 anos e 6 meses)."
+}

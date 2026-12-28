@@ -1,0 +1,4496 @@
+{
+ "area": "cnis-processo",
+ "titulo": "CNIS, contribuições e processo administrativo no INSS",
+ "verificadoEm": "2026-12-28",
+ "perguntasExtras": [
+  {
+   "id": "erro_cnis",
+   "texto": "Falta emprego, salário ou contribuição no CNIS, ou aparece alguma pendência?",
+   "tipo": "sim_nao",
+   "opcoes": [],
+   "ajuda": "Baixe o extrato CNIS completo no Meu INSS e procure lacunas e siglas como PEXT, PVIN-IRREG, PREC-MENOR-MIN."
+  },
+  {
+   "id": "abaixo_minimo",
+   "texto": "Há meses, de novembro de 2019 em diante, com contribuição abaixo do salário mínimo?",
+   "tipo": "sim_nao",
+   "opcoes": [],
+   "ajuda": "Comum em trabalho intermitente, parcial ou admissão no meio do mês. A sigla é PSC-MEN-SM-EC103."
+  },
+  {
+   "id": "trabalhou_sem_pagar",
+   "texto": "Trabalhou por conta própria ou no campo em período que não foi pago ao INSS e quer regularizar?",
+   "tipo": "sim_nao",
+   "opcoes": [],
+   "ajuda": ""
+  },
+  {
+   "id": "regime_proprio",
+   "texto": "Quer levar o tempo do INSS para um cargo público com regime próprio?",
+   "tipo": "sim_nao",
+   "opcoes": [],
+   "ajuda": "Regime próprio é o do servidor efetivo da União, do estado ou do município que tem previdência separada."
+  },
+  {
+   "id": "resultado_pedido",
+   "texto": "Como está o último pedido no INSS?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "sem_pedido",
+     "Nunca pediu"
+    ],
+    [
+     "em_analise",
+     "Em análise"
+    ],
+    [
+     "negado_inss",
+     "Negado pelo INSS"
+    ],
+    [
+     "concedido_errado",
+     "Concedido, mas parece errado"
+    ],
+    [
+     "concedido_certo",
+     "Concedido e está certo"
+    ],
+    [
+     "negado_junta",
+     "Negado pela Junta de Recursos"
+    ],
+    [
+     "negado_camara",
+     "Negado pela Câmara de Julgamento"
+    ]
+   ],
+   "ajuda": ""
+  },
+  {
+   "id": "dias_decisao",
+   "texto": "Quantos dias faz que a pessoa soube da última decisão?",
+   "tipo": "numero",
+   "opcoes": [],
+   "ajuda": "Conte dias corridos a partir do dia seguinte ao da ciência."
+  },
+  {
+   "id": "materia_medica",
+   "texto": "O motivo da negativa é só médico (incapacidade, sequela, grau de deficiência)?",
+   "tipo": "sim_nao",
+   "opcoes": [],
+   "ajuda": "Nesses casos a Junta decide sozinha e não há recurso especial."
+  },
+  {
+   "id": "anos_concessao",
+   "texto": "Há quantos anos recebeu o primeiro pagamento do benefício?",
+   "tipo": "numero",
+   "opcoes": [],
+   "ajuda": "A revisão do cálculo tem limite de 10 anos."
+  },
+  {
+   "id": "quem_recebe",
+   "texto": "A pessoa precisa que outra receba o benefício por ela?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "viagem",
+     "Sim, está viajando"
+    ],
+    [
+     "contagiosa",
+     "Sim, doença contagiosa"
+    ],
+    [
+     "locomocao",
+     "Sim, não consegue se locomover"
+    ],
+    [
+     "representante",
+     "Sim, tem tutor, curador ou guardião"
+    ]
+   ],
+   "ajuda": ""
+  },
+  {
+   "id": "desconto_associacao",
+   "texto": "Houve desconto de associação ou sindicato no benefício sem autorização?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "contestou",
+     "Sim, e contestou até 20/06/2026"
+    ],
+    [
+     "nao_contestou",
+     "Sim, e não contestou"
+    ]
+   ],
+   "ajuda": "Veja no extrato de pagamento do Meu INSS."
+  }
+ ],
+ "beneficios": [
+  {
+   "id": "acerto-cnis",
+   "nome": "Acerto de vínculos e remunerações no CNIS",
+   "resumo": "Corrige o cadastro do INSS: inclui emprego que falta, acerta datas e salários, valida período com pendência. É a base de quase todos os outros pedidos e pode ser feito a qualquer momento, mesmo sem pedir benefício.",
+   "quem": [
+    "Quem tem emprego na carteira que não aparece no CNIS",
+    "Quem tem vínculo sem data de saída ou com salário faltando",
+    "Quem tem sigla de pendência no extrato",
+    "Autônomo que prestou serviço a empresa que não informou o pagamento",
+    "Quem ganhou ação trabalhista reconhecendo emprego"
+   ],
+   "valor": "Não paga nada. Pode aumentar o tempo, a carência e a média usada no benefício.",
+   "duracao": "O acerto fica gravado no cadastro. Guarde o protocolo e os documentos.",
+   "comoPedir": "Baixe o CNIS no Meu INSS. Peça a atualização de vínculos e remunerações pelo 135 ou pelo Meu INSS (nome e canal do serviço variam: conferir) e anexe os documentos com o formulário RAC. Se já houver pedido de benefício, dá para pedir o acerto dentro dele.",
+   "requisitos": [
+    {
+     "id": "erro",
+     "texto": "Existe erro, falta ou pendência no CNIS",
+     "regra": {
+      "v": "erro_cnis",
+      "op": "==",
+      "n": true
+     },
+     "peso": "eliminatorio",
+     "seNao": "Sem erro, não há o que acertar. Guarde o extrato e siga para o benefício.",
+     "base": "Lei 8.213/1991, art. 29-A; IN 128/2022, art. 12",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-epoca",
+     "texto": "Há documento da época do trabalho",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Busque ficha de registro, FGTS, holerite e contrato. Sem nenhum documento da época, a prova só por testemunhas costuma ser negada.",
+     "base": "Lei 8.213/1991, art. 55, § 3º; Decreto 3.048/1999, art. 19-B",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "sem-guia-errada",
+     "texto": "O erro não é na guia de pagamento em si (valor, data ou CNPJ no lugar do NIT)",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Esse tipo de acerto de GPS é feito na Receita Federal, não no INSS.",
+     "base": "Decreto 3.048/1999, art. 19-B, § 7º",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "extrato-cnis",
+     "nome": "Extrato CNIS completo",
+     "nivel": "recomendado",
+     "paraQue": "Mostrar exatamente o que falta ou está errado",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "CNIS com vínculos, remunerações e contribuições",
+       "forca": "forte",
+       "obs": "Peça a versão completa, com as siglas"
+      },
+      {
+       "nome": "CNIS só de vínculos",
+       "forca": "media",
+       "obs": "Não mostra pendência de salário"
+      },
+      {
+       "nome": "CNIS impresso em banco",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Print da tela do Meu INSS",
+       "forca": "fraca",
+       "obs": "Prefira o PDF"
+      }
+     ],
+     "base": "Lei 8.213/1991, art. 29-A",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-vinculo",
+     "nome": "Prova de que o emprego existiu e das datas",
+     "nivel": "obrigatorio",
+     "paraQue": "Incluir o vínculo ou tirar a pendência PEXT",
+     "quando": {
+      "v": "trabalho",
+      "op": "!=",
+      "n": "nunca"
+     },
+     "quandoTexto": "Quando o problema é um emprego.",
+     "variacoes": [
+      {
+       "nome": "CTPS física, com anotação em ordem e sem rasura",
+       "forca": "forte",
+       "obs": "Copie todas as páginas: férias, aumentos e anotações gerais ajudam"
+      },
+      {
+       "nome": "CTPS Digital",
+       "forca": "forte",
+       "obs": "Traz só o que a empresa informou"
+      },
+      {
+       "nome": "Ficha ou livro de registro de empregado, com declaração da empresa",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Contrato de trabalho da época",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Termo de rescisão (TRCT)",
+       "forca": "forte",
+       "obs": "Prova principalmente a saída"
+      },
+      {
+       "nome": "Extrato analítico do FGTS emitido pela Caixa",
+       "forca": "forte",
+       "obs": "Mostra empresa, admissão e depósitos"
+      },
+      {
+       "nome": "Comprovante de saque do FGTS",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Recibo do eSocial com declaração da empresa",
+       "forca": "forte",
+       "obs": "Para vínculos após a CTPS Digital"
+      },
+      {
+       "nome": "Declaração única de empregador e empregado",
+       "forca": "media",
+       "obs": "Prevista para acertar pendência após a CTPS Digital"
+      },
+      {
+       "nome": "Holerites da época",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Cartão ou folha de ponto, com declaração da empresa",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Acordo coletivo que cite o trabalhador",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "RAIS ou CAGED",
+       "forca": "media",
+       "obs": "Bom para confirmar; sozinho pode gerar exigência"
+      },
+      {
+       "nome": "Certificado do OGMO ou do sindicato",
+       "forca": "forte",
+       "obs": "Trabalhador avulso"
+      },
+      {
+       "nome": "Sentença trabalhista com trânsito em julgado e provas da época",
+       "forca": "forte",
+       "obs": "Junte inteiro teor, cálculos homologados e os documentos do processo"
+      },
+      {
+       "nome": "Acordo trabalhista sem prova da época",
+       "forca": "fraca",
+       "obs": "Pede início de prova material"
+      },
+      {
+       "nome": "Declaração da empresa ou certidão de órgão público com base em registros",
+       "forca": "media",
+       "obs": "O INSS pode fazer pesquisa no local"
+      },
+      {
+       "nome": "Requerimento de seguro-desemprego",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Crachá, foto, uniforme",
+       "forca": "fraca",
+       "obs": "Só como reforço"
+      },
+      {
+       "nome": "Declaração de colega",
+       "forca": "fraca",
+       "obs": "Serve no máximo para justificação administrativa"
+      }
+     ],
+     "base": "IN 128/2022, arts. 15, 16, 18, 46, 48 e 172; Decreto 3.048/1999, art. 19-B",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-remuneracao",
+     "nome": "Prova dos salários recebidos",
+     "nivel": "recomendado",
+     "paraQue": "Incluir ou corrigir remuneração",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Holerites ou contracheques",
+       "forca": "forte",
+       "obs": "Mês a mês"
+      },
+      {
+       "nome": "Contracheque do eSocial",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Ficha financeira emitida pela empresa",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Anotações de aumento na CTPS",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Ficha de registro com alterações de salário e declaração",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Recibo de pagamento assinado",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Informe de rendimentos anual",
+       "forca": "media",
+       "obs": "Dá o total do ano, não o mensal"
+      },
+      {
+       "nome": "Extrato bancário com depósitos de salário",
+       "forca": "fraca",
+       "obs": "Reforço"
+      },
+      {
+       "nome": "Extrato do FGTS",
+       "forca": "media",
+       "obs": "O depósito de 8% permite estimar o salário"
+      }
+     ],
+     "base": "IN 128/2022, arts. 50 e 51",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-contribuicao",
+     "nome": "Prova de contribuição de quem paga por conta própria",
+     "nivel": "recomendado",
+     "paraQue": "Incluir pagamento que não apareceu",
+     "quando": {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "mei",
+       "autonomo",
+       "facultativo",
+       "domestico",
+       "desempregado"
+      ]
+     },
+     "quandoTexto": "Autônomo, MEI, facultativo e doméstica com GPS.",
+     "variacoes": [
+      {
+       "nome": "GPS paga com autenticação",
+       "forca": "forte",
+       "obs": "Confira NIT, código e competência"
+      },
+      {
+       "nome": "Carnê antigo de contribuição",
+       "forca": "forte",
+       "obs": "Leve o original"
+      },
+      {
+       "nome": "Comprovante bancário do pagamento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "DAS-MEI pago",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Certificado do MEI (CCMEI)",
+       "forca": "media",
+       "obs": "Prova a atividade, não o pagamento"
+      },
+      {
+       "nome": "Número do NIT, PIS ou PASEP em outro cadastro",
+       "forca": "media",
+       "obs": "Peça para juntar os cadastros"
+      },
+      {
+       "nome": "Extrato da Receita com os pagamentos",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Guia sem autenticação",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 94 e 95",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-servico-empresa",
+     "nome": "Prova de serviço de autônomo prestado a empresa",
+     "nivel": "recomendado",
+     "paraQue": "Resolver a pendência PREM-EXT ou incluir mês não informado",
+     "quando": {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "autonomo",
+       "mei",
+       "desempregado"
+      ]
+     },
+     "quandoTexto": "Autônomo que trabalhou para empresa a partir de abril de 2003.",
+     "variacoes": [
+      {
+       "nome": "Recibo de pagamento a autônomo (RPA)",
+       "forca": "forte",
+       "obs": "Com nome, CNPJ, valor e desconto do INSS"
+      },
+      {
+       "nome": "Contrato de prestação de serviço",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Recibos de pró-labore e contrato social",
+       "forca": "forte",
+       "obs": "Sócio que trabalha na empresa"
+      },
+      {
+       "nome": "Imposto de renda com CNPJ do pagador",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Nota fiscal de serviço",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Declaração da empresa com base em registros",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Inscrição de ISS ou alvará",
+       "forca": "media",
+       "obs": "Mostra a atividade"
+      },
+      {
+       "nome": "CNH e documento do veículo",
+       "forca": "media",
+       "obs": "Motorista autônomo"
+      }
+     ],
+     "base": "IN 128/2022, arts. 94 e 95",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "formulario-rac",
+     "nome": "Formulário RAC (requerimento de atualização do CNIS)",
+     "nivel": "recomendado",
+     "paraQue": "Dizer ao INSS o que corrigir",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "RAC preenchido, um item por linha",
+       "forca": "forte",
+       "obs": "Anexo I da IN 128"
+      },
+      {
+       "nome": "Petição simples com tabela: empresa, período, erro, documento, página",
+       "forca": "forte",
+       "obs": "Acelera a análise"
+      },
+      {
+       "nome": "Pedido escrito no campo de observações",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, art. 12 e Anexo I",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "testemunhas",
+     "nome": "Testemunhas para justificação administrativa",
+     "nivel": "opcional",
+     "paraQue": "Completar prova escrita que ficou incompleta",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "De 2 a 6 testemunhas que trabalharam junto",
+       "forca": "media",
+       "obs": "Precisa haver documento da época"
+      },
+      {
+       "nome": "Testemunha parente ou só de ouvir dizer",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 567 a 571",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Tabela comparando CNIS, CTPS e FGTS",
+    "Digitalização colorida e por inteiro da CTPS",
+    "Anotações de férias e aumentos quando a admissão está falha",
+    "Resolver o CNIS antes de pedir a aposentadoria"
+   ],
+   "negativas": [
+    {
+     "motivo": "Vínculo informado fora do prazo sem prova",
+     "comoEvitar": "Junte dois ou mais documentos da época de fontes diferentes."
+    },
+    {
+     "motivo": "CTPS rasurada ou fora de ordem",
+     "comoEvitar": "Some ficha de registro, FGTS ou TRCT. O INSS precisa explicar por escrito por que recusou a CTPS."
+    },
+    {
+     "motivo": "Sentença trabalhista sem documento da época",
+     "comoEvitar": "Leve as provas que estavam no processo trabalhista."
+    },
+    {
+     "motivo": "Empresa fechada e sem declaração",
+     "comoEvitar": "Use FGTS, RAIS, holerite e documentos com o síndico, contador ou junta comercial."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Vínculo sem data de saída",
+     "oQueFazer": "Prove a saída com TRCT, baixa na CTPS, último holerite ou extrato do FGTS."
+    },
+    {
+     "situacao": "Empresa não recolheu o INSS",
+     "oQueFazer": "Prove o emprego. Para empregado, avulso, doméstica desde 06/2015 e autônomo de empresa desde 04/2003, o recolhimento é presumido."
+    },
+    {
+     "situacao": "Sigla PVIN-IRREG",
+     "oQueFazer": "Há indício de fraude em apuração. Reúna prova forte e responda à convocação."
+    },
+    {
+     "situacao": "Dois NITs",
+     "oQueFazer": "Peça para vincular os cadastros."
+    },
+    {
+     "situacao": "Negaram o acerto",
+     "oQueFazer": "Cabe recurso à Junta em 30 dias."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Preciso pedir benefício para acertar o CNIS?",
+     "r": "Não. O pedido pode ser feito a qualquer momento.",
+     "base": "IN 128/2022, art. 12",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "A CTPS sozinha basta?",
+     "r": "Em regra sim, se estiver sem defeito. O INSS só afasta com justificativa escrita.",
+     "base": "IN 128/2022, art. 16",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "O que é PEXT?",
+     "r": "Vínculo informado fora do prazo. Enquanto não for provado, o período não conta.",
+     "base": "Portaria 990/2022, Anexo V",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Sentença trabalhista é aceita direto?",
+     "r": "Só ela não basta para o tempo: é preciso documento da época. Se o vínculo já estava provado e mudou só o salário, não precisa.",
+     "base": "IN 128/2022, art. 172",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Portaria DIRBEN/INSS 990/2022 consolidada (cadastro e CNIS)",
+     "url": "https://portalin.inss.gov.br/portaria990",
+     "oficial": true
+    },
+    {
+     "titulo": "Anexo V da Portaria 990: indicadores do CNIS",
+     "url": "https://portalin.inss.gov.br/assets/anexos/pt990/AnexoV.pdf",
+     "oficial": true
+    },
+    {
+     "titulo": "Decreto 3.048/1999 compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 8.213/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: extrato de contribuição (CNIS)",
+     "url": "https://www.gov.br/pt-br/servicos/emitir-extrato-de-contribuicao-cnis",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "complementacao-contribuicao",
+   "nome": "Complementação ou agrupamento de contribuição abaixo do mínimo",
+   "resumo": "Desde 11/2019, mês com contribuição abaixo do salário mínimo não conta. A pessoa pode pagar a diferença, usar sobra de outro mês ou juntar meses do mesmo ano para que passem a contar.",
+   "quem": [
+    "Trabalhador intermitente ou de meio período",
+    "Quem foi admitido ou demitido no meio do mês",
+    "Doméstica diarista registrada com salário parcial",
+    "Autônomo que prestou pouco serviço a empresa no mês",
+    "Quem pagou no plano de 5% ou 11% e quer usar o tempo em CTC ou por tempo de contribuição"
+   ],
+   "valor": "Empregado, doméstica e avulso pagam 7,5% da diferença até o mínimo; autônomo, 20%. Exemplo de 2026 (mínimo de R$ 1.621): quem teve R$ 1.000 no mês paga 7,5% de R$ 621, cerca de R$ 46,58. Em 2027 o mínimo é R$ 1.743. Usar sobra ou agrupar não custa nada.",
+   "duracao": "Depois de processado, o ajuste é definitivo em regra. Pode ser revisto no ano corrente ou no anterior se não foi usado em benefício.",
+   "comoPedir": "Meu INSS, busque \"Ajustes\" e escolha \"Ajustes para alcance do salário mínimo - Emenda Constitucional 103/2019\". A guia (DARF) sai no próprio serviço. Se não funcionar, 135.",
+   "requisitos": [
+    {
+     "id": "abaixo",
+     "texto": "Há mês a partir de 11/2019 com soma abaixo do mínimo",
+     "regra": {
+      "v": "abaixo_minimo",
+      "op": "==",
+      "n": true
+     },
+     "peso": "eliminatorio",
+     "seNao": "Se todos os meses alcançam o mínimo, não é preciso ajustar. Antes de 11/2019, o mês do empregado conta mesmo abaixo do mínimo.",
+     "base": "EC 103/2019, art. 29; Decreto 3.048/1999, art. 19-E",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "mesmo-ano",
+     "texto": "Para usar sobra ou agrupar, os meses são do mesmo ano civil",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Se não houver mês do mesmo ano para juntar, pague a complementação.",
+     "base": "IN 128/2022, arts. 124 a 126",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "categoria",
+     "texto": "A categoria permite agrupar",
+     "regra": {
+      "nao": {
+       "v": "trabalho",
+       "op": "em",
+       "n": [
+        "facultativo",
+        "rural_familia"
+       ]
+      }
+     },
+     "peso": "importante",
+     "seNao": "Facultativo, segurado especial e autônomo no plano simplificado ficam fora do agrupamento. Veja a complementação da guia.",
+     "base": "IN 128/2022, art. 124",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "extrato-cnis",
+     "nome": "CNIS completo com os meses marcados",
+     "nivel": "obrigatorio",
+     "paraQue": "Achar os meses com PSC-MEN-SM-EC103",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "CNIS completo com detalhamento por competência",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CNIS simples",
+       "forca": "media",
+       "obs": "Pode não mostrar a sigla"
+      },
+      {
+       "nome": "Relatório de ajustes do Meu INSS",
+       "forca": "forte",
+       "obs": "Mostra as opções por ano"
+      }
+     ],
+     "base": "Portaria 990/2022, Anexo V",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-remuneracao",
+     "nome": "Prova da remuneração do mês",
+     "nivel": "recomendado",
+     "paraQue": "Conferir se o valor no CNIS está certo antes de pagar",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Holerite",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Contrato intermitente ou parcial com recibos",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Recibo do eSocial",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "RPA",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Ficha financeira",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Extrato do FGTS",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 50 e 51",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "guia-paga",
+     "nome": "Guia da complementação paga",
+     "nivel": "recomendado",
+     "paraQue": "Provar o pagamento",
+     "quando": null,
+     "quandoTexto": "Só para quem escolher pagar.",
+     "variacoes": [
+      {
+       "nome": "DARF pago com comprovante",
+       "forca": "forte",
+       "obs": "Vence no dia 15 do mês seguinte à competência; depois há acréscimos"
+      },
+      {
+       "nome": "GPS complementar",
+       "forca": "media",
+       "obs": "Só para diferença do plano simplificado"
+      },
+      {
+       "nome": "Comprovante de agendamento",
+       "forca": "fraca",
+       "obs": "Só vale depois de pago"
+      }
+     ],
+     "base": "IN 128/2022, arts. 125 e 129",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "simulacao",
+     "nome": "Simulação dos agrupamentos do ano",
+     "nivel": "opcional",
+     "paraQue": "Escolher a combinação que salva mais meses",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Planilha com meses, valores e opção escolhida",
+       "forca": "media",
+       "obs": "O ajuste não pode ser desfeito livremente"
+      },
+      {
+       "nome": "Anotação manual",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 124 a 126",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-dependente",
+     "nome": "Óbito e prova de dependente",
+     "nivel": "opcional",
+     "paraQue": "Permitir que o dependente ajuste os meses de quem faleceu",
+     "quando": {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     "quandoTexto": "Quando o contribuinte faleceu.",
+     "variacoes": [
+      {
+       "nome": "Certidão de óbito",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Certidão de casamento ou nascimento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Prova de união estável",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, art. 127",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Conferir o ano inteiro antes de escolher",
+    "Corrigir salário errado antes de complementar",
+    "Dar prioridade aos meses que mantêm a qualidade de segurado"
+   ],
+   "negativas": [
+    {
+     "motivo": "Meses de anos diferentes",
+     "comoEvitar": "Agrupe só de janeiro a dezembro do mesmo ano (em 2019, só novembro e dezembro)."
+    },
+    {
+     "motivo": "Mês já agrupado",
+     "comoEvitar": "Ele não entra em novo agrupamento."
+    },
+    {
+     "motivo": "DARF paga, mas não processada",
+     "comoEvitar": "Junte o comprovante e peça a conferência pelo 135."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Dois empregos no mês",
+     "oQueFazer": "Os salários são somados. Se a soma chega ao mínimo, não há o que ajustar."
+    },
+    {
+     "situacao": "Faltam poucos meses para a carência",
+     "oQueFazer": "Pague a diferença dos meses que faltam. É normalmente o caminho mais rápido."
+    },
+    {
+     "situacao": "Pagou 5%, 11% ou MEI",
+     "oQueFazer": "Para tempo de contribuição ou CTC, complemente até 20%."
+    },
+    {
+     "situacao": "Contribuinte falecido",
+     "oQueFazer": "Dependentes podem ajustar até o dia 15 de janeiro do ano seguinte."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Mês abaixo do mínimo mantém a qualidade de segurado?",
+     "r": "A partir de 11/2019, só depois do ajuste.",
+     "base": "IN 128/2022, arts. 124 e 184",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Posso desfazer?",
+     "r": "Em regra não. Há revisão no ano corrente ou anterior se o ajuste não foi usado em benefício.",
+     "base": "IN 128/2022, art. 124, § 6º",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Qual o código da guia?",
+     "r": "O Meu INSS gera a DARF pronta. O código 1872 aparece na norma da Receita, mas confira na própria guia.",
+     "base": "Ato da Receita Federal",
+     "confianca": "conferir"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Emenda Constitucional 103/2019",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Decreto 3.048/1999 compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Anexo V da Portaria 990: indicadores do CNIS",
+     "url": "https://portalin.inss.gov.br/assets/anexos/pt990/AnexoV.pdf",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: ajustes para alcance do salário mínimo",
+     "url": "https://www.gov.br/pt-br/servicos/realizar-ajustes-para-alcance-do-salario-minimo-emenda-constitucional-103-2019",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "indenizacao-atraso",
+   "nome": "Recolhimento em atraso e indenização de período",
+   "resumo": "Permite pagar contribuição que ficou para trás, para contar como tempo. Até 5 anos é atraso comum; mais de 5 anos é indenização. É preciso provar a atividade da época.",
+   "quem": [
+    "Autônomo que trabalhou e não pagou",
+    "MEI com guias atrasadas",
+    "Trabalhador rural que quer levar o tempo para regime próprio",
+    "Empresário que não recolheu sobre o pró-labore"
+   ],
+   "valor": "Mais de 5 anos: 20% da média dos 80% maiores salários desde 07/1994, por mês, com juros de 0,5% ao mês (até 50%) e multa de 10% (juros e multa só para fatos após 14/10/1996). Até 5 anos: 20% do valor escolhido entre o mínimo e o teto, com juros e multa da lei.",
+   "duracao": "O período só entra depois de tudo pago. Parcelamento só conta quando quitado.",
+   "comoPedir": "Atraso de até 5 anos com atividade já cadastrada: calcule a guia no sistema de acréscimos legais da Receita (SAL). Mais de 5 anos ou sem atividade cadastrada: peça o cálculo ao INSS com o formulário do Anexo VII e as provas. MEI: guias DAS em atraso no Portal do Empreendedor.",
+   "requisitos": [
+    {
+     "id": "trabalhou",
+     "texto": "Trabalhou no período e não pagou",
+     "regra": {
+      "v": "trabalhou_sem_pagar",
+      "op": "==",
+      "n": true
+     },
+     "peso": "eliminatorio",
+     "seNao": "Sem trabalho no período, não dá para pagar atrasado como autônomo.",
+     "base": "Lei 8.212/1991, art. 45-A; IN 128/2022, arts. 98 a 106",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-atividade",
+     "texto": "Consegue provar a atividade da época",
+     "regra": null,
+     "peso": "eliminatorio",
+     "seNao": "Procure imposto de renda, ISS, contratos e notas. Sem prova, o pagamento pode não contar.",
+     "base": "Lei 8.212/1991, art. 45-A; IN 128/2022, arts. 98 a 106",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "nao-facultativo",
+     "texto": "Não é período de facultativo já fora da qualidade de segurado",
+     "regra": {
+      "nao": {
+       "v": "trabalho",
+       "op": "==",
+       "n": "facultativo"
+      }
+     },
+     "peso": "importante",
+     "seNao": "Facultativo só paga atrasado enquanto ainda tem qualidade de segurado.",
+     "base": "Decreto 3.048/1999, art. 11; IN 128/2022, art. 185",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "simular",
+     "texto": "O pagamento realmente muda o direito",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Simule antes. Indenização não conta para carência.",
+     "base": "IN 128/2022, art. 194",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-atividade",
+     "nome": "Prova do trabalho por conta própria na época",
+     "nivel": "obrigatorio",
+     "paraQue": "Autorizar o recolhimento do período",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Imposto de renda com a ocupação e a renda",
+       "forca": "forte",
+       "obs": "Da época"
+      },
+      {
+       "nome": "Inscrição e pagamento de ISS",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Alvará de funcionamento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Contrato social com retirada de pró-labore",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "RPA ou recibo de serviço",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Contrato de prestação de serviço",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Notas fiscais",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CCMEI e declaração anual do MEI",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Registro em conselho profissional",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "CNH com atividade remunerada e documento do veículo",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Declaração de cooperativa ou sindicato com base em registros",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Fichas de clientes, agenda, anúncios antigos",
+       "forca": "fraca",
+       "obs": "Reforço"
+      },
+      {
+       "nome": "Declaração de testemunha",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 94, 95 e 98 a 106",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-rural",
+     "nome": "Prova de trabalho rural em família",
+     "nivel": "recomendado",
+     "paraQue": "Indenizar tempo rural",
+     "quando": {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     "quandoTexto": "Quando o período é rural.",
+     "variacoes": [
+      {
+       "nome": "Autodeclaração rural homologada",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Notas de venda de produção",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CAF ou DAP",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Contrato de arrendamento, parceria ou comodato",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Escritura, CCIR ou ITR",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Certidões com profissão de lavrador",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Ficha de sindicato rural",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Lei 8.213/1991, arts. 38-B e 106",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "requerimento-calculo",
+     "nome": "Pedido de cálculo da indenização",
+     "nivel": "obrigatorio",
+     "paraQue": "Fazer o INSS gerar a guia",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Anexo VII da IN 128 preenchido",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Petição com os meses que quer pagar",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Cálculo no SAL",
+       "forca": "media",
+       "obs": "Só para atraso de até 5 anos"
+      }
+     ],
+     "base": "IN 128/2022, arts. 98 a 105",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "cnis",
+     "nome": "CNIS completo",
+     "nivel": "recomendado",
+     "paraQue": "Mostrar lacunas e a primeira contribuição em dia",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "CNIS completo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carnês antigos",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Lei 8.213/1991, art. 29-A",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "guia-paga",
+     "nome": "Guias pagas",
+     "nivel": "recomendado",
+     "paraQue": "Comprovar a quitação",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "GPS paga",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "DAS-MEI paga",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Termo de parcelamento quitado",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Parcelamento em andamento",
+       "forca": "fraca",
+       "obs": "Ainda não conta"
+      }
+     ],
+     "base": "IN 128/2022, art. 104",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Um documento por ano do período",
+    "Simulação com e sem o período",
+    "Pagar só os meses que fazem diferença"
+   ],
+   "negativas": [
+    {
+     "motivo": "Atividade não provada",
+     "comoEvitar": "Peça primeiro o reconhecimento da atividade; pague depois."
+    },
+    {
+     "motivo": "Pagamento feito após o óbito",
+     "comoEvitar": "Não vale para gerar pensão."
+    },
+    {
+     "motivo": "Contou com a indenização para carência",
+     "comoEvitar": "Só conta como tempo. Para carência, vale o pagamento a partir da primeira guia em dia."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Atraso de 2 anos, com inscrição e primeira guia em dia",
+     "oQueFazer": "Calcule direto no SAL e pague."
+    },
+    {
+     "situacao": "Período de 1998, autônomo",
+     "oQueFazer": "Prove a atividade e peça o cálculo da indenização."
+    },
+    {
+     "situacao": "Rural antes de 11/1991 no INSS",
+     "oQueFazer": "Conta como tempo sem pagar, mas não como carência. A indenização é para regime próprio."
+    },
+    {
+     "situacao": "Quer usar em regra de transição da reforma",
+     "oQueFazer": "O efeito de pagamento feito após a reforma está em discussão no STF (Tema 1329). Confira antes de pagar."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Atrasado conta para carência?",
+     "r": "Só se for pago depois da primeira contribuição em dia e sem perda da qualidade. Indenização não conta.",
+     "base": "IN 128/2022, arts. 191, 192 e 194",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Pagar atrasado recupera a qualidade de segurado?",
+     "r": "Autônomo e MEI: se pago antes do fato que gera o benefício. Pagamento depois não ajuda.",
+     "base": "IN 128/2022, art. 185",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Vale para as regras de transição da reforma?",
+     "r": "Há repercussão geral no STF (Tema 1329). Não achei decisão final.",
+     "base": "STF, RE 1.508.285",
+     "confianca": "conferir"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "Lei 8.212/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 8.213/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Decreto 3.048/1999 compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "ctc",
+   "nome": "Certidão de Tempo de Contribuição (CTC)",
+   "resumo": "Documento que leva o tempo do INSS para o regime próprio do servidor. Também há serviço para revisar e para cancelar a certidão.",
+   "quem": [
+    "Servidor efetivo com tempo antigo no INSS",
+    "Quem tem cargo em mais de um ente público",
+    "Aposentado do INSS com contribuições depois da aposentadoria",
+    "Quem tem CTC não usada e quer trazer o tempo de volta"
+   ],
+   "valor": "Gratuita. O ganho é o tempo contado no outro regime.",
+   "duracao": "Sem prazo de validade. O serviço informa até 45 dias para a resposta.",
+   "comoPedir": "Meu INSS, em \"Do que você precisa?\", busque \"Certidão de tempo de contribuição\". Para corrigir, escolha a revisão da CTC; para desistir, o cancelamento.",
+   "requisitos": [
+    {
+     "id": "rpps",
+     "texto": "Tem ou terá vínculo com regime próprio",
+     "regra": {
+      "alguma": [
+       {
+        "v": "regime_proprio",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "trabalho",
+        "op": "==",
+        "n": "servidor"
+       }
+      ]
+     },
+     "peso": "eliminatorio",
+     "seNao": "Sem regime próprio, a CTC não serve. Para o próprio INSS basta o CNIS.",
+     "base": "Lei 8.213/1991, art. 94; IN 128/2022, art. 511",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "nao-usado",
+     "texto": "O tempo pedido não foi usado em benefício do INSS",
+     "regra": null,
+     "peso": "eliminatorio",
+     "seNao": "Peça só os períodos livres. O aposentado pode levar os meses posteriores ao início da aposentadoria.",
+     "base": "Lei 8.213/1991, art. 96; IN 128/2022, art. 514",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "minimo",
+     "texto": "Os meses alcançam o mínimo e estão pagos",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Complemente os meses abaixo do mínimo e quite indenizações antes.",
+     "base": "IN 128/2022, arts. 511 a 516",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "complemento-20",
+     "texto": "Quem pagou 5%, 11% ou MEI complementou até 20%",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Peça a complementação antes da certidão.",
+     "base": "Lei 8.212/1991, art. 21, § 3º; IN 128/2022, art. 514",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-servidor",
+     "nome": "Prova do vínculo com o órgão público",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar para qual regime vai o tempo",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Declaração do órgão com cargo, matrícula, regime e CNPJ",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Contracheque recente",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Portaria de nomeação e termo de posse",
+       "forca": "media",
+       "obs": "Mostra o ingresso, não se segue na ativa"
+      },
+      {
+       "nome": "Certidão funcional",
+       "forca": "forte",
+       "obs": ""
+      }
+     ],
+     "base": "Serviço gov.br de CTC; IN 128/2022, art. 511",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "cnis",
+     "nome": "CNIS sem pendências",
+     "nivel": "recomendado",
+     "paraQue": "Evitar certidão incompleta",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "CNIS completo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS e carnês dos períodos que faltam",
+       "forca": "forte",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 10 a 23",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "divisao",
+     "nome": "Definição de quais períodos vão para qual órgão",
+     "nivel": "recomendado",
+     "paraQue": "Fracionar corretamente",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Tabela com datas e órgão de destino",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Texto no campo de observações",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, art. 511",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-especial",
+     "nome": "Prova de atividade especial",
+     "nivel": "opcional",
+     "paraQue": "Constar o período especial na certidão",
+     "quando": {
+      "v": "anos_especial",
+      "op": ">",
+      "n": 0
+     },
+     "quandoTexto": "Quem trabalhou com agente nocivo. O tempo sai sem conversão.",
+     "variacoes": [
+      {
+       "nome": "PPP",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "LTCAT",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Formulários antigos (SB-40, DSS-8030, DIRBEN-8030)",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Lei 8.213/1991, art. 96, IX",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "ctc-original",
+     "nome": "CTC original e declaração do órgão",
+     "nivel": "recomendado",
+     "paraQue": "Revisar ou cancelar",
+     "quando": null,
+     "quandoTexto": "Só em revisão ou cancelamento.",
+     "variacoes": [
+      {
+       "nome": "CTC original e declaração de que não foi averbada",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Declaração do órgão dizendo quais períodos foram usados",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Número da CTC",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 517 a 519",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-rural-indenizado",
+     "nome": "Indenização do período rural",
+     "nivel": "opcional",
+     "paraQue": "Incluir tempo rural",
+     "quando": {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     "quandoTexto": "Quem quer levar tempo rural.",
+     "variacoes": [
+      {
+       "nome": "Guia da indenização quitada",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Rural sem indenização",
+       "forca": "fraca",
+       "obs": "Não entra na CTC"
+      }
+     ],
+     "base": "Lei 8.213/1991, art. 96, IV",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "CNIS corrigido antes",
+    "Pedir só o período que o outro regime vai aproveitar",
+    "Conferir a certidão linha a linha antes de entregar ao órgão"
+   ],
+   "negativas": [
+    {
+     "motivo": "Já existe CTC",
+     "comoEvitar": "Ela é única. Use a revisão."
+    },
+    {
+     "motivo": "Não provou ser servidor",
+     "comoEvitar": "Anexe declaração ou contracheque recente."
+    },
+    {
+     "motivo": "Tempo concomitante com o do regime próprio",
+     "comoEvitar": "Ele não pode ser contado duas vezes. Peça os demais períodos."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Dois cargos em entes diferentes",
+     "oQueFazer": "Peça a certidão fracionada para até dois órgãos."
+    },
+    {
+     "situacao": "Recebe auxílio-acidente",
+     "oQueFazer": "A emissão da CTC encerra o auxílio-acidente. Compare antes."
+    },
+    {
+     "situacao": "Servidor falecido",
+     "oQueFazer": "Dependentes ou herdeiros podem pedir."
+    },
+    {
+     "situacao": "Trazer tempo do estado para o INSS",
+     "oQueFazer": "Peça a CTC no órgão de origem e entregue o original ao INSS."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Posso converter tempo especial na CTC?",
+     "r": "Não. O período aparece como especial, sem o acréscimo.",
+     "base": "Lei 8.213/1991, art. 96; IN 128/2022, arts. 511 a 516",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Posso revisar uma CTC antiga?",
+     "r": "Sim, a qualquer tempo, se os períodos a mudar não foram usados pelo outro regime.",
+     "base": "IN 128/2022, art. 517",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Multa na indenização rural antiga?",
+     "r": "A Lei 15.363/2026 tirou a multa da indenização de tempo anterior à filiação obrigatória.",
+     "base": "Lei 8.213/1991, art. 96, § 2º",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 8.213/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: solicitar CTC",
+     "url": "https://www.gov.br/pt-br/servicos/solicitar-certidao-por-tempo-de-contribuicao",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: revisão de CTC",
+     "url": "https://www.gov.br/pt-br/servicos/solicitar-revisao-de-certidao-de-tempo-de-contribuicao",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: cancelar CTC",
+     "url": "https://www.gov.br/pt-br/servicos/cancelar-certidao-de-tempo-de-contribuicao",
+     "oficial": true
+    },
+    {
+     "titulo": "IN PRES/INSS 212, de 06/08/2026",
+     "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-pres/inss-n-212-de-6-de-agosto-de-2026-724654838",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "revisao-administrativa",
+   "nome": "Revisão administrativa de benefício",
+   "resumo": "Pede ao INSS que refaça um benefício já concedido: salário esquecido, tempo não contado, dependente fora ou regra melhor. O limite é de 10 anos e as diferenças alcançam os últimos 5.",
+   "quem": [
+    "Aposentado com salário ou emprego fora do cálculo",
+    "Quem ganhou ação trabalhista depois de se aposentar",
+    "Quem tinha direito a regra melhor na data do pedido",
+    "Pensionista que quer corrigir a aposentadoria de origem para aumentar a pensão"
+   ],
+   "valor": "Nova renda, se maior, e diferenças. Com documento novo, valem do pedido de revisão; sem documento novo, do início do benefício, limitadas a 5 anos.",
+   "duracao": "A página do serviço indica média de 30 dias; pode demorar mais.",
+   "comoPedir": "Meu INSS, em \"Do que você precisa?\", busque \"Revisão\". Anexe a petição, o cálculo e os documentos.",
+   "requisitos": [
+    {
+     "id": "tem-beneficio",
+     "texto": "Há benefício concedido",
+     "regra": {
+      "alguma": [
+       {
+        "v": "recebe",
+        "op": "em",
+        "n": [
+         "inss",
+         "bpc"
+        ]
+       },
+       {
+        "v": "resultado_pedido",
+        "op": "==",
+        "n": "concedido_errado"
+       }
+      ]
+     },
+     "peso": "eliminatorio",
+     "seNao": "Se foi negado, o caminho é recurso em 30 dias ou novo pedido.",
+     "base": "IN 128/2022, art. 583",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "dez-anos",
+     "texto": "Não passaram 10 anos",
+     "regra": {
+      "v": "anos_concessao",
+      "op": "<=",
+      "n": 10
+     },
+     "peso": "eliminatorio",
+     "seNao": "Confira se o pedido não é de simples reajuste, que não tem esse limite. A contagem começa no dia 1º do mês seguinte ao primeiro pagamento.",
+     "base": "Lei 8.213/1991, art. 103; IN 128/2022, arts. 592 a 594",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "ganho",
+     "texto": "O novo cálculo é melhor",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Simule antes. A revisão reexamina a concessão e pode reduzir o valor.",
+     "base": "IN 128/2022, art. 584",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "erro-apontado",
+     "texto": "Dá para apontar o erro",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Peça a cópia do processo e a carta de concessão com a memória de cálculo.",
+     "base": "IN 128/2022, art. 583",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "numero-beneficio",
+     "nome": "Número do benefício e carta de concessão",
+     "nivel": "obrigatorio",
+     "paraQue": "Identificar o benefício e o cálculo usado",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carta de concessão com memória de cálculo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Número do benefício no extrato de pagamento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Declaração de benefício do Meu INSS",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Serviço gov.br de revisão",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "peticao",
+     "nome": "Petição dizendo o erro e o que se pede",
+     "nivel": "recomendado",
+     "paraQue": "Direcionar a análise",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Petição com tabela: item, como está, como deve ficar, documento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carta simples assinada",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Pedido genérico de revisão",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, art. 583",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-nova",
+     "nome": "Prova do que ficou de fora",
+     "nivel": "recomendado",
+     "paraQue": "Mudar tempo, salário ou dependente",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "CTPS, FGTS, ficha de registro ou TRCT",
+       "forca": "forte",
+       "obs": "Emprego não contado"
+      },
+      {
+       "nome": "Holerites ou ficha financeira",
+       "forca": "forte",
+       "obs": "Salário errado"
+      },
+      {
+       "nome": "Sentença trabalhista com cálculos e provas",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "PPP ou LTCAT",
+       "forca": "forte",
+       "obs": "Tempo especial"
+      },
+      {
+       "nome": "Guias pagas",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTC de outro regime",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Laudos antigos",
+       "forca": "media",
+       "obs": "Deficiência ou data da incapacidade"
+      },
+      {
+       "nome": "Certidão de casamento, nascimento ou união estável",
+       "forca": "forte",
+       "obs": "Dependente"
+      },
+      {
+       "nome": "Documento já entregue no pedido original",
+       "forca": "forte",
+       "obs": "Mostra que o INSS já podia ter contado"
+      }
+     ],
+     "base": "IN 128/2022, arts. 583 a 586",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "copia-processo",
+     "nome": "Cópia do processo original",
+     "nivel": "recomendado",
+     "paraQue": "Ver o que foi analisado",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Processo completo em PDF",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Só a carta de concessão",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, art. 523",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "calculo",
+     "nome": "Cálculo da renda correta",
+     "nivel": "opcional",
+     "paraQue": "Mostrar a vantagem",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Simulação do Meu INSS",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Planilha com salários corrigidos",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Conta manual",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, art. 584",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Separar o que já estava no processo do que é novo",
+    "Pedir a regra mais vantajosa de forma expressa",
+    "Protocolar antes de completar 10 anos"
+   ],
+   "negativas": [
+    {
+     "motivo": "Passou de 10 anos",
+     "comoEvitar": "Marque a data-limite ao cadastrar o cliente."
+    },
+    {
+     "motivo": "Sem elemento novo e sem apontar o erro",
+     "comoEvitar": "Faça a tabela de erros."
+    },
+    {
+     "motivo": "Benefício já julgado pelo CRPS ou pela Justiça",
+     "comoEvitar": "Só com elementos novos."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Foi negado e agora achou documento",
+     "oQueFazer": "Faça novo pedido, e não revisão. Se ainda houver prazo, compare com o recurso, que guarda a data antiga."
+    },
+    {
+     "situacao": "Quer trocar de tipo de aposentadoria",
+     "oQueFazer": "Depois do primeiro pagamento, em regra não pode."
+    },
+    {
+     "situacao": "Reclamatória ganha após a aposentadoria",
+     "oQueFazer": "Peça revisão com a sentença, os cálculos e a prova da época."
+    },
+    {
+     "situacao": "Pensionista",
+     "oQueFazer": "Pode pedir a revisão da aposentadoria de origem para aumentar a pensão."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "O valor pode cair?",
+     "r": "Pode, porque a primeira revisão reexamina a concessão. Simule antes.",
+     "base": "IN 128/2022, art. 584",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Recebo quanto de atrasado?",
+     "r": "No máximo os últimos 5 anos. Com documento novo, a partir do pedido de revisão.",
+     "base": "Lei 8.213/1991, art. 103, parágrafo único; IN 128/2022, art. 586",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "O limite de 10 anos vale para benefício negado?",
+     "r": "A lei cita a negativa, mas há decisão do STF (ADI 6096) sobre esse trecho. Confira o alcance.",
+     "base": "Lei 8.213/1991, art. 103; ADI 6096",
+     "confianca": "conferir"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 8.213/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Decreto 3.048/1999 compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: revisão de benefício",
+     "url": "https://www.gov.br/pt-br/servicos/solicitar-revisao-de-beneficio",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "recurso-ordinario",
+   "nome": "Recurso ordinário à Junta de Recursos (CRPS)",
+   "resumo": "Contesta a decisão do INSS que negou, cessou ou calculou errado. Vai para a Junta de Recursos, órgão administrativo. O prazo é de 30 dias corridos da ciência.",
+   "quem": [
+    "Quem teve benefício negado",
+    "Quem teve benefício cortado",
+    "Quem teve o valor calculado a menos",
+    "Quem teve acerto de CNIS ou CTC negado"
+   ],
+   "valor": "Se ganhar, em regra vale a data do pedido original, com os atrasados. Se a vitória depender de documento novo entregue no recurso, os efeitos valem da entrega dele (IN 128, art. 582).",
+   "duracao": "O regimento prevê julgamento em até 365 dias. Os prazos do acordo do STF para o INSS não valem para recursos.",
+   "comoPedir": "Meu INSS, busque \"Recurso ordinário\", escolha o benefício e anexe as razões por escrito e os documentos. Alternativa: 135.",
+   "requisitos": [
+    {
+     "id": "negado",
+     "texto": "Há decisão do INSS com a qual não concorda",
+     "regra": {
+      "v": "resultado_pedido",
+      "op": "em",
+      "n": [
+       "negado_inss",
+       "concedido_errado"
+      ]
+     },
+     "peso": "eliminatorio",
+     "seNao": "Sem decisão, acompanhe a análise. Se já foi negado pela Junta, veja o recurso especial.",
+     "base": "IN 128/2022, art. 578",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prazo",
+     "texto": "Está dentro dos 30 dias corridos",
+     "regra": {
+      "v": "dias_decisao",
+      "op": "<=",
+      "n": 30
+     },
+     "peso": "importante",
+     "seNao": "Fora do prazo, avalie novo pedido. A Junta pode relevar o atraso se o direito for líquido e certo, e o INSS não pode recusar o protocolo.",
+     "base": "Decreto 3.048/1999, art. 305, § 1º; IN 128/2022, arts. 578 a 580; Regimento do CRPS, arts. 77 e 78",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "merito",
+     "texto": "A decisão não foi de arquivamento ou desistência",
+     "regra": null,
+     "peso": "eliminatorio",
+     "seNao": "Arquivamento por falta de documento não admite recurso: faça novo pedido completo.",
+     "base": "Decreto 3.048/1999, art. 176; IN 128/2022, art. 578, § 2º",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "sem-acao",
+     "texto": "Não há ação judicial com o mesmo pedido",
+     "regra": null,
+     "peso": "eliminatorio",
+     "seNao": "A ação igual equivale a desistir do recurso.",
+     "base": "Regimento do CRPS, art. 86",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante. Dê poderes para recorrer, desistir e ter acesso a cópias.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "razoes",
+     "nome": "Razões do recurso por escrito",
+     "nivel": "obrigatorio",
+     "paraQue": "Dizer por que a decisão está errada",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Petição com fato, prova, norma e pedido",
+       "forca": "forte",
+       "obs": "Rebata o motivo exato da negativa"
+      },
+      {
+       "nome": "Carta simples escrita pela pessoa",
+       "forca": "media",
+       "obs": "É aceita, mas detalhe os motivos"
+      },
+      {
+       "nome": "Formulário só com \"não concordo\"",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "Portaria 996/2022, art. 12; Carta de Serviços",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "decisao",
+     "nome": "Carta de indeferimento e número do pedido",
+     "nivel": "obrigatorio",
+     "paraQue": "Identificar o que se contesta",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Comunicação da decisão",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Número do benefício ou protocolo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Processo completo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Print do Meu INSS",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Portaria 996/2022, art. 12",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-negativa",
+     "nome": "Prova que derruba o motivo da negativa",
+     "nivel": "recomendado",
+     "paraQue": "Resolver o ponto que faltou",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "CTPS, FGTS, holerite",
+       "forca": "forte",
+       "obs": "Falta de tempo ou vínculo"
+      },
+      {
+       "nome": "Prova de desemprego: SINE ou seguro-desemprego",
+       "forca": "forte",
+       "obs": "Falta de qualidade de segurado"
+      },
+      {
+       "nome": "Notas, CAF, autodeclaração",
+       "forca": "forte",
+       "obs": "Atividade rural"
+      },
+      {
+       "nome": "Laudo com CID, data, limitações, assinatura e CRM",
+       "forca": "forte",
+       "obs": "Incapacidade ou deficiência"
+      },
+      {
+       "nome": "Provas de convivência ou dependência",
+       "forca": "forte",
+       "obs": "Pensão"
+      },
+      {
+       "nome": "Comprovantes de renda e CadÚnico",
+       "forca": "forte",
+       "obs": "BPC"
+      },
+      {
+       "nome": "PPP e LTCAT",
+       "forca": "forte",
+       "obs": "Tempo especial"
+      },
+      {
+       "nome": "Documento já entregue e ignorado",
+       "forca": "forte",
+       "obs": "Aponte a página"
+      },
+      {
+       "nome": "Declaração particular",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 578 a 580",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-prazo",
+     "nome": "Prova da data em que soube da decisão",
+     "nivel": "recomendado",
+     "paraQue": "Mostrar que está no prazo",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Tela do Meu INSS com a data da ciência",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carta com aviso de recebimento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Prova de sistema fora do ar ou feriado local",
+       "forca": "media",
+       "obs": "Prorroga para o dia útil seguinte"
+      }
+     ],
+     "base": "Regimento do CRPS, arts. 78 e 80",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "enunciados",
+     "nome": "Enunciados do CRPS e normas do INSS",
+     "nivel": "opcional",
+     "paraQue": "Reforçar o argumento",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Enunciado do CRPS sobre o tema",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Artigo da IN 128 aplicável",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Decisão de outro processo",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Regimento do CRPS",
+     "confianca": "conferir"
+    }
+   ],
+   "reforcam": [
+    "Baixar o processo antes de escrever",
+    "Uma prova para cada motivo da negativa",
+    "Pedir a regra mais vantajosa e a reafirmação da data do pedido",
+    "Pedir sustentação oral nas razões, se for útil"
+   ],
+   "negativas": [
+    {
+     "motivo": "Fora do prazo",
+     "comoEvitar": "Agende aviso no 20º e no 27º dia após a ciência."
+    },
+    {
+     "motivo": "Recurso genérico",
+     "comoEvitar": "Rebata cada motivo da carta."
+    },
+    {
+     "motivo": "Recurso contra revisão sem documento novo",
+     "comoEvitar": "A partir de 2026 o CRPS pode não conhecer: recorra direto da negativa original, no prazo."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "O prazo termina no sábado",
+     "oQueFazer": "Passa para o primeiro dia útil."
+    },
+    {
+     "situacao": "A decisão só está no Meu INSS",
+     "oQueFazer": "A ciência é presumida 5 dias após a disponibilização se não houver consulta antes."
+    },
+    {
+     "situacao": "Achou documento novo e a negativa estava certa",
+     "oQueFazer": "Novo pedido costuma ser mais simples, mas vale da nova data e só pode ser feito após os 30 dias, salvo incapacidade."
+    },
+    {
+     "situacao": "Quer desistir",
+     "oQueFazer": "Só antes do julgamento e por escrito."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Se eu juntar documento novo no recurso, perco os atrasados?",
+     "r": "Os efeitos financeiros passam a contar da entrega do documento novo. Por isso vale entregar tudo já no primeiro pedido.",
+     "base": "IN 128/2022, art. 582",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "São dias úteis?",
+     "r": "Não. São corridos: exclui o dia da ciência e inclui o último, prorrogando se não houver expediente.",
+     "base": "IN 128/2022, art. 597; Regimento do CRPS, art. 78",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Procurador não advogado pode recorrer?",
+     "r": "O regimento fala em representante constituído e em procurador habilitado. O serviço pede procuração, documento e CPF.",
+     "base": "Regimento do CRPS, arts. 79 e 81; Carta de Serviços",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Posso fazer novo pedido durante o recurso?",
+     "r": "A regra de 2026 exige decisão anterior e fim dos 30 dias do recurso. Não ficou claro se bloqueia durante o recurso já aberto.",
+     "base": "IN 128/2022, art. 576-A",
+     "confianca": "conferir"
+    },
+    {
+     "p": "Quem julga pode pedir mais documentos?",
+     "r": "Sim, por diligência de 30 dias, prorrogável por mais 30.",
+     "base": "Regimento do CRPS, art. 75, § 6º",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Decreto 3.048/1999 compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Regimento Interno do CRPS consolidado",
+     "url": "https://www.gov.br/previdencia/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/conselho-de-recursos-da-previdencia-social/regimento-interno-instrucao-normativa-portarias/regimento-interno-do-crps-consolidado-ate-20-03-2026.pdf",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: recurso ordinário",
+     "url": "https://www.gov.br/pt-br/servicos/apresentar-recurso-ordinario-inicial",
+     "oficial": true
+    },
+    {
+     "titulo": "Carta de Serviços do INSS (14/03/2025)",
+     "url": "https://www.gov.br/inss/pt-br/centrais-de-conteudo/publicacoes/outras/carta-de-servicos-instituto-nacional-do-seguro-social-2025-03-14-16-30-42-164166.pdf",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "recurso-especial",
+   "nome": "Recurso especial à Câmara de Julgamento (CRPS)",
+   "resumo": "Segunda e última instância comum na via administrativa. Contesta a decisão da Junta de Recursos em 30 dias. Não cabe em matéria só médica.",
+   "quem": [
+    "Quem perdeu na Junta por motivo que não é só médico",
+    "Quem ganhou em parte",
+    "Quem precisa responder a recurso do INSS (contrarrazões)"
+   ],
+   "valor": "Se ganhar, vale o que a Câmara fixar, em regra desde o pedido original.",
+   "duracao": "Não há prazo garantido na prática. O recurso apresentado no prazo suspende os efeitos da decisão da Junta.",
+   "comoPedir": "Meu INSS, busque \"Recurso especial\" (o serviço completo é \"Recurso Especial ou Incidente - Alteração de Acórdão\"). Informe o protocolo do recurso ordinário e o tipo de petição.",
+   "requisitos": [
+    {
+     "id": "perdeu-junta",
+     "texto": "A Junta de Recursos decidiu contra, no todo ou em parte",
+     "regra": {
+      "v": "resultado_pedido",
+      "op": "==",
+      "n": "negado_junta"
+     },
+     "peso": "eliminatorio",
+     "seNao": "Se a decisão é do INSS, o caminho é o recurso ordinário.",
+     "base": "Regimento do CRPS, art. 90; IN 128/2022, art. 579",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "nao-medico",
+     "texto": "O tema não é exclusivamente médico",
+     "regra": {
+      "v": "materia_medica",
+      "op": "==",
+      "n": false
+     },
+     "peso": "eliminatorio",
+     "seNao": "A Junta decide sozinha matéria médica. Avalie embargos, se houver omissão ou erro, ou novo pedido com laudos novos.",
+     "base": "Regimento do CRPS, art. 89, § 3º",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prazo",
+     "texto": "Está dentro dos 30 dias corridos",
+     "regra": {
+      "v": "dias_decisao",
+      "op": "<=",
+      "n": 30
+     },
+     "peso": "importante",
+     "seNao": "Fora do prazo, demonstre direito líquido e certo ou faça novo pedido.",
+     "base": "IN 128/2022, art. 579; Regimento do CRPS, arts. 77, 78 e 112",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante. Confirme poderes para recurso.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "razoes",
+     "nome": "Razões do recurso especial",
+     "nivel": "obrigatorio",
+     "paraQue": "Atacar os fundamentos do acórdão",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Petição que rebate cada fundamento do acórdão",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Cópia do recurso ordinário sem mudança",
+       "forca": "fraca",
+       "obs": "Não responde à decisão da Junta"
+      },
+      {
+       "nome": "Embargos de declaração",
+       "forca": "media",
+       "obs": "Só para omissão, contradição, obscuridade ou erro material"
+      }
+     ],
+     "base": "Portaria 996/2022, art. 12; Regimento do CRPS, arts. 90 e 92",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "acordao",
+     "nome": "Acórdão da Junta e número do recurso",
+     "nivel": "obrigatorio",
+     "paraQue": "Identificar a decisão",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Acórdão completo com voto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Protocolo do recurso ordinário",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Processo completo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Só o resumo do andamento",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "Portaria 996/2022, art. 12, § 3º",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-complementar",
+     "nome": "Prova do ponto que a Junta considerou fraco",
+     "nivel": "recomendado",
+     "paraQue": "Mudar a conclusão",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Documento da época que faltava",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Documento já juntado, com a página indicada",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Resposta de empresa ou órgão público",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Declaração particular",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "Regimento do CRPS, art. 90",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-prazo",
+     "nome": "Prova da data da ciência do acórdão",
+     "nivel": "recomendado",
+     "paraQue": "Mostrar que está no prazo",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Tela do Meu INSS com a data",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "E-mail ou carta de intimação",
+       "forca": "forte",
+       "obs": ""
+      }
+     ],
+     "base": "Regimento do CRPS, arts. 78 e 80",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "divergencia",
+     "nome": "Decisões e enunciados do CRPS no mesmo sentido",
+     "nivel": "opcional",
+     "paraQue": "Mostrar que o entendimento é outro",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Enunciado do Conselho Pleno",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Acórdão de outra Câmara em caso igual",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Parecer vinculante",
+       "forca": "forte",
+       "obs": ""
+      }
+     ],
+     "base": "Regimento do CRPS, arts. 91 e 114",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Mostrar documento que a Junta não analisou",
+    "Apontar enunciado do CRPS não aplicado",
+    "Pedir sustentação oral e entregar memorial"
+   ],
+   "negativas": [
+    {
+     "motivo": "Tema só médico",
+     "comoEvitar": "Confira a matéria antes de protocolar."
+    },
+    {
+     "motivo": "Repetiu o recurso anterior",
+     "comoEvitar": "Responda aos fundamentos do acórdão."
+    },
+    {
+     "motivo": "Existe ação judicial igual",
+     "comoEvitar": "O recurso não será julgado."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Acórdão esqueceu um documento",
+     "oQueFazer": "Embargos em 30 dias. Eles interrompem o prazo do recurso especial."
+    },
+    {
+     "situacao": "O INSS recorreu",
+     "oQueFazer": "Apresente contrarrazões em 30 dias."
+    },
+    {
+     "situacao": "Ganhou na Junta e o INSS não cumpriu",
+     "oQueFazer": "Verifique se houve recurso do INSS. O prazo dele para cumprir é de 30 dias."
+    },
+    {
+     "situacao": "Perdeu na Câmara",
+     "oQueFazer": "Em regra acaba a via administrativa. Restam embargos e pedidos de uniformização em casos restritos, ou novo pedido com prova nova."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Qual o prazo dos embargos?",
+     "r": "30 dias pelo regimento de 2026. A Portaria 996 do INSS ainda cita 10 dias. Por segurança, faça em até 10.",
+     "base": "Regimento do CRPS, art. 92, § 2º; Portaria 996/2022, art. 14, § 3º",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Como falar no julgamento?",
+     "r": "Peça nas razões, até a pauta, ou pelo Fala.BR até 3 dias úteis antes. São 8 minutos.",
+     "base": "Regimento do CRPS, art. 81",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "Regimento Interno do CRPS consolidado",
+     "url": "https://www.gov.br/previdencia/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/conselho-de-recursos-da-previdencia-social/regimento-interno-instrucao-normativa-portarias/regimento-interno-do-crps-consolidado-ate-20-03-2026.pdf",
+     "oficial": true
+    },
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: recurso especial ou incidente",
+     "url": "https://www.gov.br/pt-br/servicos/apresentar-recurso-especial-ou-incidente-alteracao-de-acordao",
+     "oficial": true
+    },
+    {
+     "titulo": "Carta de Serviços do INSS (14/03/2025)",
+     "url": "https://www.gov.br/inss/pt-br/centrais-de-conteudo/publicacoes/outras/carta-de-servicos-instituto-nacional-do-seguro-social-2025-03-14-16-30-42-164166.pdf",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "copia-processo",
+   "nome": "Cópia de processo do INSS",
+   "resumo": "Obtém tudo o que foi juntado e decidido num pedido. É o primeiro passo antes de recurso, revisão ou novo pedido.",
+   "quem": [
+    "Quem teve pedido negado e quer saber o motivo real",
+    "Quem vai pedir revisão",
+    "Dependente ou herdeiro de pessoa falecida",
+    "Quem perdeu documentos entregues ao INSS"
+   ],
+   "valor": "Gratuita no Meu INSS.",
+   "duracao": "Se o processo está digital, sai na hora. Se não, a página do serviço indica média de 45 dias.",
+   "comoPedir": "Meu INSS, \"Consultar Pedidos\", \"Detalhar\", \"Baixar Processo\". Se não aparecer, busque \"Cópia\" em \"Do que você precisa?\".",
+   "requisitos": [
+    {
+     "id": "ja-pediu",
+     "texto": "Já existe pedido ou benefício no INSS",
+     "regra": {
+      "alguma": [
+       {
+        "v": "recebe",
+        "op": "em",
+        "n": [
+         "inss",
+         "bpc"
+        ]
+       },
+       {
+        "v": "resultado_pedido",
+        "op": "em",
+        "n": [
+         "em_analise",
+         "negado_inss",
+         "concedido_errado",
+         "concedido_certo",
+         "negado_junta",
+         "negado_camara"
+        ]
+       }
+      ]
+     },
+     "peso": "eliminatorio",
+     "seNao": "Sem pedido anterior não há processo. Baixe só o CNIS.",
+     "base": "Portaria 993/2022, art. 115",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "legitimado",
+     "texto": "Quem pede é o titular, o representante ou o procurador",
+     "regra": null,
+     "peso": "eliminatorio",
+     "seNao": "Junte procuração com poder expresso para obter cópias.",
+     "base": "IN 128/2022, art. 523, § 1º; Portaria 993/2022, art. 115",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante. Inclua poder expresso para obter cópias, laudos médicos e avaliação social.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "numero",
+     "nome": "Número do processo",
+     "nivel": "obrigatorio",
+     "paraQue": "Localizar o processo",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Número do benefício (NB)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Número do protocolo do requerimento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Número da CTC",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Número do seguro-defeso",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CPF e tipo de pedido com data aproximada",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Serviço gov.br de cópia de processo",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "consentimento-laudos",
+     "nome": "Consentimento para acesso a laudos",
+     "nivel": "recomendado",
+     "paraQue": "Liberar laudo médico e avaliação social",
+     "quando": {
+      "alguma": [
+       {
+        "v": "incapacidade",
+        "op": "!=",
+        "n": "nao"
+       },
+       {
+        "v": "impedimento_2anos",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "deficiencia",
+        "op": "!=",
+        "n": "nao"
+       }
+      ]
+     },
+     "quandoTexto": "Incapacidade, deficiência ou BPC.",
+     "variacoes": [
+      {
+       "nome": "Autorização assinada citando laudo médico e social",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Cláusula expressa na procuração",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Procuração genérica",
+       "forca": "fraca",
+       "obs": "Pode sair cópia sem os laudos"
+      }
+     ],
+     "base": "Portaria 993/2022, art. 115, § 2º",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "prova-herdeiro",
+     "nome": "Óbito e prova de dependente ou herdeiro",
+     "nivel": "recomendado",
+     "paraQue": "Pedir cópia de quem faleceu",
+     "quando": {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     "quandoTexto": "Quando o titular faleceu.",
+     "variacoes": [
+      {
+       "nome": "Certidão de óbito",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Certidão de casamento ou nascimento",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Prova de união estável",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Termo de inventariante",
+       "forca": "forte",
+       "obs": ""
+      }
+     ],
+     "base": "Portaria 993/2022, art. 115, § 4º",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Baixar o PDF completo, e não só a carta",
+    "Pedir a cópia logo após a decisão, porque o prazo do recurso segue correndo"
+   ],
+   "negativas": [
+    {
+     "motivo": "Procuração sem poder para cópia",
+     "comoEvitar": "Use cláusula expressa."
+    },
+    {
+     "motivo": "Falta de consentimento para laudo",
+     "comoEvitar": "Anexe autorização própria."
+    },
+    {
+     "motivo": "Processo não localizado",
+     "comoEvitar": "Informe NB, CPF e agência do pedido."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "O prazo do recurso está acabando",
+     "oQueFazer": "Protocole o recurso com o que já tem e peça a cópia em paralelo."
+    },
+    {
+     "situacao": "Processo antigo em papel",
+     "oQueFazer": "Peça a digitalização pelo serviço de cópia."
+    },
+    {
+     "situacao": "Atendente recusa cópia a procurador não advogado",
+     "oQueFazer": "Mostre a regra que admite representante e procurador. Como alternativa, o titular baixa pelo próprio Meu INSS."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Procurador não advogado pode pedir cópia?",
+     "r": "A IN garante acesso a quem representa o interessado e o serviço pede procuração e documento do procurador. Um trecho da Portaria 993 menciona só advogado, e outro, procurador. A prática pode variar.",
+     "base": "IN 128/2022, art. 523, § 1º; Portaria 993/2022, art. 115",
+     "confianca": "conferir"
+    },
+    {
+     "p": "Posso usar a senha do cliente?",
+     "r": "Não. A regra da procuração eletrônica proíbe partilhar a senha. Use a autorização no próprio Meu INSS, que dá só consulta.",
+     "base": "Portaria Conjunta 10/2025",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "Portaria DIRBEN/INSS 993/2022 consolidada (processo administrativo)",
+     "url": "https://portalin.inss.gov.br/portaria993",
+     "oficial": true
+    },
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: cópia de processo",
+     "url": "https://www.gov.br/pt-br/servicos/solicitar-copia-de-processo-no-inss",
+     "oficial": true
+    },
+    {
+     "titulo": "Portaria Conjunta DTI/DIRBEN/INSS 10/2025 (procuração eletrônica no Meu INSS)",
+     "url": "https://www.gov.br/inss/pt-br/centrais-de-conteudo/legislacao/portarias-conjuntas/2025/ptcj10dti-dirben-inss-alterada12-6-2026.pdf",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "procurador-representante",
+   "nome": "Cadastro ou atualização de procurador e representante legal",
+   "resumo": "Cadastra no benefício quem vai receber ou agir pelo titular: procurador em caso de viagem, doença contagiosa ou dificuldade de locomoção; tutor, curador ou guardião.",
+   "quem": [
+    "Beneficiário acamado ou internado",
+    "Beneficiário em viagem ou no exterior",
+    "Beneficiário preso",
+    "Pessoa com tutor, curador ou guarda",
+    "Filho que recebe pelo pai ou mãe"
+   ],
+   "valor": "Gratuito.",
+   "duracao": "Procuração para receber vale até 12 meses e pode ser renovada. Para fazer pedidos não há validade fixa: vale o que estiver escrito.",
+   "comoPedir": "Meu INSS, busque \"Atualizar procurador\". Só para protocolar pedidos esse cadastro não é necessário: basta anexar a procuração ao requerimento.",
+   "requisitos": [
+    {
+     "id": "motivo",
+     "texto": "Há motivo aceito para outra pessoa receber",
+     "regra": {
+      "v": "quem_recebe",
+      "op": "em",
+      "n": [
+       "viagem",
+       "contagiosa",
+       "locomocao",
+       "representante"
+      ]
+     },
+     "peso": "eliminatorio",
+     "seNao": "Se é só para protocolar e acompanhar pedido, anexe a procuração ao próprio pedido.",
+     "base": "Lei 8.213/1991, art. 109; Decreto 3.048/1999, art. 156; IN 128/2022, art. 534",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "recebe",
+     "texto": "A pessoa já recebe benefício",
+     "regra": {
+      "v": "recebe",
+      "op": "em",
+      "n": [
+       "inss",
+       "bpc"
+      ]
+     },
+     "peso": "importante",
+     "seNao": "O serviço é para benefício ativo. No pedido inicial, anexe a procuração.",
+     "base": "Serviço gov.br de atualizar procurador",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "limite",
+     "texto": "O procurador não tem outra procuração para receber benefício",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Para recebimento, mais de uma procuração só com representante de asilo, sanatório e similares, ou parente de primeiro grau. Fora disso, depende do INSS.",
+     "base": "IN 128/2022, art. 538; Decreto 3.048/1999, art. 159",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "nao-impedido",
+     "texto": "O procurador não é servidor público ativo",
+     "regra": null,
+     "peso": "importante",
+     "seNao": "Servidor civil ou militar ativo só representa cônjuge, companheiro e parentes até segundo grau.",
+     "base": "Decreto 3.048/1999, art. 160; IN 128/2022, art. 532",
+     "confianca": "confirmado"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "motivo-ausencia",
+     "nome": "Prova do motivo",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar por que o titular não recebe pessoalmente",
+     "quando": {
+      "v": "quem_recebe",
+      "op": "!=",
+      "n": "representante"
+     },
+     "quandoTexto": "Procuração para receber.",
+     "variacoes": [
+      {
+       "nome": "Atestado médico de até 30 dias",
+       "forca": "forte",
+       "obs": "Doença contagiosa ou dificuldade de locomoção"
+      },
+      {
+       "nome": "Declaração de internação de até 30 dias",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Atestado de recolhimento à prisão de até 30 dias",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Declaração escrita da viagem, com destino e duração",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Atestado de vida do consulado de até 90 dias",
+       "forca": "forte",
+       "obs": "Quem está no exterior"
+      },
+      {
+       "nome": "Atestado antigo",
+       "forca": "fraca",
+       "obs": "Peça outro"
+      }
+     ],
+     "base": "IN 128/2022, art. 534; serviço gov.br",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "termo-responsabilidade",
+     "nome": "Termo de responsabilidade do procurador",
+     "nivel": "recomendado",
+     "paraQue": "Compromisso de avisar óbito e mudança",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Termo no modelo do INSS assinado",
+       "forca": "forte",
+       "obs": "Exigido na procuração para receber"
+      },
+      {
+       "nome": "Cláusula na procuração",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Decreto 3.048/1999, art. 156, parágrafo único; IN 128/2022, art. 539",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "termo-representacao",
+     "nome": "Termo de representação legal",
+     "nivel": "recomendado",
+     "paraQue": "Provar tutela, curatela ou guarda",
+     "quando": {
+      "v": "quem_recebe",
+      "op": "==",
+      "n": "representante"
+     },
+     "quandoTexto": "Só para representante legal.",
+     "variacoes": [
+      {
+       "nome": "Termo definitivo de curatela ou tutela",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Termo provisório dentro do prazo",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Termo de guarda",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Certidão de nascimento ou RG do filho menor",
+       "forca": "forte",
+       "obs": "Pai ou mãe"
+      },
+      {
+       "nome": "Protocolo da ação de curatela",
+       "forca": "media",
+       "obs": "Ajuda a prorrogar a administração provisória"
+      },
+      {
+       "nome": "Declaração de parente",
+       "forca": "fraca",
+       "obs": ""
+      }
+     ],
+     "base": "IN 128/2022, arts. 527 a 529",
+     "confianca": "confirmado"
+    }
+   ],
+   "reforcam": [
+    "Modelo do INSS preenchido sem rasura",
+    "Prazo e poderes escritos",
+    "Cláusulas de requerer, cumprir exigência, recorrer, desistir, receber cópia e acessar laudos"
+   ],
+   "negativas": [
+    {
+     "motivo": "Faltou motivo",
+     "comoEvitar": "Anexe atestado ou declaração recente."
+    },
+    {
+     "motivo": "Mais de uma procuração para receber",
+     "comoEvitar": "Veja se é parente de primeiro grau ou representante de instituição."
+    },
+    {
+     "motivo": "Procuração sem endereço, poderes ou data",
+     "comoEvitar": "Use o modelo do Anexo XXII."
+    },
+    {
+     "motivo": "Procuração só judicial",
+     "comoEvitar": "Faça uma com poderes para o INSS."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Pessoa não alfabetizada",
+     "oQueFazer": "Procuração pública, ou particular feita na unidade do INSS com digital ou assinatura a rogo."
+    },
+    {
+     "situacao": "Procurador de 16 ou 17 anos",
+     "oQueFazer": "Pode ser procurador."
+    },
+    {
+     "situacao": "Titular morreu",
+     "oQueFazer": "A procuração acaba. Quem segue é o dependente ou herdeiro."
+    },
+    {
+     "situacao": "Vários clientes para protocolar",
+     "oQueFazer": "O limite de procurações da IN é escrito para recebimento. No requerimento não há limite escrito, mas o Decreto deixa outros casos a critério do INSS."
+    },
+    {
+     "situacao": "Quer consultar pelo Meu INSS",
+     "oQueFazer": "O titular autoriza na procuração eletrônica. Os dois precisam de conta prata ou ouro."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Posso ter procuração de várias pessoas?",
+     "r": "Para receber benefício, só nas exceções. Para requerer, a IN não põe limite; o texto do Decreto é mais amplo e deixa margem ao INSS.",
+     "base": "IN 128/2022, art. 538; Decreto 3.048/1999, art. 159",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Precisa reconhecer firma?",
+     "r": "Só se houver dúvida fundamentada.",
+     "base": "IN 128/2022, art. 542",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "A procuração eletrônica permite protocolar?",
+     "r": "Não. Permite consultar serviços, documentos, pedidos e benefícios dentro do Meu INSS.",
+     "base": "Portaria Conjunta 10/2025, alterada pela 21/2026",
+     "confianca": "confirmado"
+    },
+    {
+     "p": "Procurador cadastrado atrapalha algo?",
+     "r": "Não se pode contratar consignado por procuração.",
+     "base": "Lei 8.213/1991, art. 115, § 13",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "IN PRES/INSS 128/2022 consolidada (Portal de Normas do INSS)",
+     "url": "https://portalin.inss.gov.br/in",
+     "oficial": true
+    },
+    {
+     "titulo": "Decreto 3.048/1999 compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3048compilado.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Portaria DIRBEN/INSS 993/2022 consolidada (processo administrativo)",
+     "url": "https://portalin.inss.gov.br/portaria993",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 8.213/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Serviço: atualizar procurador e representante legal",
+     "url": "https://www.gov.br/pt-br/servicos/atualizar-procurador-e-representante-legal",
+     "oficial": true
+    },
+    {
+     "titulo": "Portaria Conjunta DTI/DIRBEN/INSS 10/2025 (procuração eletrônica no Meu INSS)",
+     "url": "https://www.gov.br/inss/pt-br/centrais-de-conteudo/legislacao/portarias-conjuntas/2025/ptcj10dti-dirben-inss-alterada12-6-2026.pdf",
+     "oficial": true
+    },
+    {
+     "titulo": "Carta de Serviços do INSS (14/03/2025)",
+     "url": "https://www.gov.br/inss/pt-br/centrais-de-conteudo/publicacoes/outras/carta-de-servicos-instituto-nacional-do-seguro-social-2025-03-14-16-30-42-164166.pdf",
+     "oficial": true
+    }
+   ]
+  },
+  {
+   "id": "desconto-associativo",
+   "nome": "Devolução e bloqueio de desconto associativo indevido",
+   "resumo": "Devolução administrativa de mensalidade de associação ou sindicato cobrada sem autorização. A contestação fechou em 20/06/2026; quem contestou no prazo ainda pode aderir ao acordo.",
+   "quem": [
+    "Aposentado ou pensionista que contestou até 20/06/2026 e não recebeu",
+    "Quem ainda vê desconto de entidade no extrato",
+    "Herdeiro ou dependente, conforme o caso (conferir)"
+   ],
+   "valor": "Valores descontados entre março de 2020 e março de 2025, corrigidos pela inflação, conforme o acordo. A adesão dá quitação ao INSS, mas não à associação.",
+   "duracao": "Pagamento em até 3 dias úteis depois da adesão, segundo a divulgação oficial.",
+   "comoPedir": "Quem contestou: Meu INSS, em \"Consultar Pedidos\", abra o pedido e aceite o acordo, ou vá aos Correios. Quem não contestou: confirme no 135 se houve reabertura.",
+   "requisitos": [
+    {
+     "id": "houve-desconto",
+     "texto": "Houve desconto não autorizado",
+     "regra": {
+      "v": "desconto_associacao",
+      "op": "em",
+      "n": [
+       "contestou",
+       "nao_contestou"
+      ]
+     },
+     "peso": "eliminatorio",
+     "seNao": "Sem desconto, não há o que devolver.",
+     "base": "Acordo da ADPF 1236",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "contestou",
+     "texto": "Contestou até 20/06/2026",
+     "regra": {
+      "v": "desconto_associacao",
+      "op": "==",
+      "n": "contestou"
+     },
+     "peso": "eliminatorio",
+     "seNao": "Não achei reabertura até 28/12/2026. Confirme no 135 antes de descartar.",
+     "base": "IN PRES/INSS 202/2026",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "recebe",
+     "texto": "Recebe ou recebia benefício do INSS",
+     "regra": {
+      "v": "recebe",
+      "op": "em",
+      "n": [
+       "inss",
+       "bpc"
+      ]
+     },
+     "peso": "importante",
+     "seNao": "Se o titular faleceu, pergunte no 135 sobre dependente ou herdeiro.",
+     "base": "Acordo da ADPF 1236",
+     "confianca": "conferir"
+    }
+   ],
+   "documentos": [
+    {
+     "id": "identidade",
+     "nome": "Identificação e CPF da pessoa",
+     "nivel": "obrigatorio",
+     "paraQue": "Mostrar quem é o titular do pedido",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Carteira de Identidade Nacional (CIN)",
+       "forca": "forte",
+       "obs": "Será a base da biometria: novos cadastros biométricos a partir de 01/01/2027 só por ela"
+      },
+      {
+       "nome": "RG",
+       "forca": "forte",
+       "obs": "Foto que permita reconhecer a pessoa"
+      },
+      {
+       "nome": "CNH física ou digital",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "CTPS com foto",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira profissional (OAB, CREA, COREN etc.)",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Carteira de identificação funcional",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Passaporte",
+       "forca": "forte",
+       "obs": "Documento com fé pública e foto"
+      },
+      {
+       "nome": "CRNM, RNE, DPRNM ou protocolo de refúgio",
+       "forca": "forte",
+       "obs": "Para estrangeiro"
+      },
+      {
+       "nome": "Certidão de nascimento ou casamento",
+       "forca": "media",
+       "obs": "Não tem foto; serve para corrigir nome, filiação e data"
+      },
+      {
+       "nome": "Comprovante de CPF",
+       "forca": "media",
+       "obs": "Complementa o documento com foto"
+      }
+     ],
+     "base": "IN 128/2022, art. 525; Portaria 993/2022, art. 35",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "procuracao",
+     "nome": "Procuração e identificação do procurador",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que você pode agir em nome da pessoa",
+     "quando": null,
+     "quandoTexto": "Quando o pedido é feito por procurador ou representante.",
+     "variacoes": [
+      {
+       "nome": "Procuração particular no modelo do INSS (Anexo XXII da IN 128)",
+       "forca": "forte",
+       "obs": "Dados completos das partes, endereço, objetivo, poderes, data, local e assinatura"
+      },
+      {
+       "nome": "Procuração pública em cartório",
+       "forca": "forte",
+       "obs": "Usada quando quem outorga não sabe ou não pode assinar"
+      },
+      {
+       "nome": "Procuração particular de pessoa não alfabetizada, feita numa unidade do INSS",
+       "forca": "forte",
+       "obs": "Digital diante do servidor, ou assinatura a rogo com duas pessoas"
+      },
+      {
+       "nome": "Procuração feita no exterior",
+       "forca": "media",
+       "obs": "Legalização consular ou apostila e tradução juramentada, conforme o caso"
+      },
+      {
+       "nome": "Substabelecimento",
+       "forca": "media",
+       "obs": "Só se a procuração original permitir"
+      },
+      {
+       "nome": "Termo de tutela, curatela ou guarda",
+       "forca": "forte",
+       "obs": "Quando quem age é o representante legal"
+      },
+      {
+       "nome": "Termo de administrador provisório",
+       "forca": "media",
+       "obs": "Vale 6 meses, prorrogável se houver processo judicial em andamento"
+      },
+      {
+       "nome": "RG, CIN ou CNH e CPF do procurador",
+       "forca": "forte",
+       "obs": "Sempre junto da procuração"
+      },
+      {
+       "nome": "Procuração só para o foro judicial (ad judicia)",
+       "forca": "fraca",
+       "obs": "Sozinha não serve no INSS"
+      }
+     ],
+     "base": "IN 128/2022, arts. 527, 532 e 541 a 543; Portaria 993/2022, art. 43",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "extrato-pagamento",
+     "nome": "Extrato de pagamento com o desconto",
+     "nivel": "recomendado",
+     "paraQue": "Mostrar entidade, meses e valores",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Histórico de créditos do Meu INSS",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Extrato emitido na agência ou Correios",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Extrato bancário",
+       "forca": "fraca",
+       "obs": "Mostra só o valor líquido"
+      }
+     ],
+     "base": "Acordo da ADPF 1236",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "protocolo",
+     "nome": "Protocolo da contestação",
+     "nivel": "obrigatorio",
+     "paraQue": "Provar que contestou no prazo",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Número do protocolo no Meu INSS",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Comprovante dos Correios",
+       "forca": "forte",
+       "obs": ""
+      },
+      {
+       "nome": "Registro de ligação ao 135",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "IN PRES/INSS 202/2026",
+     "confianca": "confirmado"
+    },
+    {
+     "id": "resposta-entidade",
+     "nome": "Resposta da associação",
+     "nivel": "opcional",
+     "paraQue": "Contestar autorização falsa",
+     "quando": null,
+     "quandoTexto": "",
+     "variacoes": [
+      {
+       "nome": "Ficha de filiação com assinatura diferente",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Áudio de suposta autorização",
+       "forca": "media",
+       "obs": ""
+      },
+      {
+       "nome": "Boletim de ocorrência",
+       "forca": "media",
+       "obs": ""
+      }
+     ],
+     "base": "Acordo da ADPF 1236",
+     "confianca": "conferir"
+    }
+   ],
+   "reforcam": [
+    "Guardar o protocolo",
+    "Conferir a conta em que o benefício é pago",
+    "Responder em até 30 dias quando o sistema pedir"
+   ],
+   "negativas": [
+    {
+     "motivo": "Não contestou no prazo",
+     "comoEvitar": "Confirme reabertura no 135."
+    },
+    {
+     "motivo": "Não respondeu em 30 dias",
+     "comoEvitar": "O pedido pode ser arquivado. Acompanhe toda semana."
+    },
+    {
+     "motivo": "Desconto é empréstimo, não associação",
+     "comoEvitar": "Use o serviço próprio de consignado."
+    }
+   ],
+   "cenarios": [
+    {
+     "situacao": "Contestou e a associação não respondeu",
+     "oQueFazer": "Faça a adesão ao acordo no Meu INSS ou nos Correios."
+    },
+    {
+     "situacao": "Indígena, quilombola ou pessoa com 80 anos ou mais",
+     "oQueFazer": "O tratamento foi automático. Confira se foi pago."
+    },
+    {
+     "situacao": "Desconto continua em 2026",
+     "oQueFazer": "A Lei 15.327/2026 proibiu desconto associativo, mesmo autorizado. Peça a exclusão no Meu INSS ou 135."
+    }
+   ],
+   "duvidas": [
+    {
+     "p": "Ainda dá para contestar?",
+     "r": "O prazo divulgado acabou em 20/06/2026. A norma admite prorrogação por consenso, mas não achei nova data.",
+     "base": "IN PRES/INSS 202/2026",
+     "confianca": "conferir"
+    },
+    {
+     "p": "O INSS ainda pode descontar associação?",
+     "r": "Não, nem com autorização, desde janeiro de 2026.",
+     "base": "Lei 8.213/1991, art. 115, § 8º (Lei 15.327/2026)",
+     "confianca": "confirmado"
+    }
+   ],
+   "fontes": [
+    {
+     "titulo": "Acordo da ADPF 1236 (descontos associativos)",
+     "url": "https://www.gov.br/inss/pt-br/media/acordo-adpf1236_final.pdf/@@download/file",
+     "oficial": true
+    },
+    {
+     "titulo": "IN PRES/INSS 202, de 25/03/2026",
+     "url": "https://www.in.gov.br/web/dou/-/instrucao-normativa-pres/inss-n-202-de-25-de-marco-de-2026-696038697",
+     "oficial": true
+    },
+    {
+     "titulo": "Agência Gov: contestação até 20/06/2026",
+     "url": "https://agenciagov.ebc.com.br/noticias/202606/beneficiarios-podem-contestar-descontos-indevidos-ate-este-sabado-20-de-junho",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 15.327/2026 (Câmara dos Deputados)",
+     "url": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15327-6-janeiro-2026-798630-publicacaooriginal-177702-pl.html",
+     "oficial": true
+    },
+    {
+     "titulo": "Lei 8.213/1991",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+     "oficial": true
+    },
+    {
+     "titulo": "Carta de Serviços do INSS (14/03/2025)",
+     "url": "https://www.gov.br/inss/pt-br/centrais-de-conteudo/publicacoes/outras/carta-de-servicos-instituto-nacional-do-seguro-social-2025-03-14-16-30-42-164166.pdf",
+     "oficial": true
+    }
+   ]
+  }
+ ]
+}
