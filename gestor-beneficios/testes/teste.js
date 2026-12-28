@@ -1,14 +1,34 @@
 // Teste de ponta a ponta no navegador. Rodar: node testes/teste.js [pasta-das-imagens]
-// As três partes (fluxo, telas, nuvem) usam navegadores separados e rodam ao mesmo tempo.
+// As partes (repertorio, fluxo, telas, nuvem) usam navegadores separados e rodam ao mesmo tempo.
 const { chromium } = require('playwright'), assert = require('assert'), path = require('path'), fs = require('fs'), os = require('os');
 const url = 'file://' + path.resolve(__dirname, '../index.html'), fotos = process.argv[2];
 async function parte(qual) {
-  const b = await chromium.launch(), erros = [], cx = await b.newContext({ viewport: { width: 1360, height: 850 }, locale: 'pt-BR', acceptDownloads: true }), p = await cx.newPage(); cx.setDefaultTimeout(5000);
+  const b = await chromium.launch({ env: { ...process.env, LC_ALL: 'C.UTF-8' } }), erros = [], cx = await b.newContext({ viewport: { width: 1360, height: 850 }, locale: 'pt-BR', acceptDownloads: true }), p = await cx.newPage(); cx.setDefaultTimeout(5000);
   const olhar = pg => { pg.on('pageerror', e => erros.push(e.message)); pg.on('console', m => m.type() === 'error' && !/fonts|ERR_|Espere os dados|Informe a data|Preencha|CPF|em uso|tem casos/.test(m.text()) && erros.push(m.text())); };
   olhar(p); await p.goto(url); const ok = n => console.log('ok  ' + n), ir = r => p.evaluate(r => { location.hash = r; }, r).then(() => p.waitForTimeout(60));
   const g = ex => p.evaluate(ex), salvar = async () => { await p.click('#pl-form [type=submit]'); await p.waitForTimeout(120); };
   const foto = async (n, pg = p) => { if (fotos) await pg.screenshot({ path: path.join(fotos, n + '.png') }); };
   await p.waitForSelector('.inicio');
+  if (qual === 'repertorio') {
+  // Características -> benefícios
+  await ir('perfil'); assert.equal(await p.locator('.rank li').count(), 0); await p.click('.chips button:has-text("Está grávida")'); await p.click('.chips button:has-text("É MEI")');
+  assert.equal(await p.locator('.rank li').first().locator('.lk').innerText(), await g(`BEN.get('salario-maternidade-mei').nome`)); assert(await p.isVisible('.prox')); await foto('20-perfil'); ok('características mostram o benefício certo em primeiro');
+  const ant = await g(`Object.keys(V.pR).length`); const px = p.locator('.prox'); if (await px.locator('.esc button').count()) await px.locator('.esc button').first().click(); else if (await px.locator('select').count()) await px.locator('select').selectOption({ index: 1 }); else { await px.locator('input').fill('30'); await px.locator('input').dispatchEvent('change'); }
+  await p.waitForTimeout(80); assert.equal(await g(`Object.keys(V.pR).length`), ant + 1); ok('pergunta sugerida refina a nota');
+  await p.click('[data-a=perfilsalva]'); await p.fill('#c-nome', 'Maria Perfil'); await salvar(); assert.equal(await g(`S.lista('contatos')[0].perfil.trabalho`), 'mei'); ok('respostas salvas no cliente');
+  const [fw] = await Promise.all([p.waitForEvent('download'), p.click('[data-a=formword]')]); assert.match(fw.suggestedFilename(), /\.docx$/); ok('formulário em branco sai em Word');
+  // Blocos: busca, variações e barra
+  await ir('blocos'); assert.equal(await p.locator('.bloco').count(), await g(`BEN.size`)); await p.fill('#f-bq', 'recibo de terra'); await p.waitForTimeout(80); assert(await p.locator('.bloco').count() > 0, 'acha recibo de terra'); assert.equal(await p.evaluate(() => document.activeElement.id), 'f-bq'); await foto('21-blocos-busca');
+  await p.fill('#f-bq', 'mei'); await p.waitForTimeout(80); await p.click('[data-a=bloco][data-id=salario-maternidade-mei]'); const pc = () => p.locator('.topo-forca b').first().innerText().then(parseFloat); assert.equal(await pc(), 0); await p.fill('#f-dq', '');
+  const nob = await p.locator('.nivel.obrigatorio input[type=checkbox]').count(); let ult = 0; for (let i = 0; i < nob; i++) { await p.locator('.nivel.obrigatorio input[type=checkbox]').nth(i).check(); const n = await pc(); assert(n >= ult); ult = n; } const base = ult; assert(base >= 55 && base < 75, 'obrigatórios = normal ' + base); await foto('22-bloco-normal');
+  for (const nv of ['recomendado', 'opcional']) { const n = await p.locator(`.nivel.${nv} input[type=checkbox]`).count(); for (let i = 0; i < n; i++) await p.locator(`.nivel.${nv} input[type=checkbox]`).nth(i).check(); } assert(await pc() > base, 'completo sobe'); await foto('23-bloco-alto'); ok('barra: obrigatórios = normal, tudo = mais alta');
+  await p.locator('.nivel select').first().selectOption('0'); for (const a of ['req', 'pedir', 'risco', 'duv']) { await p.click(`.abas [data-id=${a}]`); assert((await p.innerText('#painel-lateral')).length > 300); } await foto('24-duvidas'); ok('abas do bloco');
+  // Do bloco para o caso, com os documentos já marcados
+  await p.click('[data-a=casorep]'); assert.equal(await p.inputValue('#c-servico'), 'rep:salario-maternidade-mei'); await salvar(); assert(await g(`S.lista('casos')[0].docs.filter(d=>d.ok).length`) > 5); await p.click('.abas [data-id=docs]'); const okd = () => g(`S.lista('casos')[0].docs.filter(d=>d.ok).length`), q0 = await okd(); await p.locator('.nivel.obrigatorio input[type=checkbox]').first().uncheck(); await p.waitForTimeout(120); assert.equal(await okd(), q0 - 1); await foto('25-caso-docs'); ok('caso leva os documentos e a barra'); await p.click('.pl-pe [data-a=fechar]');
+  // Especialistas (Claude simulado)
+  await g(`(S.modo='nuvem', window.claude={use:async()=>Object.assign(async(t,o)=>{window.PED=t;o.onText({text:'Pode <b>pedir</b>',delta:''});return{text:'Pode <b>pedir</b>',truncated:false}},{limits:async()=>({})})}, 1)`); await ir('especialistas'); await p.click('[data-a=esparea][data-id=rural]'); await p.fill('#esp-q', 'Recibo de terra serve?'); await p.click('[data-a=chat]'); await p.waitForSelector('text=Pode <b>pedir</b>'); assert(await g(`new Blob([JSON.stringify(PED)]).size < 262144 && PED[0].content.toLowerCase().includes('recibo')`)); await foto('26-especialista'); ok('especialista recebe o repertório e responde');
+  await p.setViewportSize({ width: 390, height: 844 }); for (const r of ['perfil', 'blocos', 'especialistas']) { await ir(r); assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rola de lado: ' + r); await foto('3-' + r); } await ir('blocos'); await p.locator('.bloco').first().click(); await p.waitForTimeout(80); assert(await p.evaluate(() => { const d = document.querySelector('#painel-lateral'); return d.scrollWidth <= d.clientWidth; }), 'painel rola de lado'); await foto('3-bloco'); ok('celular');
+  }
   if (qual === 'fluxo') {
   await foto('00-vazio');
 
@@ -21,8 +41,8 @@ async function parte(qual) {
   await p.click('[data-id=contato][data-a=novo]'); await p.fill('#c-nome', 'Ana <img src=x onerror=alert(1)> Teste'); await p.fill('#c-cpf', '52998224724'); await salvar();
   assert(await p.isVisible('#toast.erro')); assert.equal(await g(`S.lista('contatos').length`), 0);
   await p.fill('#c-cpf', '52998224725'); await salvar(); assert.equal(await p.textContent('#pl-titulo'), 'Novo caso'); ok('cliente com CPF validado e escapado');
-  await p.selectOption('#c-servico', 'idade'); await p.fill('#c-honorarios', '2.400,00'); await salvar();
-  assert.equal(await g(`S.lista('casos')[0].honorarios`), 2400); assert.equal(await g(`S.lista('casos')[0].docs.length`), 5); ok('caso criado com lista de documentos');
+  await p.selectOption('#c-servico', 'rep:aposentadoria-idade-transicao'); await p.fill('#c-honorarios', '2.400,00'); await salvar();
+  assert.equal(await g(`S.lista('casos')[0].honorarios`), 2400); assert.equal(await g(`S.lista('casos')[0].docs.length`), await g(`BEN.get('aposentadoria-idade-transicao').documentos.length`)); ok('caso criado com lista de documentos');
 
   // Etapa com fluxo, fechamento e desfazer
   await p.selectOption('#mv-etapa', 'docs'); await p.waitForTimeout(150);
@@ -71,7 +91,7 @@ async function parte(qual) {
   await p.setViewportSize({ width: 390, height: 800 }); for (const t of telas) { await ir(t); assert(await g(`document.documentElement.scrollWidth <= innerWidth && $('#tela').scrollWidth <= $('#tela').clientWidth + 1`), 'rolagem lateral em ' + t); if (['painel', 'crm', 'casos'].includes(t)) await foto('m-' + t); }
   await p.setViewportSize({ width: 1360, height: 850 }); await g(`document.documentElement.dataset.theme='dark'`); await ir('painel'); await foto('e-painel'); await ir('config'); await p.click('[data-id=dados]'); await p.click('[data-a=apagaex]'); await p.waitForTimeout(400); assert.equal(await g(`COLS.slice(0,5).map(c=>S.lista(c).length).join()`), '0,0,0,0,0'); ok('exemplos apagados por completo');
 
-  } else {
+  } else if (qual === 'nuvem') {
   // Banco da nuvem (simulado): só grava depois da leitura confirmada
   const q = await cx.newPage(); olhar(q); await q.addInitScript(() => {
     const m = {}, ou = {}; window.__m = m; window.__atraso = true; const col = c => m[c] ||= {}, sn = (c, k) => ({ docs: Object.entries(col(c)).map(([id, d]) => ({ id, exists: true, data: () => Object.freeze({ ...d }) })), metadata: { fromCache: k } }), av = c => (ou[c] || []).forEach(f => f(sn(c, false)));
@@ -84,4 +104,4 @@ async function parte(qual) {
   }
   assert.deepEqual(erros, []); await b.close();
 }
-Promise.all(['fluxo', 'telas', 'nuvem'].map(parte)).then(() => console.log('\nTudo certo.')).catch(e => { console.error(e); process.exit(1); });
+Promise.all(['repertorio', 'fluxo', 'telas', 'nuvem'].map(parte)).then(() => console.log('\nTudo certo.')).catch(e => { console.error(e); process.exit(1); });

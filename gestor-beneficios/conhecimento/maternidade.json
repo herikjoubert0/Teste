@@ -7569,9 +7569,21 @@
         "n": true
        },
        {
-        "v": "mat_zika",
-        "op": "==",
-        "n": true
+        "todas": [
+         {
+          "v": "maternidade",
+          "op": "em",
+          "n": [
+           "parto",
+           "adocao"
+          ]
+         },
+         {
+          "v": "mat_zika",
+          "op": "==",
+          "n": true
+         }
+        ]
        }
       ]
      },
@@ -7766,9 +7778,21 @@
      "nivel": "obrigatorio",
      "paraQue": "Provar a deficiência permanente e a causa",
      "quando": {
-      "v": "mat_zika",
-      "op": "==",
-      "n": true
+      "todas": [
+       {
+        "v": "maternidade",
+        "op": "em",
+        "n": [
+         "parto",
+         "adocao"
+        ]
+       },
+       {
+        "v": "mat_zika",
+        "op": "==",
+        "n": true
+       }
+      ]
      },
      "quandoTexto": "Quando o motivo é a síndrome do Zika",
      "variacoes": [
@@ -8011,9 +8035,18 @@
      "id": "evento-2027",
      "texto": "Nascimento, adoção ou guarda a partir de 01/01/2027",
      "regra": {
-      "v": "pat_evento_2027",
-      "op": "==",
-      "n": true
+      "todas": [
+       {
+        "v": "maternidade",
+        "op": "!=",
+        "n": "nao"
+       },
+       {
+        "v": "pat_evento_2027",
+        "op": "==",
+        "n": true
+       }
+      ]
      },
      "peso": "eliminatorio",
      "seNao": "Antes dessa data valem só os 5 dias de licença do empregado, pagos pela empresa. Nascidos no fim de 2026: conferir se o INSS aceita algum pedido.",
@@ -8344,9 +8377,18 @@
      "nivel": "recomendado",
      "paraQue": "Prorrogar o benefício",
      "quando": {
-      "v": "mat_internacao",
-      "op": "==",
-      "n": true
+      "todas": [
+       {
+        "v": "maternidade",
+        "op": "==",
+        "n": "parto"
+       },
+       {
+        "v": "mat_internacao",
+        "op": "==",
+        "n": true
+       }
+      ]
      },
      "quandoTexto": "Se houve internação ligada ao parto",
      "variacoes": [

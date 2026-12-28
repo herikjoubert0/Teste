@@ -1,0 +1,6628 @@
+{
+ "secoes": [
+  {
+   "id": "pessoa",
+   "titulo": "Dados da pessoa"
+  },
+  {
+   "id": "trabalho",
+   "titulo": "Trabalho e contribuições"
+  },
+  {
+   "id": "recebe",
+   "titulo": "Benefícios que a pessoa já recebe ou recebeu"
+  },
+  {
+   "id": "familia",
+   "titulo": "Família e filhos"
+  },
+  {
+   "id": "saude",
+   "titulo": "Saúde, acidente e deficiência"
+  },
+  {
+   "id": "renda",
+   "titulo": "Renda da casa e BPC"
+  },
+  {
+   "id": "campo",
+   "titulo": "Trabalho no campo ou na pesca"
+  },
+  {
+   "id": "professor",
+   "titulo": "Trabalho como professor"
+  },
+  {
+   "id": "nociva",
+   "titulo": "Trabalho que faz mal à saúde"
+  },
+  {
+   "id": "familiar",
+   "titulo": "Familiar que morreu ou está preso"
+  },
+  {
+   "id": "falecimento",
+   "titulo": "Sobre quem morreu"
+  },
+  {
+   "id": "prisao",
+   "titulo": "Sobre quem está preso"
+  },
+  {
+   "id": "pedidos",
+   "titulo": "Pedidos anteriores no INSS"
+  },
+  {
+   "id": "cnis",
+   "titulo": "Acertos no CNIS"
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "sexo",
+   "texto": "A pessoa é mulher ou homem?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "F",
+     "Mulher"
+    ],
+    [
+     "M",
+     "Homem"
+    ]
+   ],
+   "ajuda": "Vale o que está no documento hoje.",
+   "secao": "pessoa",
+   "mostrar": null
+  },
+  {
+   "id": "idade",
+   "texto": "Quantos anos a pessoa tem?",
+   "tipo": "numero",
+   "ajuda": "Só os anos completos já servem. Se faltar pouco para mudar, use vírgula: 59 anos e 6 meses = 59,5. Bebê com menos de 1 ano: 0.",
+   "secao": "pessoa",
+   "mostrar": null
+  },
+  {
+   "id": "trabalho",
+   "texto": "Como a pessoa trabalha ou paga o INSS hoje?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "clt",
+     "Carteira assinada, na cidade"
+    ],
+    [
+     "domestico",
+     "Doméstico(a) com registro"
+    ],
+    [
+     "avulso",
+     "Avulso, por sindicato ou porto"
+    ],
+    [
+     "mei",
+     "MEI"
+    ],
+    [
+     "autonomo",
+     "Por conta própria, sem ser MEI"
+    ],
+    [
+     "facultativo",
+     "Não trabalha, mas paga o INSS"
+    ],
+    [
+     "rural_familia",
+     "Roça ou pesca, com a família"
+    ],
+    [
+     "rural_empregado",
+     "Empregado(a) de fazenda, com carteira"
+    ],
+    [
+     "servidor",
+     "Servidor público com previdência própria"
+    ],
+    [
+     "desempregado",
+     "Já trabalhou, mas hoje está sem trabalho"
+    ],
+    [
+     "nunca",
+     "Nunca trabalhou nem pagou o INSS"
+    ]
+   ],
+   "ajuda": "Marque a situação de hoje. Se tem mais de uma, escolha a principal.",
+   "secao": "trabalho",
+   "mostrar": null
+  },
+  {
+   "id": "meses_sem_contribuir",
+   "texto": "Há quantos meses a pessoa parou de pagar o INSS?",
+   "tipo": "numero",
+   "ajuda": "Conte desde o último mês pago ou o último mês com carteira. Se está em dia, escreva 0. Veja no extrato CNIS, no Meu INSS.",
+   "secao": "trabalho",
+   "mostrar": {
+    "v": "trabalho",
+    "op": "em",
+    "n": [
+     "mei",
+     "autonomo",
+     "facultativo",
+     "desempregado"
+    ]
+   }
+  },
+  {
+   "id": "salario",
+   "texto": "Quanto a pessoa ganha por mês, sem descontos?",
+   "tipo": "numero",
+   "ajuda": "Só o ganho dela, em reais. Se não ganha nada, escreva 0.",
+   "secao": "trabalho",
+   "mostrar": null
+  },
+  {
+   "id": "antes_reforma",
+   "texto": "A pessoa já trabalhava ou pagava o INSS até 13/11/2019?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale carteira, carnê, MEI e roça. É a data da reforma da Previdência e muda as regras.",
+   "secao": "trabalho",
+   "mostrar": null
+  },
+  {
+   "id": "meses_contribuidos",
+   "texto": "Quantos meses a pessoa já pagou ao INSS na vida toda?",
+   "tipo": "numero",
+   "ajuda": "Some os meses do extrato CNIS, no Meu INSS. Conte cada mês uma vez só. Se nunca pagou, escreva 0.",
+   "secao": "trabalho",
+   "mostrar": null
+  },
+  {
+   "id": "tempo_contribuicao",
+   "texto": "Quantos anos de contribuição a pessoa tem hoje?",
+   "tipo": "numero",
+   "ajuda": "No Meu INSS, abra \"Simular aposentadoria\". Use vírgula: 30 anos e 6 meses = 30,5. Se nunca pagou, escreva 0.",
+   "secao": "trabalho",
+   "mostrar": null
+  },
+  {
+   "id": "tempo_na_reforma",
+   "texto": "Quantos anos de contribuição a pessoa já tinha em 13/11/2019?",
+   "tipo": "numero",
+   "ajuda": "Conte só até essa data. 28 anos e 3 meses = 28,25.",
+   "secao": "trabalho",
+   "mostrar": {
+    "v": "antes_reforma",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "idade_na_reforma",
+   "texto": "Quantos anos de idade a pessoa tinha em 13/11/2019?",
+   "tipo": "numero",
+   "ajuda": "Aqui é a idade, não o tempo de contribuição. 60 anos e 6 meses = 60,5.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "antes_reforma",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 67
+     }
+    ]
+   }
+  },
+  {
+   "id": "cumpriu_ano_anterior",
+   "texto": "A pessoa já tinha completado tudo para se aposentar até 31 de dezembro do ano passado?",
+   "tipo": "sim_nao",
+   "ajuda": "A idade e os pontos sobem todo ano. Quem fechou tudo antes guarda o direito, mesmo pedindo depois.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "antes_reforma",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "tempo_contribuicao",
+      "op": ">=",
+      "n": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "contribuicao_reduzida",
+   "texto": "A pessoa já pagou o INSS com valor reduzido, de 5% ou 11%?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "mei5",
+     "Sim, como MEI (5%)"
+    ],
+    [
+     "simples11",
+     "Sim, no plano de 11%"
+    ],
+    [
+     "baixarenda5",
+     "Sim, como baixa renda sem trabalho (5%)"
+    ],
+    [
+     "nao_sei",
+     "Não sei"
+    ]
+   ],
+   "ajuda": "Quem é ou foi MEI pagou 5%. No CNIS, o plano de 11% costuma aparecer com a sigla IREC-LC123.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "reduzida_complementada",
+   "texto": "A pessoa já pagou a diferença desses meses, até chegar a 20%?",
+   "tipo": "sim_nao",
+   "ajuda": "Só faz falta em aposentadoria por tempo de contribuição. Por idade, não precisa.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     },
+     {
+      "v": "contribuicao_reduzida",
+      "op": "!=",
+      "n": "nao"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vinculo_com_problema",
+   "texto": "Algum emprego da pessoa está com falha no CNIS?",
+   "tipo": "sim_nao",
+   "ajuda": "Só emprego: sem data de saída, sem salários, fora do extrato ou ganho na Justiça do Trabalho. Compare a carteira com o CNIS.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "meses_abaixo_minimo",
+   "texto": "De novembro de 2019 para cá, a pessoa ganhou menos de um salário mínimo em algum mês?",
+   "tipo": "sim_nao",
+   "ajuda": "Pense nos ganhos do mês, somando tudo. Acontece em meio período, contrato intermitente e mês de entrada ou saída. Se todos já foram acertados, marque \"Não\".",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "contribuicao_atraso",
+   "texto": "A pessoa pagou, ou quer pagar, contribuição de autônomo em atraso?",
+   "tipo": "sim_nao",
+   "ajuda": "Mês pago em atraso pode contar no tempo e não contar na carência.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tempo_servidor",
+   "texto": "A pessoa já foi servidor público com previdência própria?",
+   "tipo": "sim_nao",
+   "ajuda": "De prefeitura, estado ou União. Esse tempo só entra no INSS com a certidão do órgão (CTC).",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tempo_militar",
+   "texto": "A pessoa prestou serviço militar?",
+   "tipo": "sim_nao",
+   "ajuda": "Conta como tempo, se não foi usado em outra aposentadoria.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tempo_exterior",
+   "texto": "A pessoa já pagou previdência em outro país?",
+   "tipo": "sim_nao",
+   "ajuda": "Só soma se o Brasil tiver acordo com esse país.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "recebeu_incapacidade",
+   "texto": "A pessoa já recebeu, em algum momento, auxílio-doença ou aposentadoria por invalidez?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale benefício antigo. Esse período pode contar no tempo.",
+   "secao": "trabalho",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 52
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">=",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "!=",
+        "n": "nunca"
+       },
+       {
+        "v": "meses_contribuidos",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "tempo_contribuicao",
+        "op": ">",
+        "n": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "recebe",
+   "texto": "A pessoa recebe algum benefício hoje?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não recebe"
+    ],
+    [
+     "inss",
+     "Sim, do INSS"
+    ],
+    [
+     "bpc",
+     "Sim, o BPC/LOAS"
+    ],
+    [
+     "outro",
+     "Sim, de outro lugar"
+    ]
+   ],
+   "ajuda": "INSS é aposentadoria, pensão ou auxílio. BPC é o salário mínimo pago ao idoso ou à pessoa com deficiência. Bolsa Família não entra aqui.",
+   "secao": "recebe",
+   "mostrar": null
+  },
+  {
+   "id": "beneficio_atual",
+   "texto": "Se recebe do INSS: qual é o benefício hoje?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nenhum",
+     "Nenhum"
+    ],
+    [
+     "aux_incapacidade",
+     "Auxílio-doença"
+    ],
+    [
+     "apos_incapacidade",
+     "Aposentadoria por invalidez"
+    ],
+    [
+     "outra_aposentadoria",
+     "Outra aposentadoria"
+    ],
+    [
+     "auxilio_acidente",
+     "Auxílio-acidente"
+    ],
+    [
+     "outro",
+     "Outro benefício"
+    ]
+   ],
+   "ajuda": "Veja no extrato de pagamento, no Meu INSS. Se não recebe, marque \"Nenhum\". BPC é \"Outro benefício\".",
+   "secao": "recebe",
+   "mostrar": null
+  },
+  {
+   "id": "dias_para_fim",
+   "texto": "Quantos dias faltam para o auxílio-doença acabar?",
+   "tipo": "numero",
+   "ajuda": "Veja a data de fim (DCB) na carta ou no Meu INSS. Se já acabou, use o sinal de menos: acabou há 10 dias = -10.",
+   "secao": "recebe",
+   "mostrar": {
+    "v": "beneficio_atual",
+    "op": "==",
+    "n": "aux_incapacidade"
+   }
+  },
+  {
+   "id": "precisa_ajuda",
+   "texto": "A pessoa precisa de ajuda de alguém todos os dias?",
+   "tipo": "sim_nao",
+   "ajuda": "Para comer, tomar banho, se vestir ou andar, por exemplo. O aposentado por invalidez pode ganhar 25% a mais.",
+   "secao": "recebe",
+   "mostrar": {
+    "v": "beneficio_atual",
+    "op": "==",
+    "n": "apos_incapacidade"
+   }
+  },
+  {
+   "id": "anos_recebendo",
+   "texto": "Se é aposentado(a) pelo INSS: há quantos anos caiu o primeiro pagamento da aposentadoria?",
+   "tipo": "numero",
+   "ajuda": "A revisão da aposentadoria deve ser pedida em até 10 anos.",
+   "secao": "recebe",
+   "mostrar": {
+    "v": "recebe",
+    "op": "==",
+    "n": "inss"
+   }
+  },
+  {
+   "id": "bpc_situacao",
+   "texto": "A pessoa recebe ou já recebeu o BPC/LOAS?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nunca",
+     "Nunca recebeu"
+    ],
+    [
+     "ativo",
+     "Recebe normalmente"
+    ],
+    [
+     "notificado",
+     "Recebe, mas chegou aviso do INSS"
+    ],
+    [
+     "bloqueado",
+     "O dinheiro está bloqueado no banco"
+    ],
+    [
+     "suspenso",
+     "Está suspenso"
+    ],
+    [
+     "cessado",
+     "Foi cortado (cessado)"
+    ]
+   ],
+   "ajuda": "Se recebe ou recebeu, veja no Meu INSS como o benefício está agora.",
+   "secao": "recebe",
+   "mostrar": null
+  },
+  {
+   "id": "bpc_motivo_corte",
+   "texto": "Qual foi o motivo do aviso, bloqueio ou corte do BPC?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "cadunico",
+     "CadÚnico vencido ou não feito"
+    ],
+    [
+     "renda",
+     "Renda acima do limite"
+    ],
+    [
+     "cadastro",
+     "Dados diferentes ou suspeita de erro"
+    ],
+    [
+     "biometria",
+     "Falta de biometria"
+    ],
+    [
+     "reavaliacao",
+     "Faltou ou não passou na nova avaliação da deficiência"
+    ],
+    [
+     "trabalho",
+     "Começou a trabalhar"
+    ],
+    [
+     "saque",
+     "Ficou mais de 60 dias sem sacar"
+    ],
+    [
+     "nao_sei",
+     "Não sei"
+    ]
+   ],
+   "ajuda": "Está na carta ou no aviso do Meu INSS. O INSS é obrigado a informar pelo 135.",
+   "secao": "recebe",
+   "mostrar": {
+    "v": "bpc_situacao",
+    "op": "em",
+    "n": [
+     "notificado",
+     "bloqueado",
+     "suspenso",
+     "cessado"
+    ]
+   }
+  },
+  {
+   "id": "bpc_dias_corte",
+   "texto": "Há quantos dias a pessoa soube do aviso, bloqueio ou corte do BPC?",
+   "tipo": "numero",
+   "ajuda": "Conte do fato mais recente. Quase todos os prazos são de 30 dias.",
+   "secao": "recebe",
+   "mostrar": {
+    "v": "bpc_situacao",
+    "op": "em",
+    "n": [
+     "notificado",
+     "bloqueado",
+     "suspenso",
+     "cessado"
+    ]
+   }
+  },
+  {
+   "id": "maternidade",
+   "texto": "Nos últimos 5 anos houve gravidez, bebê, adoção ou perda de bebê?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "gestante",
+     "Está grávida, ou o bebê do pai ainda não nasceu"
+    ],
+    [
+     "parto",
+     "O bebê nasceu"
+    ],
+    [
+     "adocao",
+     "Adotou ou tem guarda para adotar"
+    ],
+    [
+     "aborto",
+     "Sofreu aborto"
+    ],
+    [
+     "natimorto",
+     "O bebê nasceu sem vida"
+    ]
+   ],
+   "ajuda": "Responda pela mãe, pelo pai ou por quem adotou. Se houve mais de um caso, use o mais recente.",
+   "secao": "familia",
+   "mostrar": null
+  },
+  {
+   "id": "maternidade_meses",
+   "texto": "Há quantos meses foi o parto, a perda ou a adoção?",
+   "tipo": "numero",
+   "ajuda": "Menos de 1 mês: 0. Quem adotou conta da data da guarda ou da adoção.",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "em",
+    "n": [
+     "parto",
+     "adocao",
+     "aborto",
+     "natimorto"
+    ]
+   }
+  },
+  {
+   "id": "mat_categoria_evento",
+   "texto": "No dia do parto ou da perda, como a mãe trabalhava ou pagava o INSS?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "clt",
+     "Carteira assinada, na cidade ou na fazenda"
+    ],
+    [
+     "domestico",
+     "Doméstica com registro"
+    ],
+    [
+     "avulso",
+     "Avulsa, por sindicato"
+    ],
+    [
+     "mei",
+     "MEI"
+    ],
+    [
+     "autonomo",
+     "Por conta própria, sem ser MEI"
+    ],
+    [
+     "facultativo",
+     "Não trabalhava, mas pagava o INSS"
+    ],
+    [
+     "rural_familia",
+     "Roça ou pesca, com a família"
+    ],
+    [
+     "parada",
+     "Sem trabalhar e sem pagar o INSS"
+    ]
+   ],
+   "ajuda": "O INSS olha a situação daquele dia, não a de hoje.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "parto",
+       "aborto",
+       "natimorto"
+      ]
+     },
+     {
+      "v": "sexo",
+      "op": "==",
+      "n": "F"
+     },
+     {
+      "v": "maternidade_meses",
+      "op": ">",
+      "n": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_tipo_emprego",
+   "texto": "Como é (ou era) esse emprego com carteira?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "comum",
+     "Empresa comum, contrato normal"
+    ],
+    [
+     "patrao_mei",
+     "O patrão é MEI"
+    ],
+    [
+     "intermitente",
+     "Contrato intermitente (só quando chamam)"
+    ],
+    [
+     "parcial",
+     "Meio período, ganhando menos de um salário mínimo"
+    ]
+   ],
+   "ajuda": "Isso define quem paga o salário-maternidade: a empresa ou o INSS.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "gestante",
+       "parto",
+       "aborto",
+       "natimorto"
+      ]
+     },
+     {
+      "v": "sexo",
+      "op": "==",
+      "n": "F"
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "clt",
+         "rural_empregado"
+        ]
+       },
+       {
+        "todas": [
+         {
+          "v": "maternidade",
+          "op": "em",
+          "n": [
+           "parto",
+           "aborto",
+           "natimorto"
+          ]
+         },
+         {
+          "v": "sexo",
+          "op": "==",
+          "n": "F"
+         },
+         {
+          "v": "maternidade_meses",
+          "op": ">",
+          "n": 4
+         },
+         {
+          "v": "mat_categoria_evento",
+          "op": "==",
+          "n": "clt"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_meses_parada",
+   "texto": "No dia do parto, da perda ou da adoção, há quantos meses a pessoa estava sem pagar o INSS?",
+   "tipo": "numero",
+   "ajuda": "Conte do último mês pago ou trabalhado até aquele dia. Em dia: 0. Se o bebê não nasceu, conte até a data prevista.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "nao": {
+       "todas": [
+        {
+         "v": "trabalho",
+         "op": "em",
+         "n": [
+          "clt",
+          "domestico",
+          "avulso",
+          "rural_empregado",
+          "rural_familia"
+         ]
+        },
+        {
+         "alguma": [
+          {
+           "v": "maternidade",
+           "op": "em",
+           "n": [
+            "gestante",
+            "adocao"
+           ]
+          },
+          {
+           "v": "maternidade_meses",
+           "op": "<=",
+           "n": 4
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_desemprego_provado",
+   "texto": "Depois do último emprego antes do bebê, a pessoa recebeu seguro-desemprego ou se cadastrou no SINE?",
+   "tipo": "sim_nao",
+   "ajuda": "Isso pode dar mais 12 meses de proteção no INSS.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "nao": {
+       "todas": [
+        {
+         "v": "trabalho",
+         "op": "em",
+         "n": [
+          "clt",
+          "domestico",
+          "avulso",
+          "rural_empregado",
+          "rural_familia"
+         ]
+        },
+        {
+         "alguma": [
+          {
+           "v": "maternidade",
+           "op": "em",
+           "n": [
+            "gestante",
+            "adocao"
+           ]
+          },
+          {
+           "v": "maternidade_meses",
+           "op": "<=",
+           "n": 4
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "v": "mat_meses_parada",
+      "op": ">",
+      "n": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_mais_120",
+   "texto": "Antes do bebê, a pessoa já tinha pago mais de 120 meses (10 anos) sem ficar muito tempo parada?",
+   "tipo": "sim_nao",
+   "ajuda": "A parada longa é a que faz perder a proteção do INSS. Pode dar mais 12 meses de proteção.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "nao": {
+       "todas": [
+        {
+         "v": "trabalho",
+         "op": "em",
+         "n": [
+          "clt",
+          "domestico",
+          "avulso",
+          "rural_empregado",
+          "rural_familia"
+         ]
+        },
+        {
+         "alguma": [
+          {
+           "v": "maternidade",
+           "op": "em",
+           "n": [
+            "gestante",
+            "adocao"
+           ]
+          },
+          {
+           "v": "maternidade_meses",
+           "op": "<=",
+           "n": 4
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "v": "mat_meses_parada",
+      "op": ">",
+      "n": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_filiada_antes",
+   "texto": "A primeira contribuição da mãe ao INSS foi paga antes do parto ou da perda?",
+   "tipo": "sim_nao",
+   "ajuda": "Para MEI, autônoma ou quem paga sem trabalhar. Veja no CNIS o dia do pagamento, não só o mês pago.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "gestante",
+       "parto",
+       "aborto",
+       "natimorto"
+      ]
+     },
+     {
+      "v": "sexo",
+      "op": "==",
+      "n": "F"
+     },
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "mei",
+         "autonomo",
+         "facultativo"
+        ]
+       },
+       {
+        "todas": [
+         {
+          "v": "maternidade",
+          "op": "em",
+          "n": [
+           "parto",
+           "aborto",
+           "natimorto"
+          ]
+         },
+         {
+          "v": "sexo",
+          "op": "==",
+          "n": "F"
+         },
+         {
+          "v": "maternidade_meses",
+          "op": ">",
+          "n": 4
+         },
+         {
+          "v": "mat_categoria_evento",
+          "op": "em",
+          "n": [
+           "mei",
+           "autonomo",
+           "facultativo"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_afastada",
+   "texto": "A pessoa parou, ou vai parar, de trabalhar para cuidar do bebê ou se recuperar?",
+   "tipo": "sim_nao",
+   "ajuda": "Quem continua no mesmo trabalho não recebe por esses dias.",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "mat_ja_recebeu",
+   "texto": "Alguém já recebeu salário-maternidade por esse mesmo bebê, perda ou adoção?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale o pago pela empresa, pelo INSS, pelo serviço público ou em acordo trabalhista.",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "mat_guarda_para_adocao",
+   "texto": "A adoção já saiu, ou o papel da Justiça diz que a guarda é para adotar?",
+   "tipo": "sim_nao",
+   "ajuda": "Guarda comum, como a de avó ou tia, não dá direito.",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "==",
+    "n": "adocao"
+   }
+  },
+  {
+   "id": "mat_adocao_crianca",
+   "texto": "A criança tinha menos de 12 anos no dia da adoção ou da guarda?",
+   "tipo": "sim_nao",
+   "ajuda": "",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "==",
+    "n": "adocao"
+   }
+  },
+  {
+   "id": "mat_internacao",
+   "texto": "A mãe ou o bebê ficou mais de 2 semanas no hospital por causa do parto?",
+   "tipo": "sim_nao",
+   "ajuda": "Some os dias de internação e guarde o relatório do hospital.",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "em",
+    "n": [
+     "parto",
+     "natimorto",
+     "adocao"
+    ]
+   }
+  },
+  {
+   "id": "mat_zika",
+   "texto": "A criança tem deficiência permanente causada pelo vírus Zika na gravidez?",
+   "tipo": "sim_nao",
+   "ajuda": "",
+   "secao": "familia",
+   "mostrar": {
+    "v": "maternidade",
+    "op": "em",
+    "n": [
+     "parto",
+     "adocao"
+    ]
+   }
+  },
+  {
+   "id": "mat_beneficio_ativo",
+   "texto": "O salário-maternidade já foi aprovado e ainda está sendo pago?",
+   "tipo": "sim_nao",
+   "ajuda": "O pedido de mais tempo só pode ser feito antes de o benefício acabar.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "parto",
+       "natimorto",
+       "adocao"
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "mat_internacao",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "mat_zika",
+        "op": "==",
+        "n": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pat_evento_2027",
+   "texto": "O nascimento, a adoção ou a guarda é de 01/01/2027 em diante?",
+   "tipo": "sim_nao",
+   "ajuda": "O salário-paternidade pago pelo INSS só começa nessa data. Se o bebê não nasceu, use a data prevista.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "alguma": [
+       {
+        "v": "sexo",
+        "op": "==",
+        "n": "M"
+       },
+       {
+        "v": "maternidade",
+        "op": "==",
+        "n": "adocao"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pat_impedimento",
+   "texto": "A Justiça proibiu quem vai pedir de chegar perto da família, ou decidiu que houve abandono?",
+   "tipo": "sim_nao",
+   "ajuda": "Medida protetiva por violência ou decisão de abandono material tira o salário-paternidade. Pergunte em particular.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "alguma": [
+       {
+        "v": "sexo",
+        "op": "==",
+        "n": "M"
+       },
+       {
+        "v": "maternidade",
+        "op": "==",
+        "n": "adocao"
+       }
+      ]
+     },
+     {
+      "v": "pat_evento_2027",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "filhos_menores14",
+   "texto": "Quantos filhos de até 14 anos a pessoa tem?",
+   "tipo": "numero",
+   "ajuda": "Conte também enteado e menor sob tutela. Se não tem, escreva 0.",
+   "secao": "familia",
+   "mostrar": null
+  },
+  {
+   "id": "fam_dependente_invalido",
+   "texto": "A pessoa tem filho ou enteado com 14 anos ou mais que é inválido?",
+   "tipo": "sim_nao",
+   "ajuda": "Não tem limite de idade, mas a perícia do INSS precisa confirmar.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "clt",
+         "domestico",
+         "avulso",
+         "rural_empregado"
+        ]
+       },
+       {
+        "v": "recebe",
+        "op": "==",
+        "n": "inss"
+       }
+      ]
+     },
+     {
+      "v": "salario",
+      "op": "<=",
+      "n": {
+       "param": "baixa_renda"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fam_filho_ate6",
+   "texto": "Algum dos filhos tem até 6 anos?",
+   "tipo": "sim_nao",
+   "ajuda": "Se sim, a caderneta de vacinação é pedida.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "clt",
+         "domestico",
+         "avulso",
+         "rural_empregado"
+        ]
+       },
+       {
+        "v": "recebe",
+        "op": "==",
+        "n": "inss"
+       }
+      ]
+     },
+     {
+      "v": "salario",
+      "op": "<=",
+      "n": {
+       "param": "baixa_renda"
+      }
+     },
+     {
+      "v": "trabalho",
+      "op": "!=",
+      "n": "domestico"
+     },
+     {
+      "alguma": [
+       {
+        "v": "filhos_menores14",
+        "op": ">=",
+        "n": 1
+       },
+       {
+        "v": "fam_dependente_invalido",
+        "op": "==",
+        "n": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fam_filho_escola",
+   "texto": "Algum dos filhos tem entre 4 e 14 anos?",
+   "tipo": "sim_nao",
+   "ajuda": "Se sim, a prova de que vai à escola é pedida.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "clt",
+         "domestico",
+         "avulso",
+         "rural_empregado"
+        ]
+       },
+       {
+        "v": "recebe",
+        "op": "==",
+        "n": "inss"
+       }
+      ]
+     },
+     {
+      "v": "salario",
+      "op": "<=",
+      "n": {
+       "param": "baixa_renda"
+      }
+     },
+     {
+      "v": "trabalho",
+      "op": "!=",
+      "n": "domestico"
+     },
+     {
+      "alguma": [
+       {
+        "v": "filhos_menores14",
+        "op": ">=",
+        "n": 1
+       },
+       {
+        "v": "fam_dependente_invalido",
+        "op": "==",
+        "n": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fam_aposentado",
+   "texto": "A pessoa é aposentada? De que tipo?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não é aposentada"
+    ],
+    [
+     "incapacidade",
+     "Por invalidez"
+    ],
+    [
+     "rural_idade",
+     "Por idade, como trabalhador rural"
+    ],
+    [
+     "outra",
+     "Outra aposentadoria"
+    ]
+   ],
+   "ajuda": "Serve para o salário-família: em alguns tipos ele só é pago a partir de certa idade.",
+   "secao": "familia",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "clt",
+         "domestico",
+         "avulso",
+         "rural_empregado"
+        ]
+       },
+       {
+        "v": "recebe",
+        "op": "==",
+        "n": "inss"
+       }
+      ]
+     },
+     {
+      "v": "salario",
+      "op": "<=",
+      "n": {
+       "param": "baixa_renda"
+      }
+     },
+     {
+      "alguma": [
+       {
+        "v": "filhos_menores14",
+        "op": ">=",
+        "n": 1
+       },
+       {
+        "v": "fam_dependente_invalido",
+        "op": "==",
+        "n": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "incapacidade",
+   "texto": "A pessoa está sem poder trabalhar por doença ou acidente?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "temporaria",
+     "Sim, por um tempo"
+    ],
+    [
+     "permanente",
+     "Sim, de vez"
+    ]
+   ],
+   "ajuda": "Vale o que o médico escreveu. \"De vez\" é quando não há previsão de voltar.",
+   "secao": "saude",
+   "mostrar": null
+  },
+  {
+   "id": "acidente",
+   "texto": "A pessoa sofreu algum acidente que causou esse problema de saúde?",
+   "tipo": "sim_nao",
+   "ajuda": "De qualquer tipo: trânsito, queda, em casa, no esporte ou no trabalho.",
+   "secao": "saude",
+   "mostrar": null
+  },
+  {
+   "id": "sequela",
+   "texto": "A pessoa ficou com sequela que atrapalha o trabalho?",
+   "tipo": "sim_nao",
+   "ajuda": "Sequela é o problema que ficou depois do tratamento, mesmo pequeno: menos força, menos movimento, perda de audição.",
+   "secao": "saude",
+   "mostrar": null
+  },
+  {
+   "id": "nexo_trabalho",
+   "texto": "A doença ou o acidente tem ligação com o trabalho?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale acidente no serviço ou no caminho, e doença causada ou piorada pelo trabalho.",
+   "secao": "saude",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "incapacidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "v": "sequela",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "categoria_no_acidente",
+   "texto": "No dia do acidente, ou quando a doença do trabalho começou, o que a pessoa era?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "clt",
+     "Empregado(a) com carteira, na cidade ou na fazenda"
+    ],
+    [
+     "domestico",
+     "Doméstico(a) com registro"
+    ],
+    [
+     "avulso",
+     "Avulso, por sindicato ou porto"
+    ],
+    [
+     "rural_familia",
+     "Roça ou pesca, com a família"
+    ],
+    [
+     "mei_autonomo",
+     "MEI, autônomo ou empresário"
+    ],
+    [
+     "facultativo",
+     "Não trabalhava, mas pagava o INSS"
+    ],
+    [
+     "desempregado",
+     "Sem trabalho, depois de um emprego com carteira"
+    ],
+    [
+     "nenhuma",
+     "Não tinha ligação com o INSS"
+    ]
+   ],
+   "ajuda": "Vale a situação daquele dia, não a de hoje.",
+   "secao": "saude",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "sequela",
+      "op": "==",
+      "n": true
+     },
+     {
+      "todas": [
+       {
+        "v": "incapacidade",
+        "op": "!=",
+        "n": "nao"
+       },
+       {
+        "v": "nexo_trabalho",
+        "op": "==",
+        "n": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dias_afastado",
+   "texto": "Quantos dias de afastamento o atestado dá, ao todo?",
+   "tipo": "numero",
+   "ajuda": "Some os atestados seguidos da mesma doença. O INSS só paga acima de 15 dias.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "atestado_ok",
+   "texto": "O atestado está completo e fácil de ler?",
+   "tipo": "sim_nao",
+   "ajuda": "Precisa ter nome, data, doença ou CID, assinatura e registro do médico ou dentista, sem rasura.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "doenca_grave",
+   "texto": "A doença está na lista das graves, que não exigem 12 meses pagos?",
+   "tipo": "sim_nao",
+   "ajuda": "Exemplos: câncer, AIDS, tuberculose, cardiopatia grave, doença grave do rim ou do fígado, Parkinson, esclerose múltipla, AVC agudo e gravidez de alto risco. Confira a lista do INSS.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "doenca_antes_inss",
+   "texto": "A doença já existia antes de a pessoa começar, ou voltar, a pagar o INSS?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não, veio depois"
+    ],
+    [
+     "agravou",
+     "Já existia, mas piorou depois"
+    ],
+    [
+     "ja_incapaz",
+     "Já existia e já não podia trabalhar"
+    ]
+   ],
+   "ajuda": "Ter a doença antes não tira o direito. O que tira é já não poder trabalhar antes de pagar.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "perdeu_qualidade",
+   "texto": "A pessoa ficou muito tempo sem pagar o INSS e depois voltou a pagar?",
+   "tipo": "sim_nao",
+   "ajuda": "Em regra, mais de 12 meses parada (6 para quem paga sem trabalhar). Nesse caso ela perde a proteção e precisa recuperar.",
+   "secao": "saude",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "incapacidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "v": "meses_contribuidos",
+      "op": ">=",
+      "n": 12
+     },
+     {
+      "v": "acidente",
+      "op": "!=",
+      "n": true
+     },
+     {
+      "v": "nexo_trabalho",
+      "op": "!=",
+      "n": true
+     },
+     {
+      "v": "doenca_grave",
+      "op": "!=",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "meses_apos_volta",
+   "texto": "Quantos meses a pessoa já pagou depois que voltou?",
+   "tipo": "numero",
+   "ajuda": "São precisos 6 meses pagos para aproveitar os antigos.",
+   "secao": "saude",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "incapacidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "v": "meses_contribuidos",
+      "op": ">=",
+      "n": 12
+     },
+     {
+      "v": "acidente",
+      "op": "!=",
+      "n": true
+     },
+     {
+      "v": "nexo_trabalho",
+      "op": "!=",
+      "n": true
+     },
+     {
+      "v": "doenca_grave",
+      "op": "!=",
+      "n": true
+     },
+     {
+      "v": "perdeu_qualidade",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mais_120",
+   "texto": "Antes de adoecer, a pessoa já tinha pago mais de 120 meses (10 anos) sem ficar muito tempo parada?",
+   "tipo": "sim_nao",
+   "ajuda": "Isso pode dar mais 12 meses de proteção no INSS depois que ela parou de pagar.",
+   "secao": "saude",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "incapacidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "mei",
+       "autonomo",
+       "desempregado"
+      ]
+     },
+     {
+      "v": "meses_sem_contribuir",
+      "op": ">",
+      "n": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "desemprego_provado",
+   "texto": "Depois de perder o trabalho e antes de adoecer, a pessoa recebeu seguro-desemprego ou se cadastrou no SINE?",
+   "tipo": "sim_nao",
+   "ajuda": "Isso pode dar mais 12 meses de proteção no INSS.",
+   "secao": "saude",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "incapacidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "mei",
+       "autonomo",
+       "desempregado"
+      ]
+     },
+     {
+      "v": "meses_sem_contribuir",
+      "op": ">",
+      "n": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "outra_funcao",
+   "texto": "O médico diz que a pessoa pode aprender outro tipo de trabalho?",
+   "tipo": "sim_nao",
+   "ajuda": "Se sim, o caminho costuma ser a reabilitação do INSS, e não a aposentadoria.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "dias_documental",
+   "texto": "Quantos dias de auxílio-doença a pessoa já recebeu só com documentos, sem perícia?",
+   "tipo": "numero",
+   "ajuda": "É o pedido chamado Atestmed. O limite é de 90 dias somados. Se nunca recebeu assim, escreva 0.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "preso_fechado_segurado",
+   "texto": "A própria pessoa doente está presa em regime fechado?",
+   "tipo": "sim_nao",
+   "ajuda": "Aqui é quem pede o auxílio, não um familiar.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "ultima_resposta",
+   "texto": "Qual foi a última resposta do INSS sobre auxílio-doença ou invalidez?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nenhuma",
+     "Nunca pediu"
+    ],
+    [
+     "concedido",
+     "Foi aprovado"
+    ],
+    [
+     "negado_documento",
+     "Negado só pelos documentos (Atestmed)"
+    ],
+    [
+     "negado_pericia",
+     "Negado na perícia"
+    ],
+    [
+     "negado_administrativo",
+     "Negado por falta de contribuição, falta à perícia ou documento"
+    ],
+    [
+     "cessado",
+     "Recebia e foi encerrado"
+    ]
+   ],
+   "ajuda": "Está no Meu INSS, em \"Consultar pedidos\". Só pedidos por doença ou acidente.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "incapacidade",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "dias_da_negativa",
+   "texto": "Há quantos dias a pessoa soube que o auxílio foi negado ou encerrado?",
+   "tipo": "numero",
+   "ajuda": "Até 10 dias cabe pedir nova análise do Atestmed. Até 30 dias cabe recurso.",
+   "secao": "saude",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "incapacidade",
+      "op": "!=",
+      "n": "nao"
+     },
+     {
+      "v": "ultima_resposta",
+      "op": "em",
+      "n": [
+       "negado_documento",
+       "negado_pericia",
+       "negado_administrativo",
+       "cessado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "impedimento_2anos",
+   "texto": "A pessoa tem um problema de saúde ou deficiência que dura, ou vai durar, 2 anos ou mais?",
+   "tipo": "sim_nao",
+   "ajuda": "Pode ser do corpo, da mente, da visão, da audição ou autismo, e precisa dificultar a vida no dia a dia.",
+   "secao": "saude",
+   "mostrar": null
+  },
+  {
+   "id": "deficiencia",
+   "texto": "A pessoa tem deficiência? De que grau?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não tem"
+    ],
+    [
+     "leve",
+     "Leve"
+    ],
+    [
+     "moderada",
+     "Moderada"
+    ],
+    [
+     "grave",
+     "Grave"
+    ],
+    [
+     "nao_sei",
+     "Tem, mas não sei o grau"
+    ]
+   ],
+   "ajuda": "Quem decide o grau é o INSS, na avaliação. Se tem deficiência mas não conhece o grau, marque \"Tem, mas não sei o grau\".",
+   "secao": "saude",
+   "mostrar": null
+  },
+  {
+   "id": "anos_deficiencia",
+   "texto": "Quantos anos a pessoa pagou o INSS já tendo a deficiência?",
+   "tipo": "numero",
+   "ajuda": "Conte só o tempo pago depois que a deficiência começou. Se nunca pagou, escreva 0.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "deficiencia",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "deficiencia_mudou",
+   "texto": "A deficiência começou depois do primeiro trabalho, ou mudou de grau com o tempo?",
+   "tipo": "sim_nao",
+   "ajuda": "Nesse caso o INSS faz uma conta para juntar os períodos.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "deficiencia",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "prova_antiga_deficiencia",
+   "texto": "A pessoa tem papel antigo que mostre quando a deficiência começou?",
+   "tipo": "sim_nao",
+   "ajuda": "Prontuário, exame, papel da escola, perícia do INSS ou certificado de reservista.",
+   "secao": "saude",
+   "mostrar": {
+    "v": "deficiencia",
+    "op": "!=",
+    "n": "nao"
+   }
+  },
+  {
+   "id": "renda_por_pessoa",
+   "texto": "Quanto dá a renda da casa por pessoa, por mês?",
+   "tipo": "numero",
+   "ajuda": "Some o que todos ganham e divida pelo número de pessoas da família que moram juntas. Em reais. Sem renda: 0.",
+   "secao": "renda",
+   "mostrar": null
+  },
+  {
+   "id": "cadunico",
+   "texto": "O CadÚnico da família está em dia?",
+   "tipo": "sim_nao",
+   "ajuda": "Precisa ter sido feito ou atualizado nos últimos 2 anos, com o CPF de todos. Veja no CRAS ou no aplicativo do CadÚnico.",
+   "secao": "renda",
+   "mostrar": null
+  },
+  {
+   "id": "bpc_bolsa_familia",
+   "texto": "A família recebe Bolsa Família?",
+   "tipo": "sim_nao",
+   "ajuda": "Esse valor entra na conta da renda do BPC. O INSS pode refazer a conta se a pessoa aceitar sair do programa quando o BPC for aprovado.",
+   "secao": "renda",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "renda_por_pessoa",
+      "op": ">",
+      "n": {
+       "param": "salario_minimo",
+       "x": 0.25
+      }
+     },
+     {
+      "v": "renda_por_pessoa",
+      "op": "<=",
+      "n": {
+       "param": "salario_minimo",
+       "x": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpc_gasto_saude",
+   "texto": "A pessoa paga todo mês por remédio, fralda, tratamento ou alimento especial que o SUS não dá?",
+   "tipo": "sim_nao",
+   "ajuda": "Só conta gasto de sempre, com receita médica e prova de que o SUS não fornece.",
+   "secao": "renda",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 65
+       },
+       {
+        "v": "impedimento_2anos",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "bpc_situacao",
+        "op": "em",
+        "n": [
+         "ativo",
+         "notificado",
+         "bloqueado",
+         "suspenso",
+         "cessado"
+        ]
+       }
+      ]
+     },
+     {
+      "v": "renda_por_pessoa",
+      "op": "<=",
+      "n": {
+       "param": "salario_minimo",
+       "x": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpc_biometria",
+   "texto": "A pessoa já tem a digital cadastrada na nova identidade (CIN), no título de eleitor ou na CNH?",
+   "tipo": "sim_nao",
+   "ajuda": "Título e CNH só servem se a digital foi colhida até 30/04/2026. Se não tem, faça a CIN. Vale também a do responsável legal.",
+   "secao": "renda",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 65
+       },
+       {
+        "v": "impedimento_2anos",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "bpc_situacao",
+        "op": "em",
+        "n": [
+         "ativo",
+         "notificado",
+         "bloqueado",
+         "suspenso",
+         "cessado"
+        ]
+       }
+      ]
+     },
+     {
+      "v": "idade",
+      "op": "<=",
+      "n": 80
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpc_moradia",
+   "texto": "Onde a pessoa vive hoje?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "casa",
+     "Em casa, própria, alugada, cedida ou de parente"
+    ],
+    [
+     "rua",
+     "Na rua"
+    ],
+    [
+     "acolhido",
+     "Em abrigo, casa de repouso ou hospital"
+    ],
+    [
+     "preso_fechado",
+     "Está presa em regime fechado"
+    ],
+    [
+     "preso_aberto",
+     "Está presa em regime semiaberto ou aberto"
+    ]
+   ],
+   "ajuda": "",
+   "secao": "renda",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 65
+     },
+     {
+      "v": "impedimento_2anos",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "bpc_situacao",
+      "op": "em",
+      "n": [
+       "ativo",
+       "notificado",
+       "bloqueado",
+       "suspenso",
+       "cessado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpc_estrangeiro",
+   "texto": "A pessoa é estrangeira?",
+   "tipo": "sim_nao",
+   "ajuda": "Estrangeiro com situação regular no Brasil também pode pedir o BPC.",
+   "secao": "renda",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 65
+     },
+     {
+      "v": "impedimento_2anos",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "bpc_situacao",
+      "op": "em",
+      "n": [
+       "ativo",
+       "notificado",
+       "bloqueado",
+       "suspenso",
+       "cessado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpc_ogmo_anos",
+   "texto": "Há quantos anos a pessoa tem registro de trabalhador avulso no porto (OGMO)?",
+   "tipo": "numero",
+   "ajuda": "OGMO é o órgão que chama o trabalhador avulso para o serviço no porto. Se nunca teve, escreva 0.",
+   "secao": "renda",
+   "mostrar": {
+    "v": "idade",
+    "op": ">=",
+    "n": 60
+   }
+  },
+  {
+   "id": "bpc_ogmo_80",
+   "texto": "No porto, a pessoa foi a pelo menos 80% das chamadas e dos turnos?",
+   "tipo": "sim_nao",
+   "ajuda": "Quem confirma é o OGMO, na certidão.",
+   "secao": "renda",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 60
+     },
+     {
+      "v": "bpc_ogmo_anos",
+      "op": ">=",
+      "n": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpc_representante",
+   "texto": "Quem vai fazer o pedido no lugar da pessoa?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nenhum",
+     "Ela mesma"
+    ],
+    [
+     "procurador",
+     "Procurador"
+    ],
+    [
+     "pais",
+     "Pai ou mãe"
+    ],
+    [
+     "curador",
+     "Curador nomeado pela Justiça"
+    ],
+    [
+     "tutor_guardiao",
+     "Tutor ou quem tem a guarda"
+    ],
+    [
+     "dirigente",
+     "Responsável pelo abrigo"
+    ]
+   ],
+   "ajuda": "Ter deficiência não obriga a ter curador.",
+   "secao": "renda",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 18
+     },
+     {
+      "alguma": [
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 65
+       },
+       {
+        "v": "impedimento_2anos",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "bpc_situacao",
+        "op": "em",
+        "n": [
+         "ativo",
+         "notificado",
+         "bloqueado",
+         "suspenso",
+         "cessado"
+        ]
+       },
+       {
+        "v": "idade",
+        "op": ">=",
+        "n": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rural_agora",
+   "texto": "A pessoa trabalha no campo ou na pesca hoje, ou parou há pouco tempo?",
+   "tipo": "sim_nao",
+   "ajuda": "Pouco tempo é, em regra, até 12 meses.",
+   "secao": "campo",
+   "mostrar": null
+  },
+  {
+   "id": "anos_rural",
+   "texto": "Quantos anos a pessoa trabalhou na roça ou na pesca com a família, sem patrão?",
+   "tipo": "numero",
+   "ajuda": "Vale sozinho ou com parentes, sem carteira. Conte também quando era jovem. Se nunca, escreva 0.",
+   "secao": "campo",
+   "mostrar": null
+  },
+  {
+   "id": "anos_campo_total",
+   "texto": "Somando tudo, quantos anos a pessoa trabalhou no campo?",
+   "tipo": "numero",
+   "ajuda": "Junte a roça da família, a pesca, a diária e o emprego em fazenda. Se nunca, escreva 0.",
+   "secao": "campo",
+   "mostrar": null
+  },
+  {
+   "id": "tipo_rural",
+   "texto": "Qual é, ou foi, o trabalho no campo?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "lavoura_familia",
+     "Roça ou criação, sozinho ou com a família"
+    ],
+    [
+     "pescador",
+     "Pesca artesanal, marisco ou caranguejo"
+    ],
+    [
+     "extrativista",
+     "Seringa, castanha, babaçu e outros da mata"
+    ],
+    [
+     "indigena",
+     "Indígena"
+    ],
+    [
+     "quilombola",
+     "Quilombola"
+    ],
+    [
+     "assentado",
+     "Assentado da reforma agrária"
+    ],
+    [
+     "empregado_rural",
+     "Empregado de fazenda ou granja, com carteira"
+    ],
+    [
+     "avulso_rural",
+     "Avulso rural, por sindicato"
+    ],
+    [
+     "boia_fria",
+     "Boia-fria ou diarista"
+    ],
+    [
+     "garimpeiro",
+     "Garimpeiro"
+    ]
+   ],
+   "ajuda": "Se teve mais de um, escolha o que durou mais e anote os outros.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "campo_na_idade",
+   "texto": "Quando fez 55 anos (mulher) ou 60 (homem), a pessoa ainda estava no campo?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale também se tinha parado havia pouco tempo.",
+   "secao": "campo",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "rural_agora",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "anos_rural",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_campo_total",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "rural_familia",
+         "rural_empregado"
+        ]
+       }
+      ]
+     },
+     {
+      "v": "rural_agora",
+      "op": "!=",
+      "n": true
+     },
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 55
+     }
+    ]
+   }
+  },
+  {
+   "id": "tempo_rural_mais_urbano",
+   "texto": "Juntando campo e cidade, quantos anos de trabalho dá?",
+   "tipo": "numero",
+   "ajuda": "Some a roça, mesmo sem pagar INSS, e o tempo pago. Não conte duas vezes o mesmo período.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "urbano_intercalado",
+   "texto": "A pessoa saiu do campo para trabalhar mais de 120 dias em algum ano e depois voltou?",
+   "tipo": "sim_nao",
+   "ajuda": "Cada volta ao campo precisa de um papel novo.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rural_antes_1991",
+   "texto": "A pessoa trabalhou no campo antes de novembro de 1991?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale o trabalho com os pais, quando era jovem.",
+   "secao": "campo",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "rural_agora",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "anos_rural",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_campo_total",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "rural_familia",
+         "rural_empregado"
+        ]
+       }
+      ]
+     },
+     {
+      "v": "idade",
+      "op": ">=",
+      "n": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "posse_terra",
+   "texto": "De quem é a terra onde a pessoa trabalha ou trabalhou?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "propria",
+     "Dela mesma"
+    ],
+    [
+     "familia",
+     "Do marido, da esposa, dos pais ou herança sem partilha"
+    ],
+    [
+     "outorgada",
+     "De outra pessoa: arrendada, parceria, meia ou emprestada"
+    ],
+    [
+     "posse",
+     "Posse ou contrato de gaveta, sem escritura"
+    ],
+    [
+     "assentamento",
+     "Lote do Incra ou do estado"
+    ],
+    [
+     "coletiva",
+     "Terra indígena, quilombo ou reserva"
+    ],
+    [
+     "nenhuma",
+     "Não usa terra: pesca, diária ou emprego"
+    ]
+   ],
+   "ajuda": "A resposta mostra qual papel da terra procurar.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "area_modulos",
+   "texto": "A terra da família, somando tudo, passa de 4 módulos fiscais?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "ate4",
+     "Não, tem até 4 módulos"
+    ],
+    [
+     "mais4",
+     "Sim, passa de 4"
+    ]
+   ],
+   "ajuda": "O tamanho do módulo muda em cada cidade. Veja a quantidade no papel da terra chamado CCIR.",
+   "secao": "campo",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "rural_agora",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "anos_rural",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_campo_total",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "trabalho",
+        "op": "em",
+        "n": [
+         "rural_familia",
+         "rural_empregado"
+        ]
+       }
+      ]
+     },
+     {
+      "v": "posse_terra",
+      "op": "!=",
+      "n": "nenhuma"
+     },
+     {
+      "nao": {
+       "v": "tipo_rural",
+       "op": "em",
+       "n": [
+        "pescador",
+        "extrativista",
+        "indigena",
+        "quilombola"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "empregados_roca",
+   "texto": "A família paga gente para ajudar na terra?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não, ou só troca dias com vizinho"
+    ],
+    [
+     "ate120",
+     "Sim, até 120 diárias por ano"
+    ],
+    [
+     "mais120",
+     "Sim, mais de 120 diárias por ano"
+    ],
+    [
+     "permanente",
+     "Tem empregado fixo"
+    ]
+   ],
+   "ajuda": "Conta por dia de cada ajudante: 2 pessoas por 60 dias dão 120 diárias.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "outra_renda",
+   "texto": "Além do campo, a pessoa tem outra renda?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "ate120",
+     "Trabalho fora, até 120 dias por ano"
+    ],
+    [
+     "mais120",
+     "Trabalho fora, mais de 120 dias por ano"
+    ],
+    [
+     "beneficio_minimo",
+     "Pensão ou auxílio-acidente de até 1 salário mínimo"
+    ],
+    [
+     "beneficio_maior",
+     "Pensão ou auxílio-acidente acima de 1 salário mínimo"
+    ],
+    [
+     "empresa",
+     "Tem empresa, MEI ou sociedade"
+    ]
+   ],
+   "ajuda": "Só a renda dela, não a da família.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "doc_rural_recente",
+   "texto": "A pessoa tem algum papel do campo dos últimos 7 anos e meio?",
+   "tipo": "sim_nao",
+   "ajuda": "Nota de venda, CAF, ITR, ficha do sindicato, cadastro no posto. Vale no nome dela ou da família.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "doc_rural_antigo",
+   "texto": "A pessoa tem algum papel do campo mais antigo, de 7 anos e meio a 15 anos atrás?",
+   "tipo": "sim_nao",
+   "ajuda": "O INSS quer pelo menos uma prova em cada metade dos 15 anos.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "doc_nome_de",
+   "texto": "Os papéis do campo estão no nome de quem?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "proprio",
+     "Da própria pessoa"
+    ],
+    [
+     "conjuge",
+     "Do marido, da esposa ou companheiro(a)"
+    ],
+    [
+     "pais",
+     "Dos pais ou de filho solteiro"
+    ],
+    [
+     "dono_terra",
+     "Do dono da terra ou de vizinho"
+    ],
+    [
+     "nenhum",
+     "Não tem papel"
+    ]
+   ],
+   "ajuda": "Papel da família vale se o dono do papel também vivia do campo na época.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uso_tempo_rural",
+   "texto": "Para que a pessoa quer usar o tempo da roça?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "inss",
+     "Para se aposentar pelo INSS"
+    ],
+    [
+     "servidor",
+     "Para se aposentar no serviço público"
+    ],
+    [
+     "so_registrar",
+     "Só para deixar registrado no CNIS"
+    ]
+   ],
+   "ajuda": "Isso define se vai precisar pagar alguma coisa.",
+   "secao": "campo",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "rural_agora",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "anos_rural",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "anos_campo_total",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "trabalho",
+      "op": "em",
+      "n": [
+       "rural_familia",
+       "rural_empregado"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_rural_12m",
+   "texto": "Nos 12 meses antes do parto ou da perda, a mãe trabalhou na roça ou na pesca com a família?",
+   "tipo": "sim_nao",
+   "ajuda": "Pode ter sido com paradas. Precisa aparecer em algum papel.",
+   "secao": "campo",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "gestante",
+       "parto",
+       "aborto",
+       "natimorto"
+      ]
+     },
+     {
+      "v": "sexo",
+      "op": "==",
+      "n": "F"
+     },
+     {
+      "alguma": [
+       {
+        "v": "rural_agora",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "trabalho",
+        "op": "==",
+        "n": "rural_familia"
+       },
+       {
+        "todas": [
+         {
+          "v": "maternidade",
+          "op": "em",
+          "n": [
+           "parto",
+           "aborto",
+           "natimorto"
+          ]
+         },
+         {
+          "v": "sexo",
+          "op": "==",
+          "n": "F"
+         },
+         {
+          "v": "maternidade_meses",
+          "op": ">",
+          "n": 4
+         },
+         {
+          "v": "mat_categoria_evento",
+          "op": "==",
+          "n": "rural_familia"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "anos_professor",
+   "texto": "Quantos anos a pessoa trabalhou como professor na escola básica?",
+   "tipo": "numero",
+   "ajuda": "Só ensino infantil, fundamental e médio. Vale sala de aula, direção, coordenação e apoio pedagógico. Faculdade não conta. Se nunca, escreva 0.",
+   "secao": "professor",
+   "mostrar": null
+  },
+  {
+   "id": "anos_professor_reforma",
+   "texto": "Desses anos como professor, quantos já tinha em 13/11/2019?",
+   "tipo": "numero",
+   "ajuda": "Conte só o tempo na escola básica até essa data. Use vírgula: 22 anos e 6 meses = 22,5.",
+   "secao": "professor",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "anos_professor",
+      "op": ">",
+      "n": 0
+     },
+     {
+      "v": "antes_reforma",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "anos_especial",
+   "texto": "Quantos anos a pessoa trabalhou exposta a algo que faz mal à saúde?",
+   "tipo": "numero",
+   "ajuda": "Exemplos: barulho alto, calor, produto químico, sangue, esgoto, mina. Se nunca, escreva 0.",
+   "secao": "nociva",
+   "mostrar": null
+  },
+  {
+   "id": "anos_especial_ate_reforma",
+   "texto": "Desses anos exposta, quantos foram até 13/11/2019?",
+   "tipo": "numero",
+   "ajuda": "Conte só o tempo exposto até essa data.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "agente_nocivo",
+   "texto": "A que a pessoa ficava exposta?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "ruido",
+     "Barulho"
+    ],
+    [
+     "calor_vibracao",
+     "Calor ou vibração"
+    ],
+    [
+     "quimico",
+     "Químicos, combustíveis ou poeira"
+    ],
+    [
+     "biologico",
+     "Doentes, sangue, lixo ou esgoto"
+    ],
+    [
+     "eletricidade",
+     "Eletricidade"
+    ],
+    [
+     "vigilancia",
+     "Vigilância"
+    ],
+    [
+     "direcao",
+     "Dirigir ônibus ou caminhão"
+    ],
+    [
+     "outro",
+     "Outro ou mais de um"
+    ]
+   ],
+   "ajuda": "Escolha o principal. Se havia barulho medido junto, marque \"Barulho\".",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "tipo_especial",
+   "texto": "Quantos anos esse tipo de trabalho exige?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "25",
+     "25 anos: barulho, calor, químicos, doentes e a maioria"
+    ],
+    [
+     "20",
+     "20 anos: amianto, ou mina longe da frente de trabalho"
+    ],
+    [
+     "15",
+     "15 anos: mina, na frente de trabalho"
+    ],
+    [
+     "nao_sei",
+     "Não sei"
+    ]
+   ],
+   "ajuda": "Quase todos exigem 25 anos. Só amianto e mina embaixo da terra exigem menos.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "tem_ppp",
+   "texto": "A pessoa tem o PPP das empresas onde ficou exposta?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "todos",
+     "De todas"
+    ],
+    [
+     "parte",
+     "De algumas"
+    ],
+    [
+     "nenhum",
+     "De nenhuma"
+    ]
+   ],
+   "ajuda": "PPP é o papel da empresa que conta os riscos do trabalho. Desde 2023 ele aparece no Meu INSS.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "epi_eficaz",
+   "texto": "O PPP diz que o equipamento de proteção (EPI) funcionava?",
+   "tipo": "sim_nao",
+   "ajuda": "Procure \"EPI eficaz\" no quadro de riscos do PPP. Se ainda não tem o PPP, deixe sem resposta.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "empresa_fechada",
+   "texto": "Alguma dessas empresas fechou ou não quer dar o PPP?",
+   "tipo": "sim_nao",
+   "ajuda": "",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "profissao_ate_1995",
+   "texto": "Até 28/04/1995, a pessoa trabalhou em profissão de risco, com registro na carteira?",
+   "tipo": "sim_nao",
+   "ajuda": "Exemplos: enfermagem, motorista de ônibus ou caminhão, soldador, vigilante armado. A função precisa estar na lista da época.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "autonomo_especial",
+   "texto": "O tempo exposto foi por conta própria, depois de 28/04/1995 e sem cooperativa?",
+   "tipo": "sim_nao",
+   "ajuda": "Exemplos: dentista, médico ou soldador autônomo.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "continua_nociva",
+   "texto": "A pessoa ainda trabalha exposta?",
+   "tipo": "sim_nao",
+   "ajuda": "Depois de aprovada, a aposentadoria especial exige sair desse trabalho.",
+   "secao": "nociva",
+   "mostrar": {
+    "v": "anos_especial",
+    "op": ">",
+    "n": 0
+   }
+  },
+  {
+   "id": "morte",
+   "texto": "A pessoa perdeu alguém da família?",
+   "tipo": "sim_nao",
+   "ajuda": "Marido, esposa, companheiro(a), pai, mãe, filho, irmão ou ex que ajudava. Marque \"Sim\" mesmo sem saber se quem morreu pagava o INSS.",
+   "secao": "familiar",
+   "mostrar": null
+  },
+  {
+   "id": "morte_presumida",
+   "texto": "Há familiar desaparecido, sem corpo e sem certidão de óbito?",
+   "tipo": "sim_nao",
+   "ajuda": "A família também pode ter direito, com decisão da Justiça ou prova do acidente ou desastre.",
+   "secao": "familiar",
+   "mostrar": null
+  },
+  {
+   "id": "preso",
+   "texto": "A pessoa tem um familiar preso agora?",
+   "tipo": "sim_nao",
+   "ajuda": "Aqui é o familiar, não a própria pessoa.",
+   "secao": "familiar",
+   "mostrar": null
+  },
+  {
+   "id": "parentesco",
+   "texto": "O que a pessoa é de quem morreu ou está preso?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "conjuge",
+     "Marido ou esposa, no papel"
+    ],
+    [
+     "companheiro",
+     "Companheiro(a), sem casar no papel"
+    ],
+    [
+     "filho_menor21",
+     "Filho(a), enteado(a) ou menor sob guarda, com menos de 21 anos"
+    ],
+    [
+     "filho_invalido",
+     "Filho(a) inválido(a) ou com deficiência"
+    ],
+    [
+     "pai_mae",
+     "Pai ou mãe"
+    ],
+    [
+     "irmao",
+     "Irmão ou irmã"
+    ],
+    [
+     "ex_com_pensao",
+     "Ex que recebia pensão ou ajuda"
+    ],
+    [
+     "outro",
+     "Outro"
+    ]
+   ],
+   "ajuda": "Exemplo: se quem morreu foi o marido, marque \"Marido ou esposa\". Se foi o pai, marque a opção de filho.",
+   "secao": "familiar",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "morte_presumida",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "preso",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "feminicidio",
+   "texto": "A mãe ou responsável foi morta em crime de feminicídio?",
+   "tipo": "sim_nao",
+   "ajuda": "Basta um papel da polícia, do Ministério Público ou da Justiça que fale em feminicídio. Pergunte com cuidado e em particular.",
+   "secao": "familiar",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "idade",
+      "op": "<",
+      "n": 18
+     }
+    ]
+   }
+  },
+  {
+   "id": "tipo_filho",
+   "texto": "Que tipo de filho a pessoa é de quem morreu ou está preso?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "filho",
+     "Filho(a) de sangue ou adotivo(a)"
+    ],
+    [
+     "enteado",
+     "Enteado(a)"
+    ],
+    [
+     "tutelado",
+     "Menor sob tutela"
+    ],
+    [
+     "guarda",
+     "Menor sob guarda da Justiça"
+    ]
+   ],
+   "ajuda": "Enteado e menor sob tutela ou guarda precisam provar que dependiam dele.",
+   "secao": "familiar",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "preso",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "em",
+      "n": [
+       "filho_menor21",
+       "filho_invalido"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dependencia_economica",
+   "texto": "A pessoa dependia do dinheiro de quem morreu ou está preso para viver?",
+   "tipo": "sim_nao",
+   "ajuda": "Pode ser só uma parte das despesas, mas todo mês. Ajuda de vez em quando não basta.",
+   "secao": "familiar",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "preso",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "parentesco",
+        "op": "em",
+        "n": [
+         "pai_mae",
+         "irmao"
+        ]
+       },
+       {
+        "todas": [
+         {
+          "v": "parentesco",
+          "op": "em",
+          "n": [
+           "filho_menor21",
+           "filho_invalido"
+          ]
+         },
+         {
+          "v": "tipo_filho",
+          "op": "em",
+          "n": [
+           "enteado",
+           "tutelado",
+           "guarda"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tem_classe1",
+   "texto": "Quem morreu ou está preso tem marido, esposa, companheiro(a), ou filho menor de 21 ou inválido?",
+   "tipo": "sim_nao",
+   "ajuda": "Se tem, os pais e os irmãos ficam sem direito.",
+   "secao": "familiar",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "preso",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "em",
+      "n": [
+       "pai_mae",
+       "irmao"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tem_pais_dependentes",
+   "texto": "Quem morreu ou está preso tem pai ou mãe que dependia dele?",
+   "tipo": "sim_nao",
+   "ajuda": "Se tem, os irmãos ficam sem direito.",
+   "secao": "familiar",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "preso",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "==",
+      "n": "irmao"
+     }
+    ]
+   }
+  },
+  {
+   "id": "falecido_rural",
+   "texto": "Quem morreu ou está preso trabalhava na roça ou na pesca com a família?",
+   "tipo": "sim_nao",
+   "ajuda": "Nesse caso se prova o trabalho no campo, e não o pagamento ao INSS.",
+   "secao": "familiar",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "morte_presumida",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "preso",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "morte_meses",
+   "texto": "Há quantos meses foi a morte?",
+   "tipo": "numero",
+   "ajuda": "Menos de 1 mês: 0. Para receber desde a morte, o pedido precisa ser feito logo: em regra, até 90 dias.",
+   "secao": "falecimento",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "morte_presumida",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "falecido_segurado",
+   "texto": "No dia da morte, quem morreu estava coberto pelo INSS?",
+   "tipo": "sim_nao",
+   "ajuda": "Estava pagando, recebendo aposentadoria ou auxílio, na roça com a família, ou tinha parado há pouco tempo. Receber BPC não conta.",
+   "secao": "falecimento",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "morte_presumida",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "falecido_direito_aposentar",
+   "texto": "Mesmo sem pagar, quem morreu já podia ter se aposentado antes, ou ficou inválido quando ainda era coberto?",
+   "tipo": "sim_nao",
+   "ajuda": "Se sim, a família tem direito. Confira a idade, o tempo pago e os laudos.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "falecido_segurado",
+      "op": "!=",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "obito_acidente",
+   "texto": "A morte foi por acidente ou por doença do trabalho?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale trânsito, queda, violência e acidente no serviço.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "em",
+      "n": [
+       "conjuge",
+       "companheiro",
+       "ex_com_pensao"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uniao_2anos",
+   "texto": "O casamento ou a união durou 2 anos ou mais?",
+   "tipo": "sim_nao",
+   "ajuda": "Conte tudo até a morte, somando o tempo que viveram juntos antes de casar.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "em",
+      "n": [
+       "conjuge",
+       "companheiro",
+       "ex_com_pensao"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "falecido_18contrib",
+   "texto": "Quem morreu pagou o INSS por pelo menos 18 meses na vida?",
+   "tipo": "sim_nao",
+   "ajuda": "Some tudo, mesmo com paradas. Meses na roça e recebendo auxílio-doença contam. Se já era aposentado, marque \"Sim\".",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "em",
+      "n": [
+       "conjuge",
+       "companheiro",
+       "ex_com_pensao"
+      ]
+     },
+     {
+      "v": "obito_acidente",
+      "op": "!=",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "separado_de_fato",
+   "texto": "O casal já estava separado no dia da morte, mesmo sem papel?",
+   "tipo": "sim_nao",
+   "ajuda": "Marque \"Sim\" também se alguém declarou separação ao INSS, por exemplo para pedir o BPC.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "==",
+      "n": "conjuge"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ajuda_apos_separacao",
+   "texto": "O(a) ex recebia pensão ou ajuda em dinheiro de quem morreu?",
+   "tipo": "sim_nao",
+   "ajuda": "Depósito, aluguel, mercado ou plano de saúde pagos por ele também contam.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "==",
+      "n": "ex_com_pensao"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prova_uniao_24m",
+   "texto": "Há papel que prove a união ou a ajuda, feito nos 2 anos antes da morte?",
+   "tipo": "sim_nao",
+   "ajuda": "O INSS pede dois papéis, e pelo menos um desse período. Exemplos: conta no mesmo endereço, plano de saúde, imposto de renda.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "em",
+      "n": [
+       "companheiro",
+       "pai_mae",
+       "irmao"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prova_uniao_antiga",
+   "texto": "Há papel da união ainda mais antigo, de mais de 2 anos antes da morte?",
+   "tipo": "sim_nao",
+   "ajuda": "Sem ele, a pensão do companheiro pode durar só 4 meses.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "==",
+      "n": "companheiro"
+     }
+    ]
+   }
+  },
+  {
+   "id": "emancipado",
+   "texto": "O filho ou irmão que pede é casado no papel, emancipado ou tem cargo público efetivo?",
+   "tipo": "sim_nao",
+   "ajuda": "Emprego comum, MEI, faculdade e morar junto não tiram o direito.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "alguma": [
+       {
+        "v": "parentesco",
+        "op": "==",
+        "n": "filho_menor21"
+       },
+       {
+        "todas": [
+         {
+          "v": "parentesco",
+          "op": "==",
+          "n": "irmao"
+         },
+         {
+          "v": "idade",
+          "op": "<",
+          "n": 21
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "invalidez_antes_21",
+   "texto": "A invalidez ou deficiência do filho começou antes dos 21 anos?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale a data de início que está nos laudos, não a data do laudo.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "alguma": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "morte_presumida",
+        "op": "==",
+        "n": true
+       }
+      ]
+     },
+     {
+      "v": "parentesco",
+      "op": "==",
+      "n": "filho_invalido"
+     }
+    ]
+   }
+  },
+  {
+   "id": "condenado_morte",
+   "texto": "Quem pede foi condenado, sem poder mais recorrer, por matar ou tentar matar quem morreu?",
+   "tipo": "sim_nao",
+   "ajuda": "Se foi, perde o direito. Menor de 16 anos é exceção. Pergunte em particular.",
+   "secao": "falecimento",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "morte_presumida",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_responsavel_legal",
+   "texto": "A Justiça deu à pessoa a responsabilidade pela criança depois da morte da mãe ou de quem adotou?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale para quem não era casado nem vivia junto com quem morreu.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "parto",
+       "adocao"
+      ]
+     },
+     {
+      "nao": {
+       "v": "parentesco",
+       "op": "em",
+       "n": [
+        "conjuge",
+        "companheiro"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mat_crianca_viva",
+   "texto": "O bebê está vivo e sob os cuidados da pessoa?",
+   "tipo": "sim_nao",
+   "ajuda": "Serve para passar o salário-maternidade a quem ficou com o bebê.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "maternidade",
+      "op": "em",
+      "n": [
+       "parto",
+       "adocao"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "beneficio_nao_recebido",
+   "texto": "Quem morreu tinha dinheiro do INSS que não chegou a receber?",
+   "tipo": "sim_nao",
+   "ajuda": "Dias do último mês, 13º, atrasados ou revisão.",
+   "secao": "falecimento",
+   "mostrar": {
+    "v": "morte",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "residuo_quem",
+   "texto": "Quem vai pedir esse dinheiro que ficou?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "pensionista",
+     "Quem recebe ou vai receber a pensão"
+    ],
+    [
+     "herdeiro",
+     "Herdeiro que não recebe a pensão"
+    ]
+   ],
+   "ajuda": "Muda o papel que o INSS pede.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "beneficio_nao_recebido",
+      "op": "==",
+      "n": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro_recebendo_pensao",
+   "texto": "Já existe outra pessoa recebendo pensão por essa morte?",
+   "tipo": "sim_nao",
+   "ajuda": "Se existe, o dinheiro que ficou vai para ela, e não para os herdeiros.",
+   "secao": "falecimento",
+   "mostrar": {
+    "todas": [
+     {
+      "v": "morte",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "beneficio_nao_recebido",
+      "op": "==",
+      "n": true
+     },
+     {
+      "v": "residuo_quem",
+      "op": "==",
+      "n": "herdeiro"
+     }
+    ]
+   }
+  },
+  {
+   "id": "preso_fechado",
+   "texto": "O familiar está em regime fechado?",
+   "tipo": "sim_nao",
+   "ajuda": "Prisão preventiva ou temporária também conta. Semiaberto e aberto, não.",
+   "secao": "prisao",
+   "mostrar": {
+    "v": "preso",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "preso_segurado",
+   "texto": "No dia da prisão, o preso estava coberto pelo INSS?",
+   "tipo": "sim_nao",
+   "ajuda": "Estava pagando, na roça com a família, ou tinha parado há pouco tempo.",
+   "secao": "prisao",
+   "mostrar": {
+    "v": "preso",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "preso_24contrib",
+   "texto": "No dia da prisão, o preso já tinha pago pelo menos 24 meses de INSS?",
+   "tipo": "sim_nao",
+   "ajuda": "Para quem era da roça com a família, valem os meses trabalhados no campo.",
+   "secao": "prisao",
+   "mostrar": {
+    "v": "preso",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "preso_media",
+   "texto": "Nos 12 meses antes da prisão, qual era a média do salário do preso?",
+   "tipo": "numero",
+   "ajuda": "Em reais. Some os salários do CNIS e divida pelos meses com salário. Se não teve nenhum, escreva 0.",
+   "secao": "prisao",
+   "mostrar": {
+    "v": "preso",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "preso_recebe",
+   "texto": "O preso recebe salário da empresa ou algum benefício do INSS?",
+   "tipo": "sim_nao",
+   "ajuda": "Auxílio-doença, aposentadoria, pensão ou salário-maternidade.",
+   "secao": "prisao",
+   "mostrar": {
+    "v": "preso",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "preso_faccao",
+   "texto": "A prisão é por crime de facção ou milícia (Lei 15.358/2026)?",
+   "tipo": "sim_nao",
+   "ajuda": "Desde 25/03/2026 a lei proíbe o auxílio nesses casos. Veja o artigo do crime no mandado ou na decisão.",
+   "secao": "prisao",
+   "mostrar": {
+    "v": "preso",
+    "op": "==",
+    "n": true
+   }
+  },
+  {
+   "id": "resultado_pedido",
+   "texto": "Como está o último pedido da pessoa no INSS?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "sem_pedido",
+     "Nunca pediu nada"
+    ],
+    [
+     "em_analise",
+     "Ainda em análise"
+    ],
+    [
+     "negado_inss",
+     "O INSS negou"
+    ],
+    [
+     "concedido_errado",
+     "Foi aprovado, mas parece errado"
+    ],
+    [
+     "concedido_certo",
+     "Foi aprovado e está certo"
+    ],
+    [
+     "negado_junta",
+     "Recorreu, e a Junta de Recursos negou"
+    ],
+    [
+     "negado_camara",
+     "Recorreu de novo, e a Câmara negou"
+    ]
+   ],
+   "ajuda": "Qualquer tipo de pedido. Veja no Meu INSS, em \"Consultar pedidos\".",
+   "secao": "pedidos",
+   "mostrar": null
+  },
+  {
+   "id": "dias_decisao",
+   "texto": "Há quantos dias a pessoa soube dessa última decisão?",
+   "tipo": "numero",
+   "ajuda": "Conte todos os dias, com sábado, domingo e feriado. O prazo do recurso é de 30 dias.",
+   "secao": "pedidos",
+   "mostrar": {
+    "v": "resultado_pedido",
+    "op": "em",
+    "n": [
+     "negado_inss",
+     "concedido_errado",
+     "negado_junta"
+    ]
+   }
+  },
+  {
+   "id": "materia_medica",
+   "texto": "A Junta de Recursos negou só por motivo médico?",
+   "tipo": "sim_nao",
+   "ajuda": "Exemplos: disse que não há incapacidade, sequela ou deficiência. Nesse caso não cabe o segundo recurso.",
+   "secao": "pedidos",
+   "mostrar": {
+    "v": "resultado_pedido",
+    "op": "==",
+    "n": "negado_junta"
+   }
+  },
+  {
+   "id": "anos_concessao",
+   "texto": "Há quantos anos caiu o primeiro pagamento do benefício que a pessoa quer revisar?",
+   "tipo": "numero",
+   "ajuda": "Vale para qualquer benefício: pensão, auxílio, BPC ou aposentadoria. O limite para revisar o valor é de 10 anos.",
+   "secao": "pedidos",
+   "mostrar": {
+    "alguma": [
+     {
+      "v": "recebe",
+      "op": "em",
+      "n": [
+       "inss",
+       "bpc"
+      ]
+     },
+     {
+      "v": "resultado_pedido",
+      "op": "==",
+      "n": "concedido_errado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "quem_recebe",
+   "texto": "A pessoa precisa que outra receba o benefício no lugar dela?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "viagem",
+     "Sim, está viajando"
+    ],
+    [
+     "contagiosa",
+     "Sim, tem doença que passa para os outros"
+    ],
+    [
+     "locomocao",
+     "Sim, não consegue sair de casa"
+    ],
+    [
+     "representante",
+     "Sim, tem tutor, curador ou guardião"
+    ]
+   ],
+   "ajuda": "",
+   "secao": "pedidos",
+   "mostrar": null
+  },
+  {
+   "id": "desconto_associacao",
+   "texto": "Tiraram do benefício dinheiro de associação ou sindicato sem autorização?",
+   "tipo": "opcao",
+   "opcoes": [
+    [
+     "nao",
+     "Não"
+    ],
+    [
+     "contestou",
+     "Sim, e a pessoa reclamou até 20/06/2026"
+    ],
+    [
+     "nao_contestou",
+     "Sim, e não reclamou"
+    ]
+   ],
+   "ajuda": "Veja no extrato de pagamento, no Meu INSS.",
+   "secao": "pedidos",
+   "mostrar": null
+  },
+  {
+   "id": "erro_cnis",
+   "texto": "Falta alguma coisa ou aparece algum erro no CNIS?",
+   "tipo": "sim_nao",
+   "ajuda": "Vale tudo: emprego, salário, carnê ou dados pessoais. Baixe o extrato completo no Meu INSS e procure falhas e siglas como PEXT, PVIN-IRREG e PREC-MENOR-MIN.",
+   "secao": "cnis",
+   "mostrar": null
+  },
+  {
+   "id": "abaixo_minimo",
+   "texto": "O CNIS mostra algum mês, de novembro de 2019 para cá, com valor abaixo do mínimo que ainda falta acertar?",
+   "tipo": "sim_nao",
+   "ajuda": "Procure a sigla PSC-MEN-SM-EC103 no extrato. Dá para pagar a diferença ou juntar meses.",
+   "secao": "cnis",
+   "mostrar": null
+  },
+  {
+   "id": "trabalhou_sem_pagar",
+   "texto": "A pessoa trabalhou por conta própria ou na roça sem pagar o INSS e quer pagar agora?",
+   "tipo": "sim_nao",
+   "ajuda": "É preciso provar o trabalho daquela época.",
+   "secao": "cnis",
+   "mostrar": null
+  },
+  {
+   "id": "regime_proprio",
+   "texto": "A pessoa quer levar o tempo do INSS para um cargo público?",
+   "tipo": "sim_nao",
+   "ajuda": "Só para servidor efetivo com previdência própria, da prefeitura, do estado ou da União.",
+   "secao": "cnis",
+   "mostrar": null
+  }
+ ],
+ "atalhos": [
+  {
+   "nome": "Mulher",
+   "r": {
+    "sexo": "F"
+   }
+  },
+  {
+   "nome": "Homem",
+   "r": {
+    "sexo": "M"
+   }
+  },
+  {
+   "nome": "Está grávida",
+   "r": {
+    "maternidade": "gestante"
+   }
+  },
+  {
+   "nome": "Teve bebê há pouco",
+   "r": {
+    "maternidade": "parto"
+   }
+  },
+  {
+   "nome": "Adotou uma criança",
+   "r": {
+    "maternidade": "adocao"
+   }
+  },
+  {
+   "nome": "Sofreu aborto",
+   "r": {
+    "maternidade": "aborto"
+   }
+  },
+  {
+   "nome": "Bebê nasceu sem vida",
+   "r": {
+    "maternidade": "natimorto"
+   }
+  },
+  {
+   "nome": "Tem carteira assinada",
+   "r": {
+    "trabalho": "clt"
+   }
+  },
+  {
+   "nome": "É doméstica com registro",
+   "r": {
+    "trabalho": "domestico"
+   }
+  },
+  {
+   "nome": "É MEI",
+   "r": {
+    "trabalho": "mei"
+   }
+  },
+  {
+   "nome": "Trabalha por conta própria",
+   "r": {
+    "trabalho": "autonomo"
+   }
+  },
+  {
+   "nome": "Paga o INSS sem trabalhar",
+   "r": {
+    "trabalho": "facultativo"
+   }
+  },
+  {
+   "nome": "Trabalha na roça com a família",
+   "r": {
+    "trabalho": "rural_familia",
+    "rural_agora": true
+   }
+  },
+  {
+   "nome": "Está desempregado(a)",
+   "r": {
+    "trabalho": "desempregado"
+   }
+  },
+  {
+   "nome": "Nunca trabalhou",
+   "r": {
+    "trabalho": "nunca"
+   }
+  },
+  {
+   "nome": "Sem poder trabalhar por um tempo",
+   "r": {
+    "incapacidade": "temporaria"
+   }
+  },
+  {
+   "nome": "Sem poder trabalhar de vez",
+   "r": {
+    "incapacidade": "permanente"
+   }
+  },
+  {
+   "nome": "Sofreu acidente",
+   "r": {
+    "acidente": true
+   }
+  },
+  {
+   "nome": "Ficou com sequela de acidente",
+   "r": {
+    "acidente": true,
+    "sequela": true
+   }
+  },
+  {
+   "nome": "Tem deficiência de longo prazo",
+   "r": {
+    "impedimento_2anos": true
+   }
+  },
+  {
+   "nome": "Criança com autismo",
+   "r": {
+    "impedimento_2anos": true,
+    "deficiencia": "nao_sei"
+   }
+  },
+  {
+   "nome": "Recebe auxílio-doença",
+   "r": {
+    "recebe": "inss",
+    "beneficio_atual": "aux_incapacidade"
+   }
+  },
+  {
+   "nome": "É aposentado(a) por invalidez",
+   "r": {
+    "recebe": "inss",
+    "beneficio_atual": "apos_incapacidade"
+   }
+  },
+  {
+   "nome": "Recebe BPC/LOAS",
+   "r": {
+    "recebe": "bpc",
+    "bpc_situacao": "ativo"
+   }
+  },
+  {
+   "nome": "BPC foi cortado",
+   "r": {
+    "bpc_situacao": "cessado"
+   }
+  },
+  {
+   "nome": "CadÚnico em dia",
+   "r": {
+    "cadunico": true
+   }
+  },
+  {
+   "nome": "Perdeu marido ou esposa",
+   "r": {
+    "morte": true,
+    "parentesco": "conjuge"
+   }
+  },
+  {
+   "nome": "Perdeu companheiro(a)",
+   "r": {
+    "morte": true,
+    "parentesco": "companheiro"
+   }
+  },
+  {
+   "nome": "Menor de 21 que perdeu pai ou mãe",
+   "r": {
+    "morte": true,
+    "parentesco": "filho_menor21"
+   }
+  },
+  {
+   "nome": "Familiar preso",
+   "r": {
+    "preso": true
+   }
+  },
+  {
+   "nome": "Pedido foi negado",
+   "r": {
+    "resultado_pedido": "negado_inss"
+   }
+  },
+  {
+   "nome": "Tem erro no CNIS",
+   "r": {
+    "erro_cnis": true
+   }
+  },
+  {
+   "nome": "Já pagava o INSS antes de 11/2019",
+   "r": {
+    "antes_reforma": true
+   }
+  }
+ ],
+ "formularios": [
+  {
+   "id": "completo",
+   "nome": "Formulário completo",
+   "para": "Quando ainda não se sabe qual benefício serve. Tem todas as perguntas; as que não combinam com a pessoa somem conforme as respostas.",
+   "beneficios": [
+    "aposentadoria-programada-idade",
+    "aposentadoria-idade-transicao",
+    "transicao-pontos",
+    "transicao-idade-progressiva",
+    "transicao-pedagio-50",
+    "transicao-pedagio-100",
+    "professor-permanente",
+    "professor-pontos",
+    "professor-idade-progressiva",
+    "professor-pedagio-100",
+    "direito-adquirido-idade",
+    "direito-adquirido-tempo",
+    "direito-adquirido-professor",
+    "revisao-aposentadoria-inss",
+    "bpc-idoso",
+    "bpc-deficiencia-adulto",
+    "bpc-crianca-adolescente",
+    "auxilio-inclusao",
+    "bpc-portuario-avulso",
+    "bpc-reativacao-defesa",
+    "acerto-cnis",
+    "complementacao-contribuicao",
+    "indenizacao-atraso",
+    "ctc",
+    "revisao-administrativa",
+    "recurso-ordinario",
+    "recurso-especial",
+    "copia-processo",
+    "procurador-representante",
+    "desconto-associativo",
+    "pensao-morte-conjuge",
+    "pensao-morte-companheiro",
+    "pensao-morte-filho-menor-21",
+    "pensao-morte-filho-invalido",
+    "pensao-morte-pais",
+    "pensao-morte-irmao",
+    "pensao-morte-ex-conjuge",
+    "pensao-especial-feminicidio",
+    "auxilio-reclusao",
+    "residuo-valores-nao-recebidos",
+    "especial-regra-permanente",
+    "especial-pontos",
+    "especial-direito-adquirido",
+    "conversao-especial-comum",
+    "pcd-idade",
+    "pcd-tempo-grave",
+    "pcd-tempo-moderada",
+    "pcd-tempo-leve",
+    "auxilio-incapacidade-temporaria",
+    "auxilio-incapacidade-temporaria-acidentario",
+    "prorrogacao-auxilio-incapacidade",
+    "reanalise-recurso-incapacidade",
+    "aposentadoria-incapacidade-permanente",
+    "aposentadoria-incapacidade-permanente-acidentaria",
+    "acrescimo-25",
+    "auxilio-acidente-comum",
+    "auxilio-acidente-trabalho",
+    "reabilitacao-profissional",
+    "salario-maternidade-empregada-empresa",
+    "salario-maternidade-empregada-inss",
+    "salario-maternidade-domestica-avulsa",
+    "salario-maternidade-mei",
+    "salario-maternidade-autonoma",
+    "salario-maternidade-facultativa",
+    "salario-maternidade-rural",
+    "salario-maternidade-desempregada",
+    "salario-maternidade-adocao",
+    "salario-maternidade-sobrevivente",
+    "salario-maternidade-prorrogacao",
+    "salario-paternidade",
+    "salario-familia",
+    "rural-idade-segurado-especial",
+    "rural-idade-empregado-avulso",
+    "rural-idade-boia-fria-contribuinte-individual",
+    "hibrida-regra-transicao",
+    "hibrida-regra-permanente",
+    "averbacao-tempo-rural"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "meses_sem_contribuir",
+    "salario",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "tempo_na_reforma",
+    "idade_na_reforma",
+    "cumpriu_ano_anterior",
+    "contribuicao_reduzida",
+    "reduzida_complementada",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "recebe",
+    "beneficio_atual",
+    "dias_para_fim",
+    "precisa_ajuda",
+    "anos_recebendo",
+    "bpc_situacao",
+    "bpc_motivo_corte",
+    "bpc_dias_corte",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_tipo_emprego",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_filiada_antes",
+    "mat_afastada",
+    "mat_ja_recebeu",
+    "mat_guarda_para_adocao",
+    "mat_adocao_crianca",
+    "mat_internacao",
+    "mat_zika",
+    "mat_beneficio_ativo",
+    "pat_evento_2027",
+    "pat_impedimento",
+    "filhos_menores14",
+    "fam_dependente_invalido",
+    "fam_filho_ate6",
+    "fam_filho_escola",
+    "fam_aposentado",
+    "incapacidade",
+    "acidente",
+    "sequela",
+    "nexo_trabalho",
+    "categoria_no_acidente",
+    "dias_afastado",
+    "atestado_ok",
+    "doenca_grave",
+    "doenca_antes_inss",
+    "perdeu_qualidade",
+    "meses_apos_volta",
+    "mais_120",
+    "desemprego_provado",
+    "outra_funcao",
+    "dias_documental",
+    "preso_fechado_segurado",
+    "ultima_resposta",
+    "dias_da_negativa",
+    "impedimento_2anos",
+    "deficiencia",
+    "anos_deficiencia",
+    "deficiencia_mudou",
+    "prova_antiga_deficiencia",
+    "renda_por_pessoa",
+    "cadunico",
+    "bpc_bolsa_familia",
+    "bpc_gasto_saude",
+    "bpc_biometria",
+    "bpc_moradia",
+    "bpc_estrangeiro",
+    "bpc_ogmo_anos",
+    "bpc_ogmo_80",
+    "bpc_representante",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tipo_rural",
+    "campo_na_idade",
+    "tempo_rural_mais_urbano",
+    "urbano_intercalado",
+    "rural_antes_1991",
+    "posse_terra",
+    "area_modulos",
+    "empregados_roca",
+    "outra_renda",
+    "doc_rural_recente",
+    "doc_rural_antigo",
+    "doc_nome_de",
+    "uso_tempo_rural",
+    "mat_rural_12m",
+    "anos_professor",
+    "anos_professor_reforma",
+    "anos_especial",
+    "anos_especial_ate_reforma",
+    "agente_nocivo",
+    "tipo_especial",
+    "tem_ppp",
+    "epi_eficaz",
+    "empresa_fechada",
+    "profissao_ate_1995",
+    "autonomo_especial",
+    "continua_nociva",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "feminicidio",
+    "tipo_filho",
+    "dependencia_economica",
+    "tem_classe1",
+    "tem_pais_dependentes",
+    "falecido_rural",
+    "morte_meses",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "obito_acidente",
+    "uniao_2anos",
+    "falecido_18contrib",
+    "separado_de_fato",
+    "ajuda_apos_separacao",
+    "prova_uniao_24m",
+    "prova_uniao_antiga",
+    "emancipado",
+    "invalidez_antes_21",
+    "condenado_morte",
+    "mat_responsavel_legal",
+    "mat_crianca_viva",
+    "beneficio_nao_recebido",
+    "residuo_quem",
+    "outro_recebendo_pensao",
+    "preso_fechado",
+    "preso_segurado",
+    "preso_24contrib",
+    "preso_media",
+    "preso_recebe",
+    "preso_faccao",
+    "resultado_pedido",
+    "dias_decisao",
+    "materia_medica",
+    "anos_concessao",
+    "quem_recebe",
+    "desconto_associacao",
+    "erro_cnis",
+    "abaixo_minimo",
+    "trabalhou_sem_pagar",
+    "regime_proprio"
+   ]
+  },
+  {
+   "id": "aposentadoria-programada-idade",
+   "nome": "Aposentadoria por idade: começou depois da reforma",
+   "para": "Mulher com 62 anos ou homem com 65 que só começou a pagar o INSS depois de 13/11/2019.",
+   "beneficios": [
+    "aposentadoria-programada-idade"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "trabalho",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_reduzida",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "aposentadoria-idade-transicao",
+   "nome": "Aposentadoria por idade: já pagava antes da reforma",
+   "para": "Mulher com 62 anos ou homem com 65 que já pagava o INSS até 13/11/2019 e tem 15 anos pagos. É a mais comum.",
+   "beneficios": [
+    "aposentadoria-idade-transicao"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "trabalho",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_reduzida",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "transicao-pontos",
+   "nome": "Aposentadoria por pontos",
+   "para": "Mulher com 30 anos pagos ou homem com 35, que soma a idade com o tempo e já pagava antes da reforma.",
+   "beneficios": [
+    "transicao-pontos"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "cumpriu_ano_anterior",
+    "trabalho",
+    "contribuicao_reduzida",
+    "reduzida_complementada",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "transicao-idade-progressiva",
+   "nome": "Aposentadoria por tempo com idade que sobe",
+   "para": "Mulher com 30 anos pagos ou homem com 35, perto dos 60 ou 65 anos, que já pagava antes da reforma.",
+   "beneficios": [
+    "transicao-idade-progressiva"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "cumpriu_ano_anterior",
+    "trabalho",
+    "contribuicao_reduzida",
+    "reduzida_complementada",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "transicao-pedagio-50",
+   "nome": "Aposentadoria com pedágio de 50%",
+   "para": "Quem estava a menos de 2 anos de se aposentar em 13/11/2019.",
+   "beneficios": [
+    "transicao-pedagio-50"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "tempo_na_reforma",
+    "trabalho",
+    "contribuicao_reduzida",
+    "reduzida_complementada",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "transicao-pedagio-100",
+   "nome": "Aposentadoria com pedágio de 100%",
+   "para": "Mulher com 57 anos ou homem com 60 que já trabalhou o dobro do que faltava em 13/11/2019.",
+   "beneficios": [
+    "transicao-pedagio-100"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "tempo_na_reforma",
+    "trabalho",
+    "contribuicao_reduzida",
+    "reduzida_complementada",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "professor-permanente",
+   "nome": "Professor: começou depois da reforma",
+   "para": "Professora com 57 anos ou professor com 60, com 25 anos na escola básica, que entrou no INSS depois de 13/11/2019.",
+   "beneficios": [
+    "professor-permanente"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "trabalho",
+    "antes_reforma",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_reduzida",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_professor"
+   ]
+  },
+  {
+   "id": "professor-pontos",
+   "nome": "Professor: por pontos",
+   "para": "Professora com 25 anos de escola básica ou professor com 30, que soma a idade com o tempo.",
+   "beneficios": [
+    "professor-pontos"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "cumpriu_ano_anterior",
+    "trabalho",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_reduzida",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_professor"
+   ]
+  },
+  {
+   "id": "professor-idade-progressiva",
+   "nome": "Professor: idade que sobe",
+   "para": "Professora com 25 anos de escola básica ou professor com 30, perto dos 55 ou 60 anos de idade.",
+   "beneficios": [
+    "professor-idade-progressiva"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "cumpriu_ano_anterior",
+    "trabalho",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_reduzida",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_professor"
+   ]
+  },
+  {
+   "id": "professor-pedagio-100",
+   "nome": "Professor: pedágio de 100%",
+   "para": "Professora com 52 anos ou professor com 55 que já deu aula o dobro do que faltava em 13/11/2019.",
+   "beneficios": [
+    "professor-pedagio-100"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "trabalho",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_reduzida",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_professor",
+    "anos_professor_reforma"
+   ]
+  },
+  {
+   "id": "direito-adquirido-idade",
+   "nome": "Direito antigo: aposentadoria por idade",
+   "para": "Mulher que já tinha 60 anos ou homem que já tinha 65 em 13/11/2019, com 15 anos pagos.",
+   "beneficios": [
+    "direito-adquirido-idade"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "idade_na_reforma",
+    "trabalho",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "tempo_na_reforma",
+    "vinculo_com_problema",
+    "contribuicao_reduzida",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "direito-adquirido-tempo",
+   "nome": "Direito antigo: aposentadoria por tempo",
+   "para": "Mulher que já tinha 30 anos pagos ou homem que já tinha 35 em 13/11/2019.",
+   "beneficios": [
+    "direito-adquirido-tempo"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_na_reforma",
+    "trabalho",
+    "tempo_contribuicao",
+    "contribuicao_reduzida",
+    "reduzida_complementada",
+    "vinculo_com_problema",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_rural",
+    "anos_especial"
+   ]
+  },
+  {
+   "id": "direito-adquirido-professor",
+   "nome": "Direito antigo: professor",
+   "para": "Professora que já tinha 25 anos de escola básica ou professor que já tinha 30 em 13/11/2019.",
+   "beneficios": [
+    "direito-adquirido-professor"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_na_reforma",
+    "trabalho",
+    "tempo_contribuicao",
+    "vinculo_com_problema",
+    "contribuicao_reduzida",
+    "meses_abaixo_minimo",
+    "contribuicao_atraso",
+    "tempo_servidor",
+    "tempo_militar",
+    "tempo_exterior",
+    "recebeu_incapacidade",
+    "anos_professor",
+    "anos_professor_reforma"
+   ]
+  },
+  {
+   "id": "revisao-aposentadoria-inss",
+   "nome": "Revisão de aposentadoria",
+   "para": "Quem já é aposentado e achou erro no valor ou no tempo contado.",
+   "beneficios": [
+    "revisao-aposentadoria-inss"
+   ],
+   "perguntas": [
+    "recebe",
+    "anos_recebendo"
+   ]
+  },
+  {
+   "id": "bpc-idoso",
+   "nome": "BPC do idoso",
+   "para": "Pessoa com 65 anos ou mais, em casa de baixa renda, que não recebe aposentadoria nem pensão.",
+   "beneficios": [
+    "bpc-idoso"
+   ],
+   "perguntas": [
+    "idade",
+    "recebe",
+    "bpc_situacao",
+    "impedimento_2anos",
+    "renda_por_pessoa",
+    "bpc_bolsa_familia",
+    "bpc_gasto_saude",
+    "bpc_moradia",
+    "cadunico",
+    "bpc_biometria",
+    "bpc_estrangeiro",
+    "bpc_representante"
+   ]
+  },
+  {
+   "id": "bpc-deficiencia-adulto",
+   "nome": "BPC da pessoa com deficiência, adulto",
+   "para": "Pessoa de 18 anos ou mais com deficiência ou doença de longo prazo, em casa de baixa renda.",
+   "beneficios": [
+    "bpc-deficiencia-adulto"
+   ],
+   "perguntas": [
+    "idade",
+    "trabalho",
+    "recebe",
+    "bpc_situacao",
+    "impedimento_2anos",
+    "renda_por_pessoa",
+    "bpc_bolsa_familia",
+    "bpc_gasto_saude",
+    "bpc_moradia",
+    "cadunico",
+    "bpc_biometria",
+    "bpc_estrangeiro",
+    "bpc_representante"
+   ]
+  },
+  {
+   "id": "bpc-crianca-adolescente",
+   "nome": "BPC da criança ou adolescente",
+   "para": "Menor de 18 anos com deficiência ou autismo, em casa de baixa renda.",
+   "beneficios": [
+    "bpc-crianca-adolescente"
+   ],
+   "perguntas": [
+    "idade",
+    "trabalho",
+    "recebe",
+    "bpc_situacao",
+    "impedimento_2anos",
+    "renda_por_pessoa",
+    "bpc_bolsa_familia",
+    "bpc_gasto_saude",
+    "cadunico",
+    "bpc_biometria",
+    "bpc_moradia",
+    "bpc_estrangeiro",
+    "bpc_representante"
+   ]
+  },
+  {
+   "id": "auxilio-inclusao",
+   "nome": "Auxílio-inclusão",
+   "para": "Pessoa com deficiência que recebe ou recebeu BPC e começou a trabalhar.",
+   "beneficios": [
+    "auxilio-inclusao"
+   ],
+   "perguntas": [
+    "idade",
+    "trabalho",
+    "salario",
+    "recebe",
+    "bpc_situacao",
+    "deficiencia",
+    "impedimento_2anos",
+    "cadunico",
+    "bpc_representante"
+   ]
+  },
+  {
+   "id": "bpc-portuario-avulso",
+   "nome": "Benefício do trabalhador avulso do porto",
+   "para": "Avulso do porto com 60 anos ou mais que não consegue se aposentar.",
+   "beneficios": [
+    "bpc-portuario-avulso"
+   ],
+   "perguntas": [
+    "idade",
+    "salario",
+    "recebe",
+    "bpc_situacao",
+    "impedimento_2anos",
+    "bpc_ogmo_anos",
+    "bpc_ogmo_80",
+    "bpc_representante"
+   ]
+  },
+  {
+   "id": "bpc-reativacao-defesa",
+   "nome": "BPC com aviso, bloqueado ou cortado",
+   "para": "Quem recebeu aviso do INSS ou parou de receber o BPC. Atenda logo: o prazo costuma ser de 30 dias.",
+   "beneficios": [
+    "bpc-reativacao-defesa"
+   ],
+   "perguntas": [
+    "idade",
+    "bpc_situacao",
+    "bpc_motivo_corte",
+    "bpc_dias_corte",
+    "impedimento_2anos",
+    "renda_por_pessoa",
+    "bpc_bolsa_familia",
+    "bpc_gasto_saude",
+    "cadunico",
+    "bpc_representante"
+   ]
+  },
+  {
+   "id": "acerto-cnis",
+   "nome": "Acerto do CNIS",
+   "para": "Falta emprego, salário ou contribuição no extrato do INSS, ou aparece algum erro.",
+   "beneficios": [
+    "acerto-cnis"
+   ],
+   "perguntas": [
+    "trabalho",
+    "erro_cnis"
+   ]
+  },
+  {
+   "id": "complementacao-contribuicao",
+   "nome": "Acerto de mês abaixo do mínimo",
+   "para": "Quem tem mês pago abaixo do salário mínimo de novembro de 2019 para cá.",
+   "beneficios": [
+    "complementacao-contribuicao"
+   ],
+   "perguntas": [
+    "trabalho",
+    "morte",
+    "abaixo_minimo"
+   ]
+  },
+  {
+   "id": "indenizacao-atraso",
+   "nome": "Pagamento de INSS em atraso",
+   "para": "Quem trabalhou por conta própria ou na roça sem pagar e quer que o tempo conte.",
+   "beneficios": [
+    "indenizacao-atraso"
+   ],
+   "perguntas": [
+    "trabalho",
+    "anos_rural",
+    "trabalhou_sem_pagar"
+   ]
+  },
+  {
+   "id": "ctc",
+   "nome": "Certidão de tempo para servidor (CTC)",
+   "para": "Quem quer levar o tempo do INSS para um cargo público.",
+   "beneficios": [
+    "ctc"
+   ],
+   "perguntas": [
+    "trabalho",
+    "anos_rural",
+    "anos_especial",
+    "regime_proprio"
+   ]
+  },
+  {
+   "id": "revisao-administrativa",
+   "nome": "Revisão de qualquer benefício",
+   "para": "Quem já teve um benefício aprovado, mas com valor ou dados errados.",
+   "beneficios": [
+    "revisao-administrativa"
+   ],
+   "perguntas": [
+    "recebe",
+    "resultado_pedido",
+    "anos_concessao"
+   ]
+  },
+  {
+   "id": "recurso-ordinario",
+   "nome": "Primeiro recurso contra o INSS",
+   "para": "O INSS negou, cortou ou calculou errado. O prazo é de 30 dias.",
+   "beneficios": [
+    "recurso-ordinario"
+   ],
+   "perguntas": [
+    "resultado_pedido",
+    "dias_decisao"
+   ]
+  },
+  {
+   "id": "recurso-especial",
+   "nome": "Segundo recurso",
+   "para": "A Junta de Recursos também negou, e o motivo não é só médico. O prazo é de 30 dias.",
+   "beneficios": [
+    "recurso-especial"
+   ],
+   "perguntas": [
+    "resultado_pedido",
+    "materia_medica",
+    "dias_decisao"
+   ]
+  },
+  {
+   "id": "copia-processo",
+   "nome": "Cópia de processo do INSS",
+   "para": "Antes de recorrer, revisar ou pedir de novo, para ver tudo o que está no processo.",
+   "beneficios": [
+    "copia-processo"
+   ],
+   "perguntas": [
+    "recebe",
+    "incapacidade",
+    "impedimento_2anos",
+    "deficiencia",
+    "morte",
+    "resultado_pedido"
+   ]
+  },
+  {
+   "id": "procurador-representante",
+   "nome": "Outra pessoa para receber o benefício",
+   "para": "Quem não pode receber sozinho e precisa cadastrar procurador, tutor ou curador.",
+   "beneficios": [
+    "procurador-representante"
+   ],
+   "perguntas": [
+    "recebe",
+    "quem_recebe"
+   ]
+  },
+  {
+   "id": "desconto-associativo",
+   "nome": "Desconto de associação sem autorização",
+   "para": "Quem viu desconto de associação ou sindicato no benefício e não autorizou.",
+   "beneficios": [
+    "desconto-associativo"
+   ],
+   "perguntas": [
+    "recebe",
+    "desconto_associacao"
+   ]
+  },
+  {
+   "id": "pensao-morte-conjuge",
+   "nome": "Pensão: marido ou esposa",
+   "para": "Quem era casado no papel com a pessoa que morreu.",
+   "beneficios": [
+    "pensao-morte-conjuge"
+   ],
+   "perguntas": [
+    "idade",
+    "incapacidade",
+    "impedimento_2anos",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "separado_de_fato",
+    "condenado_morte",
+    "morte_meses",
+    "obito_acidente",
+    "uniao_2anos",
+    "falecido_18contrib"
+   ]
+  },
+  {
+   "id": "pensao-morte-companheiro",
+   "nome": "Pensão: companheiro(a)",
+   "para": "Quem vivia junto, sem casar no papel, com a pessoa que morreu.",
+   "beneficios": [
+    "pensao-morte-companheiro"
+   ],
+   "perguntas": [
+    "idade",
+    "incapacidade",
+    "impedimento_2anos",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "condenado_morte",
+    "morte_meses",
+    "obito_acidente",
+    "uniao_2anos",
+    "falecido_18contrib",
+    "prova_uniao_24m",
+    "prova_uniao_antiga"
+   ]
+  },
+  {
+   "id": "pensao-morte-filho-menor-21",
+   "nome": "Pensão: filho menor de 21",
+   "para": "Filho, enteado ou menor sob tutela ou guarda, com menos de 21 anos.",
+   "beneficios": [
+    "pensao-morte-filho-menor-21"
+   ],
+   "perguntas": [
+    "idade",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "tipo_filho",
+    "dependencia_economica",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "emancipado",
+    "condenado_morte"
+   ]
+  },
+  {
+   "id": "pensao-morte-filho-invalido",
+   "nome": "Pensão: filho inválido ou com deficiência",
+   "para": "Filho de qualquer idade que é inválido ou tem deficiência.",
+   "beneficios": [
+    "pensao-morte-filho-invalido"
+   ],
+   "perguntas": [
+    "incapacidade",
+    "impedimento_2anos",
+    "deficiencia",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "tipo_filho",
+    "dependencia_economica",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "condenado_morte",
+    "invalidez_antes_21"
+   ]
+  },
+  {
+   "id": "pensao-morte-pais",
+   "nome": "Pensão: pai ou mãe",
+   "para": "Pai ou mãe que dependia do filho que morreu.",
+   "beneficios": [
+    "pensao-morte-pais"
+   ],
+   "perguntas": [
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "tipo_filho",
+    "dependencia_economica",
+    "tem_classe1",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "condenado_morte",
+    "prova_uniao_24m"
+   ]
+  },
+  {
+   "id": "pensao-morte-irmao",
+   "nome": "Pensão: irmão ou irmã",
+   "para": "Irmão menor de 21, inválido ou com deficiência que dependia de quem morreu.",
+   "beneficios": [
+    "pensao-morte-irmao"
+   ],
+   "perguntas": [
+    "idade",
+    "incapacidade",
+    "impedimento_2anos",
+    "deficiencia",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "tipo_filho",
+    "dependencia_economica",
+    "tem_classe1",
+    "tem_pais_dependentes",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "condenado_morte",
+    "prova_uniao_24m",
+    "emancipado"
+   ]
+  },
+  {
+   "id": "pensao-morte-ex-conjuge",
+   "nome": "Pensão: ex-marido, ex-esposa ou ex-companheiro(a)",
+   "para": "Quem estava separado, mas recebia pensão ou ajuda de quem morreu.",
+   "beneficios": [
+    "pensao-morte-ex-conjuge"
+   ],
+   "perguntas": [
+    "idade",
+    "incapacidade",
+    "impedimento_2anos",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "falecido_rural",
+    "falecido_segurado",
+    "falecido_direito_aposentar",
+    "ajuda_apos_separacao",
+    "condenado_morte",
+    "morte_meses",
+    "obito_acidente",
+    "uniao_2anos",
+    "falecido_18contrib"
+   ]
+  },
+  {
+   "id": "pensao-especial-feminicidio",
+   "nome": "Pensão para filho de vítima de feminicídio",
+   "para": "Menor de 18 anos, em casa de baixa renda, que perdeu a mãe ou responsável por feminicídio.",
+   "beneficios": [
+    "pensao-especial-feminicidio"
+   ],
+   "perguntas": [
+    "idade",
+    "recebe",
+    "renda_por_pessoa",
+    "cadunico",
+    "morte",
+    "feminicidio",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "tipo_filho"
+   ]
+  },
+  {
+   "id": "auxilio-reclusao",
+   "nome": "Auxílio-reclusão",
+   "para": "Família de baixa renda de quem está preso em regime fechado e pagava o INSS.",
+   "beneficios": [
+    "auxilio-reclusao"
+   ],
+   "perguntas": [
+    "idade",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "tipo_filho",
+    "dependencia_economica",
+    "tem_classe1",
+    "tem_pais_dependentes",
+    "falecido_rural",
+    "preso_fechado",
+    "preso_segurado",
+    "preso_24contrib",
+    "preso_media",
+    "preso_recebe",
+    "preso_faccao"
+   ]
+  },
+  {
+   "id": "residuo-valores-nao-recebidos",
+   "nome": "Dinheiro que o falecido não recebeu",
+   "para": "Família de quem morreu com valor do INSS para receber.",
+   "beneficios": [
+    "residuo-valores-nao-recebidos"
+   ],
+   "perguntas": [
+    "morte",
+    "beneficio_nao_recebido",
+    "residuo_quem",
+    "outro_recebendo_pensao"
+   ]
+  },
+  {
+   "id": "especial-regra-permanente",
+   "nome": "Aposentadoria especial: regra atual",
+   "para": "Quem trabalhou 15, 20 ou 25 anos exposto a algo que faz mal à saúde.",
+   "beneficios": [
+    "especial-regra-permanente"
+   ],
+   "perguntas": [
+    "idade",
+    "meses_contribuidos",
+    "antes_reforma",
+    "anos_especial",
+    "tipo_especial",
+    "tem_ppp",
+    "profissao_ate_1995",
+    "agente_nocivo",
+    "autonomo_especial",
+    "continua_nociva",
+    "epi_eficaz",
+    "empresa_fechada"
+   ]
+  },
+  {
+   "id": "especial-pontos",
+   "nome": "Aposentadoria especial: por pontos",
+   "para": "Quem trabalhou exposto, já pagava antes da reforma e soma a idade com o tempo.",
+   "beneficios": [
+    "especial-pontos"
+   ],
+   "perguntas": [
+    "idade",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "anos_especial",
+    "tipo_especial",
+    "tem_ppp",
+    "profissao_ate_1995",
+    "agente_nocivo",
+    "autonomo_especial",
+    "continua_nociva",
+    "epi_eficaz",
+    "empresa_fechada"
+   ]
+  },
+  {
+   "id": "especial-direito-adquirido",
+   "nome": "Aposentadoria especial: direito antigo",
+   "para": "Quem já tinha 15, 20 ou 25 anos de exposição em 13/11/2019.",
+   "beneficios": [
+    "especial-direito-adquirido"
+   ],
+   "perguntas": [
+    "meses_contribuidos",
+    "anos_especial",
+    "anos_especial_ate_reforma",
+    "tipo_especial",
+    "tem_ppp",
+    "profissao_ate_1995",
+    "agente_nocivo",
+    "autonomo_especial",
+    "continua_nociva",
+    "epi_eficaz",
+    "empresa_fechada"
+   ]
+  },
+  {
+   "id": "conversao-especial-comum",
+   "nome": "Tempo especial que vale mais",
+   "para": "Quem trabalhou exposto até 13/11/2019 e quer aumentar o tempo para outra aposentadoria.",
+   "beneficios": [
+    "conversao-especial-comum"
+   ],
+   "perguntas": [
+    "anos_especial",
+    "anos_especial_ate_reforma",
+    "tem_ppp",
+    "profissao_ate_1995",
+    "agente_nocivo",
+    "autonomo_especial",
+    "epi_eficaz",
+    "empresa_fechada"
+   ]
+  },
+  {
+   "id": "pcd-idade",
+   "nome": "Aposentadoria PcD por idade",
+   "para": "Mulher com 55 anos ou homem com 60, com 15 anos pagos já tendo deficiência.",
+   "beneficios": [
+    "pcd-idade"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "meses_contribuidos",
+    "impedimento_2anos",
+    "deficiencia",
+    "anos_deficiencia",
+    "prova_antiga_deficiencia",
+    "deficiencia_mudou",
+    "anos_especial",
+    "anos_especial_ate_reforma"
+   ]
+  },
+  {
+   "id": "pcd-tempo-grave",
+   "nome": "Aposentadoria PcD por tempo: grau grave",
+   "para": "Deficiência grave, com 20 anos pagos (mulher) ou 25 (homem).",
+   "beneficios": [
+    "pcd-tempo-grave"
+   ],
+   "perguntas": [
+    "sexo",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "impedimento_2anos",
+    "deficiencia",
+    "anos_deficiencia",
+    "deficiencia_mudou",
+    "prova_antiga_deficiencia",
+    "anos_especial",
+    "anos_especial_ate_reforma"
+   ]
+  },
+  {
+   "id": "pcd-tempo-moderada",
+   "nome": "Aposentadoria PcD por tempo: grau moderado",
+   "para": "Deficiência moderada, com 24 anos pagos (mulher) ou 29 (homem).",
+   "beneficios": [
+    "pcd-tempo-moderada"
+   ],
+   "perguntas": [
+    "sexo",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "impedimento_2anos",
+    "deficiencia",
+    "anos_deficiencia",
+    "deficiencia_mudou",
+    "prova_antiga_deficiencia",
+    "anos_especial",
+    "anos_especial_ate_reforma"
+   ]
+  },
+  {
+   "id": "pcd-tempo-leve",
+   "nome": "Aposentadoria PcD por tempo: grau leve",
+   "para": "Deficiência leve, com 28 anos pagos (mulher) ou 33 (homem).",
+   "beneficios": [
+    "pcd-tempo-leve"
+   ],
+   "perguntas": [
+    "sexo",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "impedimento_2anos",
+    "deficiencia",
+    "anos_deficiencia",
+    "deficiencia_mudou",
+    "prova_antiga_deficiencia",
+    "anos_especial",
+    "anos_especial_ate_reforma"
+   ]
+  },
+  {
+   "id": "auxilio-incapacidade-temporaria",
+   "nome": "Auxílio-doença comum",
+   "para": "Quem vai ficar mais de 15 dias sem trabalhar por doença ou acidente fora do trabalho.",
+   "beneficios": [
+    "auxilio-incapacidade-temporaria"
+   ],
+   "perguntas": [
+    "trabalho",
+    "meses_sem_contribuir",
+    "meses_contribuidos",
+    "beneficio_atual",
+    "maternidade",
+    "incapacidade",
+    "acidente",
+    "sequela",
+    "nexo_trabalho",
+    "dias_afastado",
+    "atestado_ok",
+    "doenca_grave",
+    "doenca_antes_inss",
+    "perdeu_qualidade",
+    "meses_apos_volta",
+    "mais_120",
+    "desemprego_provado",
+    "preso_fechado_segurado",
+    "dias_documental",
+    "ultima_resposta",
+    "anos_rural"
+   ]
+  },
+  {
+   "id": "auxilio-incapacidade-temporaria-acidentario",
+   "nome": "Auxílio-doença por acidente ou doença do trabalho",
+   "para": "Quem vai ficar mais de 15 dias parado por acidente no serviço, no caminho ou doença do trabalho.",
+   "beneficios": [
+    "auxilio-incapacidade-temporaria-acidentario"
+   ],
+   "perguntas": [
+    "trabalho",
+    "meses_sem_contribuir",
+    "beneficio_atual",
+    "incapacidade",
+    "sequela",
+    "nexo_trabalho",
+    "categoria_no_acidente",
+    "dias_afastado",
+    "atestado_ok",
+    "mais_120",
+    "desemprego_provado",
+    "preso_fechado_segurado",
+    "acidente"
+   ]
+  },
+  {
+   "id": "prorrogacao-auxilio-incapacidade",
+   "nome": "Mais tempo de auxílio-doença",
+   "para": "Quem recebe auxílio-doença, está perto do fim e ainda não pode voltar. Só nos últimos 15 dias.",
+   "beneficios": [
+    "prorrogacao-auxilio-incapacidade"
+   ],
+   "perguntas": [
+    "beneficio_atual",
+    "dias_para_fim",
+    "incapacidade"
+   ]
+  },
+  {
+   "id": "reanalise-recurso-incapacidade",
+   "nome": "Auxílio-doença negado ou encerrado",
+   "para": "Quem teve o auxílio negado ou cortado e continua sem poder trabalhar.",
+   "beneficios": [
+    "reanalise-recurso-incapacidade"
+   ],
+   "perguntas": [
+    "trabalho",
+    "meses_sem_contribuir",
+    "meses_contribuidos",
+    "incapacidade",
+    "ultima_resposta",
+    "dias_da_negativa",
+    "doenca_grave",
+    "doenca_antes_inss"
+   ]
+  },
+  {
+   "id": "aposentadoria-incapacidade-permanente",
+   "nome": "Aposentadoria por invalidez comum",
+   "para": "Quem não pode mais trabalhar em nada, por causa sem ligação com o trabalho.",
+   "beneficios": [
+    "aposentadoria-incapacidade-permanente"
+   ],
+   "perguntas": [
+    "trabalho",
+    "meses_sem_contribuir",
+    "meses_contribuidos",
+    "beneficio_atual",
+    "incapacidade",
+    "acidente",
+    "sequela",
+    "nexo_trabalho",
+    "atestado_ok",
+    "doenca_grave",
+    "doenca_antes_inss",
+    "perdeu_qualidade",
+    "meses_apos_volta",
+    "mais_120",
+    "desemprego_provado",
+    "outra_funcao",
+    "ultima_resposta",
+    "anos_rural"
+   ]
+  },
+  {
+   "id": "aposentadoria-incapacidade-permanente-acidentaria",
+   "nome": "Aposentadoria por invalidez por causa do trabalho",
+   "para": "Quem não pode mais trabalhar em nada, por acidente ou doença do trabalho.",
+   "beneficios": [
+    "aposentadoria-incapacidade-permanente-acidentaria"
+   ],
+   "perguntas": [
+    "trabalho",
+    "meses_sem_contribuir",
+    "beneficio_atual",
+    "incapacidade",
+    "sequela",
+    "nexo_trabalho",
+    "categoria_no_acidente",
+    "atestado_ok",
+    "mais_120",
+    "desemprego_provado",
+    "outra_funcao",
+    "acidente",
+    "doenca_antes_inss",
+    "ultima_resposta"
+   ]
+  },
+  {
+   "id": "acrescimo-25",
+   "nome": "Mais 25% na aposentadoria por invalidez",
+   "para": "Aposentado por invalidez que precisa de ajuda de alguém todos os dias.",
+   "beneficios": [
+    "acrescimo-25"
+   ],
+   "perguntas": [
+    "beneficio_atual",
+    "precisa_ajuda"
+   ]
+  },
+  {
+   "id": "auxilio-acidente-comum",
+   "nome": "Auxílio-acidente: fora do trabalho",
+   "para": "Quem ficou com sequela de acidente de trânsito, queda, esporte ou em casa.",
+   "beneficios": [
+    "auxilio-acidente-comum"
+   ],
+   "perguntas": [
+    "trabalho",
+    "beneficio_atual",
+    "incapacidade",
+    "acidente",
+    "sequela",
+    "nexo_trabalho",
+    "categoria_no_acidente"
+   ]
+  },
+  {
+   "id": "auxilio-acidente-trabalho",
+   "nome": "Auxílio-acidente: do trabalho",
+   "para": "Quem ficou com sequela de acidente ou doença do trabalho.",
+   "beneficios": [
+    "auxilio-acidente-trabalho"
+   ],
+   "perguntas": [
+    "trabalho",
+    "beneficio_atual",
+    "incapacidade",
+    "sequela",
+    "nexo_trabalho",
+    "categoria_no_acidente"
+   ]
+  },
+  {
+   "id": "reabilitacao-profissional",
+   "nome": "Reabilitação para outro trabalho",
+   "para": "Quem não pode voltar ao trabalho antigo, mas pode aprender outro.",
+   "beneficios": [
+    "reabilitacao-profissional"
+   ],
+   "perguntas": [
+    "trabalho",
+    "beneficio_atual",
+    "incapacidade",
+    "outra_funcao"
+   ]
+  },
+  {
+   "id": "salario-maternidade-empregada-empresa",
+   "nome": "Salário-maternidade: a empresa paga",
+   "para": "Mãe com carteira assinada em empresa comum.",
+   "beneficios": [
+    "salario-maternidade-empregada-empresa"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_tipo_emprego",
+    "mat_afastada"
+   ]
+  },
+  {
+   "id": "salario-maternidade-empregada-inss",
+   "nome": "Salário-maternidade: empregada paga pelo INSS",
+   "para": "Mãe com carteira cujo patrão é MEI, com contrato intermitente ou meio período abaixo do mínimo.",
+   "beneficios": [
+    "salario-maternidade-empregada-inss"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_tipo_emprego",
+    "mat_afastada",
+    "mat_ja_recebeu"
+   ]
+  },
+  {
+   "id": "salario-maternidade-domestica-avulsa",
+   "nome": "Salário-maternidade: doméstica ou avulsa",
+   "para": "Mãe que é doméstica com registro ou trabalhadora avulsa.",
+   "beneficios": [
+    "salario-maternidade-domestica-avulsa"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_afastada",
+    "mat_ja_recebeu"
+   ]
+  },
+  {
+   "id": "salario-maternidade-mei",
+   "nome": "Salário-maternidade: MEI",
+   "para": "Mãe que é MEI e paga o DAS.",
+   "beneficios": [
+    "salario-maternidade-mei"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_afastada",
+    "mat_ja_recebeu",
+    "mat_filiada_antes"
+   ]
+  },
+  {
+   "id": "salario-maternidade-autonoma",
+   "nome": "Salário-maternidade: autônoma",
+   "para": "Mãe que trabalha por conta própria e paga o INSS.",
+   "beneficios": [
+    "salario-maternidade-autonoma"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_afastada",
+    "mat_ja_recebeu",
+    "mat_filiada_antes"
+   ]
+  },
+  {
+   "id": "salario-maternidade-facultativa",
+   "nome": "Salário-maternidade: paga sem trabalhar",
+   "para": "Mãe dona de casa, estudante ou sem renda que paga o INSS.",
+   "beneficios": [
+    "salario-maternidade-facultativa"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_meses_parada",
+    "mat_filiada_antes",
+    "mat_ja_recebeu"
+   ]
+  },
+  {
+   "id": "salario-maternidade-rural",
+   "nome": "Salário-maternidade: roça ou pesca",
+   "para": "Mãe que trabalha na roça, na pesca ou na mata com a família. Não precisa ter pago o INSS.",
+   "beneficios": [
+    "salario-maternidade-rural"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_afastada",
+    "mat_ja_recebeu",
+    "rural_agora",
+    "mat_rural_12m"
+   ]
+  },
+  {
+   "id": "salario-maternidade-desempregada",
+   "nome": "Salário-maternidade: desempregada",
+   "para": "Mãe que estava sem trabalho no parto, mas tinha parado de pagar há pouco tempo.",
+   "beneficios": [
+    "salario-maternidade-desempregada"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_categoria_evento",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_ja_recebeu"
+   ]
+  },
+  {
+   "id": "salario-maternidade-adocao",
+   "nome": "Salário-maternidade: adoção",
+   "para": "Homem ou mulher que adotou, ou tem guarda para adotar, criança com menos de 12 anos.",
+   "beneficios": [
+    "salario-maternidade-adocao"
+   ],
+   "perguntas": [
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_afastada",
+    "mat_ja_recebeu",
+    "mat_guarda_para_adocao",
+    "mat_adocao_crianca"
+   ]
+  },
+  {
+   "id": "salario-maternidade-sobrevivente",
+   "nome": "Salário-maternidade: a mãe morreu",
+   "para": "Quem ficou com o bebê depois da morte da mãe ou de quem adotou.",
+   "beneficios": [
+    "salario-maternidade-sobrevivente"
+   ],
+   "perguntas": [
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_afastada",
+    "morte",
+    "morte_presumida",
+    "preso",
+    "parentesco",
+    "falecido_segurado",
+    "mat_responsavel_legal",
+    "mat_crianca_viva"
+   ]
+  },
+  {
+   "id": "salario-maternidade-prorrogacao",
+   "nome": "Mais tempo de salário-maternidade",
+   "para": "Mãe ou bebê que ficou muito tempo no hospital, ou criança com deficiência por Zika.",
+   "beneficios": [
+    "salario-maternidade-prorrogacao"
+   ],
+   "perguntas": [
+    "maternidade",
+    "mat_internacao",
+    "mat_zika",
+    "mat_beneficio_ativo"
+   ]
+  },
+  {
+   "id": "salario-paternidade",
+   "nome": "Salário-paternidade",
+   "para": "Pai ou quem adotou, com nascimento ou adoção de 01/01/2027 em diante.",
+   "beneficios": [
+    "salario-paternidade"
+   ],
+   "perguntas": [
+    "sexo",
+    "trabalho",
+    "maternidade",
+    "maternidade_meses",
+    "mat_meses_parada",
+    "mat_desemprego_provado",
+    "mat_mais_120",
+    "mat_afastada",
+    "pat_evento_2027",
+    "pat_impedimento",
+    "mat_internacao"
+   ]
+  },
+  {
+   "id": "salario-familia",
+   "nome": "Salário-família",
+   "para": "Quem tem carteira, ganha pouco e tem filho de até 14 anos ou inválido.",
+   "beneficios": [
+    "salario-familia"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "salario",
+    "recebe",
+    "filhos_menores14",
+    "fam_dependente_invalido",
+    "fam_aposentado",
+    "fam_filho_ate6",
+    "fam_filho_escola"
+   ]
+  },
+  {
+   "id": "rural-idade-segurado-especial",
+   "nome": "Aposentadoria rural: roça ou pesca em família",
+   "para": "Mulher com 55 anos ou homem com 60 que viveu 15 anos da roça, da pesca ou da mata.",
+   "beneficios": [
+    "rural-idade-segurado-especial"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "recebe",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tipo_rural",
+    "campo_na_idade",
+    "posse_terra",
+    "area_modulos",
+    "empregados_roca",
+    "outra_renda",
+    "doc_rural_recente",
+    "doc_rural_antigo",
+    "doc_nome_de",
+    "urbano_intercalado"
+   ]
+  },
+  {
+   "id": "rural-idade-empregado-avulso",
+   "nome": "Aposentadoria rural: empregado de fazenda",
+   "para": "Mulher com 55 anos ou homem com 60 que trabalhou no campo com patrão ou por sindicato.",
+   "beneficios": [
+    "rural-idade-empregado-avulso"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "meses_contribuidos",
+    "recebe",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tipo_rural",
+    "campo_na_idade"
+   ]
+  },
+  {
+   "id": "rural-idade-boia-fria-contribuinte-individual",
+   "nome": "Aposentadoria rural: boia-fria ou diarista",
+   "para": "Mulher com 55 anos ou homem com 60 que trabalhou por dia em terra dos outros.",
+   "beneficios": [
+    "rural-idade-boia-fria-contribuinte-individual"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "recebe",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tipo_rural",
+    "campo_na_idade",
+    "doc_rural_recente",
+    "doc_rural_antigo"
+   ]
+  },
+  {
+   "id": "hibrida-regra-transicao",
+   "nome": "Aposentadoria roça mais cidade: já trabalhava antes da reforma",
+   "para": "Mulher com 62 anos ou homem com 65 que junta tempo de campo e de cidade, e já trabalhava até 13/11/2019.",
+   "beneficios": [
+    "hibrida-regra-transicao"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "recebe",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tempo_rural_mais_urbano",
+    "tipo_rural",
+    "doc_rural_recente",
+    "doc_rural_antigo",
+    "urbano_intercalado",
+    "posse_terra",
+    "empregados_roca",
+    "outra_renda",
+    "doc_nome_de"
+   ]
+  },
+  {
+   "id": "hibrida-regra-permanente",
+   "nome": "Aposentadoria roça mais cidade: começou depois da reforma",
+   "para": "Mulher com 62 anos ou homem com 65 que junta campo e cidade, e só começou depois de 13/11/2019.",
+   "beneficios": [
+    "hibrida-regra-permanente"
+   ],
+   "perguntas": [
+    "sexo",
+    "idade",
+    "trabalho",
+    "antes_reforma",
+    "meses_contribuidos",
+    "tempo_contribuicao",
+    "recebe",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tempo_rural_mais_urbano",
+    "tipo_rural",
+    "doc_rural_recente",
+    "doc_rural_antigo",
+    "urbano_intercalado",
+    "posse_terra",
+    "empregados_roca",
+    "outra_renda",
+    "doc_nome_de"
+   ]
+  },
+  {
+   "id": "averbacao-tempo-rural",
+   "nome": "Registro do tempo de roça",
+   "para": "Quem trabalhou na roça e quer que esse tempo apareça no CNIS.",
+   "beneficios": [
+    "averbacao-tempo-rural"
+   ],
+   "perguntas": [
+    "idade",
+    "trabalho",
+    "rural_agora",
+    "anos_rural",
+    "anos_campo_total",
+    "tipo_rural",
+    "rural_antes_1991",
+    "doc_rural_recente",
+    "doc_rural_antigo",
+    "doc_nome_de",
+    "uso_tempo_rural",
+    "urbano_intercalado",
+    "posse_terra"
+   ]
+  }
+ ]
+}

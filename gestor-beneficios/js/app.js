@@ -1,5 +1,5 @@
 // Navegação, painel lateral, ações e atalhos.
-const MENU = [['painel', 'Meu painel'], ['crm', 'CRM'], ['casos', 'Casos'], ['contatos', 'Contatos'], ['prazos', 'Prazos do INSS'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda'], ['modelos', 'Modelos'], ['financeiro', 'Financeiro'], ['gestao', 'Relatórios'], ['config', 'Configurações']];
+const MENU = [['painel', 'Meu painel'], ['crm', 'CRM'], ['casos', 'Casos'], ['contatos', 'Contatos'], ['perfil', 'Quem se encaixa'], ['blocos', 'Blocos'], ['prazos', 'Prazos do INSS'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda'], ['modelos', 'Modelos'], ['especialistas', 'Especialistas'], ['financeiro', 'Financeiro'], ['gestao', 'Relatórios'], ['config', 'Configurações']];
 const dlg = $('#painel-lateral'); let pilha = [], sujo = false, salvando = false, arrastando = false, pendente = false, relogioToast;
 const rota = () => { const h = location.hash.slice(1); return T[h] ? h : 'painel'; };
 
@@ -57,7 +57,7 @@ dlg.addEventListener('submit', async ev => {
   try { const v = ler(); delete v.undefined; const depois = await d.salvar(v); sujo = false; salvando = false; if (typeof depois === 'function') depois(); else fechar(); if ($('#toast').hidden) toast('Salvo.'); }
   catch (er) { falha(er); } finally { salvando = false; b.disabled = false; }
 });
-dlg.addEventListener('input', ev => { if (ev.target.name || ev.target.id === 'editor') sujo = true; if (ev.target.dataset.calc) { const n = (+$('#c-calcMin').value || 0) * +$('#c-calcDif').value; if (n) $('#c-pontos').value = Math.round(n); } });
+dlg.addEventListener('input', ev => { const kf = ev.target.dataset.f; if (kf) { V[kf] = ev.target.value; desenhar(); return; } if (ev.target.name || ev.target.id === 'editor') sujo = true; if (ev.target.dataset.calc) { const n = (+$('#c-calcMin').value || 0) * +$('#c-calcDif').value; if (n) $('#c-pontos').value = Math.round(n); } });
 dlg.addEventListener('change', async ev => {
   const x = ev.target, t = pilha.at(-1);
   if (x.dataset.refaz === 'mov') { const v = ler(); t.a = { id: v.casoId, tipo: x.value }; reabrir(); por({ txt: v.txt, casoId: v.casoId, d: v.d }); const d = $('#c-d'); if (d.dataset.prazo && d.value) $('#c-quando').value = maisDias(d.value, +d.dataset.prazo); sujo = true; }
@@ -103,7 +103,7 @@ const A = {
   adicionar: () => abrir('adicionar'), troca: id => trocar(...novo[id]()), 'troca-contato': () => trocar('contato'), novo: id => abrir(...novo[id]()), fechar: tentarFechar,
   caso: id => abrir('caso', { id }), contato: id => id && abrir('contato', { id }), tarefa: id => abrir('tarefa', { id }), lanc: id => abrir('lanc', { id }), modelo: id => abrir('modelo', { id }),
   editacaso: id => abrir('caso-form', { id }), novocaso: id => abrir('caso-form', { clienteId: id }), tarefacaso: id => abrir('tarefa', { casoId: id }), lanccaso: (id, k) => abrir('lanc', { casoId: id, tipo: k }), mover: id => abrir('mover', { id }), mov: id => abrir('mov', { id }), fluxo: id => abrir('fluxo', { id }), doc: (id, k) => abrir('doc', { caso: k, i: id === '' ? '' : +id }), gerar: id => abrir('gerar', { id }), gerarcaso: (id, k) => abrir('gerar', { id, caso: k }), empresa: () => abrir('empresa'), listas: () => abrir('listas'), cfg: (id, k) => abrir('cfg', { k, id }), novodia: d => abrir('tarefa', { data: d }),
-  aba: id => { pilha.at(-1).a.aba = id; reabrir(); dlg.querySelector('.pl-corpo').scrollTop = 0; }, cfgaba: id => { V.cfgAba = id; desenhar(); }, fase: id => { V.fase = id; desenhar(); }, mais: id => { V['lim' + id] = (V['lim' + id] || LOTE) + LOTE; desenhar(); },
+  verperfil: id => { V.pCont = id; V.pR = respDe(S.um('contatos', id)); pilha = []; sujo = false; reabrir(); location.hash = 'perfil'; }, aba: id => { pilha.at(-1).a.aba = id; reabrir(); dlg.querySelector('.pl-corpo').scrollTop = 0; }, cfgaba: id => { V.cfgAba = id; desenhar(); }, fase: id => { V.fase = id; desenhar(); }, mais: id => { V['lim' + id] = (V['lim' + id] || LOTE) + LOTE; desenhar(); },
   semana: d => { V.aModo = 'semana'; V.aDia = d; desenhar(); },
   agenda: n => { n = +n; if (!n) V.aMes = V.aDia = ''; else if (V.aModo === 'semana') { V.aDia = maisDias(V.aDia || hoje(), 7 * n); V.aMes = mesDe(V.aDia); } else V.aMes = maisMeses(V.aMes || mesDe(hoje()), n); desenhar(); }, fmes: n => { V.fMes = maisMeses(V.fMes || mesDe(hoje()), +n); desenhar(); },
   concluir: id => concluir(id),
@@ -173,10 +173,3 @@ async function exemplos() {
   const L = (id, tipo, desc, valor, venc, pago, categoria, c) => S.put('lancamentos', { id: 'ex-l' + id, ex: true, tipo, desc, valor, venc, pago, categoria, casoId: c === undefined ? '' : 'ex-c' + c, criado: h });
   await L(1, 'receita', 'Entrada', 800, h, h, 'Entrada', 0); await L(2, 'receita', 'Honorários (1/2)', 450, h, h, 'Honorários', 4); await L(3, 'receita', 'Honorários (2/2)', 450, mesmoDia(h, 1), '', 'Honorários', 4); await L(4, 'receita', 'Parcela de honorários', 500, maisDias(h, -6), '', 'Honorários', 1); await L(5, 'despesa', 'Aluguel', 750, h, h, 'Aluguel e contas'); await L(6, 'despesa', 'Aluguel', 750, mesmoDia(h, 1), '', 'Aluguel e contas'); await L(7, 'receita', 'Honorários', 1400, mesmoDia(h, 2), '', 'Honorários', 3);
 }
-
-// O que foi digitado sobrevive quando a página recebe uma versão nova.
-const quente = window.claude?.hot;
-quente?.snapshot?.(() => ({ V, pilha: pilha.map((p, i) => i === pilha.length - 1 && sujo ? { ...p, v: estado() } : p) }));
-let voltar = null, voltou = false;
-function comecar(d) { if (d?.V) Object.assign(V, d.V); if (d?.pilha?.length) voltar = d.pilha; S.iniciar(() => { desenhar(); if (voltar && S.prontos && !voltou) { voltou = true; pilha = voltar.filter(p => D[p.n]); const t = pilha.at(-1), v = t?.v; if (t) { delete t.v; reabrir(v); } } }, avisar).catch(falha); }
-quente?.ready ? quente.ready(comecar) : comecar(quente?.data);

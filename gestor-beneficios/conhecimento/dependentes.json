@@ -10514,9 +10514,18 @@
      "id": "feminicidio",
      "texto": "A mãe ou responsável foi vítima de feminicídio, mostrado em documento oficial.",
      "regra": {
-      "v": "feminicidio",
-      "op": "==",
-      "n": true
+      "todas": [
+       {
+        "v": "morte",
+        "op": "==",
+        "n": true
+       },
+       {
+        "v": "feminicidio",
+        "op": "==",
+        "n": true
+       }
+      ]
      },
      "peso": "eliminatorio",
      "seNao": "Peça na delegacia ou no fórum documento que cite feminicídio. Homicídio sem essa classificação não basta.",
@@ -12150,12 +12159,24 @@
         ]
        },
        {
-        "v": "tipo_filho",
-        "op": "em",
-        "n": [
-         "enteado",
-         "tutelado",
-         "guarda"
+        "todas": [
+         {
+          "v": "parentesco",
+          "op": "em",
+          "n": [
+           "filho_menor21",
+           "filho_invalido"
+          ]
+         },
+         {
+          "v": "tipo_filho",
+          "op": "em",
+          "n": [
+           "enteado",
+           "tutelado",
+           "guarda"
+          ]
+         }
         ]
        }
       ]
@@ -12282,12 +12303,24 @@
         ]
        },
        {
-        "v": "tipo_filho",
-        "op": "em",
-        "n": [
-         "enteado",
-         "tutelado",
-         "guarda"
+        "todas": [
+         {
+          "v": "parentesco",
+          "op": "em",
+          "n": [
+           "filho_menor21",
+           "filho_invalido"
+          ]
+         },
+         {
+          "v": "tipo_filho",
+          "op": "em",
+          "n": [
+           "enteado",
+           "tutelado",
+           "guarda"
+          ]
+         }
         ]
        }
       ]

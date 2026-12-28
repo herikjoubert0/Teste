@@ -2321,37 +2321,46 @@
      "id": "tempo-ate-reforma",
      "texto": "Ter completado até 13/11/2019 o tempo exposto: 25 anos na maioria dos casos; 20 em amianto ou mina subterrânea longe da frente de produção; 15 em mina subterrânea na frente de produção.",
      "regra": {
-      "alguma": [
+      "todas": [
        {
-        "v": "anos_especial_ate_reforma",
-        "op": ">=",
-        "n": 25
+        "v": "anos_especial",
+        "op": ">",
+        "n": 0
        },
        {
-        "todas": [
-         {
-          "v": "tipo_especial",
-          "op": "==",
-          "n": "20"
-         },
+        "alguma": [
          {
           "v": "anos_especial_ate_reforma",
           "op": ">=",
-          "n": 20
-         }
-        ]
-       },
-       {
-        "todas": [
-         {
-          "v": "tipo_especial",
-          "op": "==",
-          "n": "15"
+          "n": 25
          },
          {
-          "v": "anos_especial_ate_reforma",
-          "op": ">=",
-          "n": 15
+          "todas": [
+           {
+            "v": "tipo_especial",
+            "op": "==",
+            "n": "20"
+           },
+           {
+            "v": "anos_especial_ate_reforma",
+            "op": ">=",
+            "n": 20
+           }
+          ]
+         },
+         {
+          "todas": [
+           {
+            "v": "tipo_especial",
+            "op": "==",
+            "n": "15"
+           },
+           {
+            "v": "anos_especial_ate_reforma",
+            "op": ">=",
+            "n": 15
+           }
+          ]
          }
         ]
        }
@@ -2364,7 +2373,7 @@
     },
     {
      "id": "carencia-ate-reforma",
-     "texto": "Ter 180 contribuições para carência até 13/11/2019.",
+     "texto": "Ter 180 contribuições para carência até 13/11/2019 (o sistema confere só o total de hoje: veja no CNIS quanto havia nessa data).",
      "regra": {
       "v": "meses_contribuidos",
       "op": ">=",
@@ -3331,9 +3340,18 @@
      "id": "tem-especial-antes",
      "texto": "Ter algum tempo exposto até 13/11/2019.",
      "regra": {
-      "v": "anos_especial_ate_reforma",
-      "op": ">",
-      "n": 0
+      "todas": [
+       {
+        "v": "anos_especial",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_especial_ate_reforma",
+        "op": ">",
+        "n": 0
+       }
+      ]
      },
      "peso": "eliminatorio",
      "seNao": "Tempo posterior não converte. Guarde o PPP para a própria aposentadoria especial.",
@@ -4787,9 +4805,18 @@
      "nivel": "opcional",
      "paraQue": "Permite converter tempo especial até 13/11/2019 quando for melhor. Não soma as duas reduções no mesmo período.",
      "quando": {
-      "v": "anos_especial_ate_reforma",
-      "op": ">",
-      "n": 0
+      "todas": [
+       {
+        "v": "anos_especial",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_especial_ate_reforma",
+        "op": ">",
+        "n": 0
+       }
+      ]
      },
      "quandoTexto": "Se também trabalhou exposto a agente nocivo até 13/11/2019",
      "variacoes": [
@@ -5684,9 +5711,18 @@
      "nivel": "opcional",
      "paraQue": "Permite converter tempo especial até 13/11/2019 quando for melhor. Não soma as duas reduções no mesmo período.",
      "quando": {
-      "v": "anos_especial_ate_reforma",
-      "op": ">",
-      "n": 0
+      "todas": [
+       {
+        "v": "anos_especial",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_especial_ate_reforma",
+        "op": ">",
+        "n": 0
+       }
+      ]
      },
      "quandoTexto": "Se também trabalhou exposto a agente nocivo até 13/11/2019",
      "variacoes": [
@@ -6594,9 +6630,18 @@
      "nivel": "opcional",
      "paraQue": "Permite converter tempo especial até 13/11/2019 quando for melhor. Não soma as duas reduções no mesmo período.",
      "quando": {
-      "v": "anos_especial_ate_reforma",
-      "op": ">",
-      "n": 0
+      "todas": [
+       {
+        "v": "anos_especial",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_especial_ate_reforma",
+        "op": ">",
+        "n": 0
+       }
+      ]
      },
      "quandoTexto": "Se também trabalhou exposto a agente nocivo até 13/11/2019",
      "variacoes": [
@@ -7504,9 +7549,18 @@
      "nivel": "opcional",
      "paraQue": "Permite converter tempo especial até 13/11/2019 quando for melhor. Não soma as duas reduções no mesmo período.",
      "quando": {
-      "v": "anos_especial_ate_reforma",
-      "op": ">",
-      "n": 0
+      "todas": [
+       {
+        "v": "anos_especial",
+        "op": ">",
+        "n": 0
+       },
+       {
+        "v": "anos_especial_ate_reforma",
+        "op": ">",
+        "n": 0
+       }
+      ]
      },
      "quandoTexto": "Se também trabalhou exposto a agente nocivo até 13/11/2019",
      "variacoes": [

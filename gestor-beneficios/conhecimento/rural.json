@@ -4649,7 +4649,7 @@
        }
       ]
      },
-     "peso": "importante",
+     "peso": "eliminatorio",
      "seNao": "Se só tem campo, use a idade rural. Se só tem cidade, use a aposentadoria por idade urbana.",
      "base": "Lei 8.213/1991, art. 48, § 3º; IN 128/2022, art. 257",
      "confianca": "confirmado"
@@ -6800,7 +6800,7 @@
        }
       ]
      },
-     "peso": "importante",
+     "peso": "eliminatorio",
      "seNao": "Se só tem campo, use a idade rural. Se só tem cidade, use a aposentadoria por idade urbana.",
      "base": "Lei 8.213/1991, art. 48, § 3º; IN 128/2022, art. 257",
      "confianca": "confirmado"

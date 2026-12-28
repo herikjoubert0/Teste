@@ -1,0 +1,9 @@
+// node testes/motor.js
+const a = require('assert'), M = require('../js/motor.js'), P = { salario_minimo: 1000, idade_min_mulher: 60 };
+const t = (g, r) => M.testar(g, r, P);
+a.equal(t({ v: 'idade', op: '>=', n: 62 }, { idade: 62 }), true); a.equal(t({ v: 'idade', op: '>=', n: 62 }, {}), null); a.equal(t({ v: 'renda', op: '<=', n: { param: 'salario_minimo', x: 0.25 } }, { renda: 251 }), false);
+a.equal(t({ todas: [{ v: 'a', op: '==', n: true }, { v: 'b', op: '==', n: true }] }, { a: false }), false); a.equal(t({ alguma: [{ v: 'a', op: '==', n: true }, { v: 'b', op: '==', n: true }] }, { a: false }), null); a.equal(t({ nao: { v: 'x', op: 'em', n: ['clt'] } }, { x: 'mei' }), true); a.equal(t({ v: 'deficiencia', op: '!=', n: 'nao' }, { deficiencia: 'nao_sei' }), null);
+const b = { requisitos: [{ peso: 'eliminatorio', regra: { v: 'idade', op: '>=', n: 65 } }, { peso: 'eliminatorio', regra: { v: 'renda', op: '<=', n: 250 } }, { peso: 'importante', regra: null }], documentos: [{ id: 'rg', nivel: 'obrigatorio', variacoes: [{ forca: 'forte' }, { forca: 'fraca' }] }, { id: 'cad', nivel: 'recomendado', variacoes: [{ forca: 'forte' }] }, { id: 'x', nivel: 'opcional', variacoes: [{ forca: 'forte' }] }, { id: 'desemp', nivel: 'obrigatorio', quando: { v: 'trabalho', op: '==', n: 'desempregado' }, variacoes: [{ forca: 'forte' }] }] };
+a.equal(M.encaixe(b, { idade: 70, renda: 100 }, P).nota, 10); a(M.encaixe(b, { idade: 30 }, P).nota <= 2); a.deepEqual(M.encaixe(b, { idade: 70 }, P).faltam, ['renda']); a.equal(M.proxima([b], { idade: 70 }, P), 'renda');
+const f = (m, r = { trabalho: 'clt' }) => M.forca(b, m, r, P).p; a.equal(f({}), 0); a.equal(f({ rg: 0 }), 63); a.equal(f({ rg: 0, cad: 0, x: 0 }), 95); a(f({ rg: 1 }) < f({ rg: 0 })); a(f({ rg: 0 }, { trabalho: 'desempregado' }) < 45); a.equal(M.forca(b, { rg: 0, cad: 0, x: 0 }, { idade: 20, trabalho: 'clt' }, P).p, 10);
+console.log('ok  motor de regras');

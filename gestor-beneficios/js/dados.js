@@ -56,7 +56,7 @@ const cfg = () => ({ ...PADRAO, ...(S.um('config', 'geral') || {}) });
 const etapaDe = id => cfg().etapas.find(x => x.id === id) || { id, fase: 'atendimento', nome: 'Sem etapa', limite: 0 };
 const faseDe = c => etapaDe(c.etapa).fase;
 const usuario = id => cfg().usuarios.find(u => u.id === id)?.nome || 'Sem responsável';
-const servico = id => cfg().servicos.find(x => x.id === id)?.nome || 'Pedido ao INSS';
+const servico = id => (String(id).startsWith('rep:') ? BEN.get(id.slice(4))?.nome : '') || cfg().servicos.find(x => x.id === id)?.nome || 'Pedido ao INSS';
 const cliente = c => S.um('contatos', c?.clienteId)?.nome || 'Cliente não encontrado';
 const euId = () => { const u = cfg().usuarios, g = lembrar('eu'); return u.some(x => x.id === g) ? g : u[0]?.id; };
 const parado = c => entre(mesDe(c.desde) ? c.desde : hoje(), hoje());
