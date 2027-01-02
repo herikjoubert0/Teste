@@ -43,3 +43,7 @@ Na 1: Configurações, Dados e backup, Baixar backup. Na 2: mesma tela, Restaura
 `node testes/rotina.js` e `node testes/teste.js`.
 
 O repertório (`js/repertorio.js`) é gerado em `gestor-beneficios/conhecimento/`; ao atualizar lá, copie para cá.
+
+## Formulários por link
+Menu Formulários. O cliente abre a página `formulario-cliente/` (artefato separado, sem banco), responde e envia pelo próprio WhatsApp. A mensagem termina com um código, lido em "Recebi respostas". Ao mudar o repertório, rode `node formulario-cliente/gerar.js`. Teste: `node testes/links.js`.
+A página do cliente só abre para outras pessoas depois que o dono a compartilha com quem tem o link.

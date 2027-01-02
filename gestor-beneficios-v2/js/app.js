@@ -1,5 +1,5 @@
 // Navegação, painel lateral, ações e atalhos.
-const MENU = [['painel', 'Meu dia'], ['crm', 'CRM'], ['casos', 'Casos'], ['contatos', 'Contatos'], ['perfil', 'Quem se encaixa'], ['blocos', 'Blocos'], ['prazos', 'Prazos do INSS'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda'], ['modelos', 'Modelos'], ['especialistas', 'Especialistas'], ['financeiro', 'Financeiro'], ['gestao', 'Relatórios'], ['config', 'Configurações']];
+const MENU = [['painel', 'Meu dia'], ['crm', 'CRM'], ['casos', 'Casos'], ['contatos', 'Contatos'], ['perfil', 'Quem se encaixa'], ['formularios', 'Formulários'], ['blocos', 'Blocos'], ['prazos', 'Prazos do INSS'], ['tarefas', 'Tarefas'], ['agenda', 'Agenda'], ['modelos', 'Modelos'], ['especialistas', 'Especialistas'], ['financeiro', 'Financeiro'], ['gestao', 'Relatórios'], ['config', 'Configurações']];
 const ICONE = {
   painel:'<path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"/>',
   agenda:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
@@ -11,12 +11,13 @@ const ICONE = {
   perfil:'<circle cx="9" cy="8" r="3.5"/><path d="M3 19c.6-3.5 2.800-5.300 6-5.300M13 16.5l2.5 2.5L21 13"/>',
   blocos:'<path d="M7 3.5h7l4 4V20.5H7zM14 3.5v4h4M10 12h5M10 16h5"/>',
   especialistas:'<path d="M4 5h16v11h-8l-4.5 4v-4H4zM8 9h8M8 12h5"/>',
+  formularios:'<path d="M5 3.5h14v17H5zM8.5 8h1M12 8h4M8.5 12h1M12 12h4M8.5 16h1M12 16h4"/>',
   modelos:'<path d="M5 3.5h10v13H5zM9 20.5h10v-13M8 8h4M8 11h4"/>',
   financeiro:'<path d="M3.5 7h17v11h-17z"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6.5 10v5M17.5 10v5"/>',
   gestao:'<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
   config:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'
 };
-const GRUPOS = [['Hoje', ['painel', 'prazos', 'agenda', 'tarefas']], ['Clientes', ['perfil', 'crm', 'casos', 'contatos']], ['Benefícios', ['blocos', 'especialistas', 'modelos']], ['Escritório', ['financeiro', 'gestao', 'config']]], FIXOS = ['painel', 'perfil', 'casos', 'prazos'];
+const GRUPOS = [['Hoje', ['painel', 'prazos', 'agenda', 'tarefas']], ['Clientes', ['perfil', 'formularios', 'crm', 'casos', 'contatos']], ['Benefícios', ['blocos', 'especialistas', 'modelos']], ['Escritório', ['financeiro', 'gestao', 'config']]], FIXOS = ['painel', 'perfil', 'casos', 'prazos'];
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const dlg = $('#painel-lateral'); let pilha = [], sujo = false, salvando = false, arrastando = false, pendente = false, relogioToast;
 const rota = () => { const h = location.hash.slice(1); return T[h] ? h : 'painel'; };

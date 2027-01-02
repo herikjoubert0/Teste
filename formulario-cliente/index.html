@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulário de atendimento</title>
+<meta name="claude:search" content="Formulário de atendimento em português, uma pergunta por vez, para quem quer pedir um benefício. A pessoa responde no celular, confere as respostas e envia pelo WhatsApp de quem atende. Não guarda nada na página. Visual claro em verde-petróleo, com botões grandes. Também conhecido como questionário de triagem.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80..100,500..750&family=Figtree:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--mesa:light-dark(#eff4f2,#0f1615);--papel:light-dark(#fff,#18211f);--ink:light-dark(#14211f,#e6eeec);--mudo:light-dark(#4b5d5a,#a5b6b2);--linha:light-dark(#d3dddb,#2e3c39);--borda:light-dark(#71827f,#758a86);--acao:light-dark(#0f5552,#86d3ca);--acao-ink:light-dark(#fff,#06201f);--acao-f:light-dark(#d9ebe8,#1b3a37);--verm:light-dark(#b0301a,#ff9b82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--mesa);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+.topo{background:#0e3f3d;color:#fff}.topo>div,main,footer{width:100%;max-width:640px;margin:0 auto;padding:14px 20px}
+.topo b{font:650 17px/1.2 Archivo,sans-serif;font-stretch:88%}
+main{flex:1;padding-block:26px 30px;display:grid;gap:18px;align-content:start}main:focus{outline:none}
+h1{font:680 clamp(27px,7vw,36px)/1.12 Archivo,sans-serif;font-stretch:88%;text-wrap:balance}h1:focus{outline:none}
+.nota{color:var(--mudo);font-size:15px}label{font-weight:600}
+input{width:100%;min-height:54px;padding:0 16px;margin-top:6px;font:inherit;font-size:19px;color:inherit;background:var(--papel);border:1.5px solid var(--borda);border-radius:10px}
+.bt{display:flex;align-items:center;min-height:56px;width:100%;padding:12px 18px;text-align:left;text-decoration:none;font:600 17px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--papel);border:1.5px solid var(--borda);border-radius:10px;cursor:pointer}
+.bt:hover,.bt[aria-pressed=true]{background:var(--acao-f);border-color:var(--acao)}
+.bt.forte{background:var(--acao);color:var(--acao-ink);border-color:var(--acao);justify-content:center}.bt.leve{border-color:transparent;background:none;color:var(--acao);justify-content:center}.bt[aria-disabled=true]{opacity:.55}
+.ops{display:grid;gap:10px}.pe{display:flex;gap:10px}
+.trilho{height:8px;border-radius:4px;background:var(--linha);overflow:hidden}.trilho i{display:block;height:100%;background:var(--acao);transition:width .2s}
+.resp{list-style:none;padding:0;background:var(--papel);border:1px solid var(--linha);border-radius:12px}.resp li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 16px;border-top:1px solid var(--linha)}.resp li:first-child{border:0}.resp b{display:block}.resp button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--acao);font:600 15px Figtree,sans-serif;cursor:pointer}
+.ck{display:flex;gap:12px;align-items:flex-start;font-weight:500}.ck input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:var(--acao)}
+.erro{color:var(--verm);font-weight:600}:focus-visible{outline:3px solid light-dark(#1f58a6,#9cc3f7);outline-offset:2px}
+footer{color:var(--mudo);font-size:14px;border-top:1px solid var(--linha)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo"><div><b id="nome-form">Formulário de atendimento</b></div></header>
+<main id="tela" tabindex="-1"></main>
+<footer>Formulário de atendimento particular. Não é do INSS nem do governo. Nunca escreva aqui a senha do gov.br.</footer>
+<script src="js/motor.js"></script>
+<script src="js/perguntas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
